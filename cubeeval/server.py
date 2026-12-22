@@ -1,0 +1,177 @@
+"""Local web server for the live cube page.
+
+The page shows the cube and the list of tool calls as they happen. Pictures
+for the look tool are taken from that same page, so what a person watches is
+exactly what the player was shown.
+"""
+
+import json
+import queue
+import threading
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from .session import PERSON_TOOLS, Session, ToolError
+
+STATIC = Path(__file__).parent / "static"
+TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}
+PAGES = {"/play": "play.html"}
+HOME = "/play"
+SNAPSHOT_WAIT_SECONDS = 15
+
+
+class Hub:
+    """Sends events to every open cube page."""
+
+    def __init__(self):
+        self.pages = set()
+        self.lock = threading.Lock()
+
+    def join(self):
+        page = queue.Queue()
+        with self.lock:
+            self.pages.add(page)
+        return page
+
+    def leave(self, page):
+        with self.lock:
+            self.pages.discard(page)
+
+    def count(self):
+        with self.lock:
+            return len(self.pages)
+
+    def publish(self, event):
+        with self.lock:
+            for page in self.pages:
+                page.put(event)
+
+
+class BrowserRenderer:
+    """Asks an open cube page for a picture of the cube."""
+
+    def __init__(self, hub):
+        self.hub = hub
+        self.waiting = {}
+        self.lock = threading.Lock()
+
+    def snapshot(self, camera, move_count):
+        if self.hub.count() == 0:
+            raise ToolError("No cube page is open, so no picture can be taken. Open the page and try again.")
+        request = uuid.uuid4().hex
+        arrived = threading.Event()
+        with self.lock:
+            self.waiting[request] = {"arrived": arrived}
+        self.hub.publish({"type": "snapshot", "id": request, "camera": camera, "move_count": move_count})
+        answered = arrived.wait(SNAPSHOT_WAIT_SECONDS)
+        with self.lock:
+            answer = self.waiting.pop(request)
+        if not answered:
+            raise ToolError("The cube page did not send a picture in time. Keep its window visible and try again.")
+        return answer["image"], answer["pattern"]
+
+    def deliver(self, request, image, pattern):
+        with self.lock:
+            slot = self.waiting.get(request)
+            if slot is None or "image" in slot:
+                return
+            slot["image"], slot["pattern"] = image, pattern
+            slot["arrived"].set()
+
+
+class App:
+    def __init__(self, length, seed):
+        self.hub = Hub()
+        self.renderer = BrowserRenderer(self.hub)
+        self.session = None
+        self.new_session(length, seed)
+
+    def new_session(self, length, seed=None):
+        self.session = Session(self.renderer, self.hub.publish, length=length, seed=seed, tools=PERSON_TOOLS)
+        self.hub.publish({"type": "sync", "session": self.session.snapshot()})
+        return self.session
+
+
+def make_handler(app):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def _send(self, status, body, content_type):
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _json(self, data, status=200):
+            self._send(status, json.dumps(data).encode(), "application/json")
+
+        def _body(self):
+            length = int(self.headers.get("Content-Length") or 0)
+            return json.loads(self.rfile.read(length) or b"{}")
+
+        def do_GET(self):
+            if self.path == "/api/events":
+                return self._events()
+            if self.path == "/":
+                self.send_response(302)
+                self.send_header("Location", HOME)
+                self.end_headers()
+                return
+            file = STATIC / PAGES.get(self.path, self.path.lstrip("/"))
+            if file.parent != STATIC or not file.is_file():
+                return self._json({"error": "not found"}, 404)
+            self._send(200, file.read_bytes(), TYPES.get(file.suffix, "application/octet-stream"))
+
+        def _events(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            page = app.hub.join()
+            page.put({"type": "sync", "session": app.session.snapshot()})
+            try:
+                while True:
+                    try:
+                        event = page.get(timeout=15)
+                        self.wfile.write(f"data: {json.dumps(event)}\n\n".encode())
+                    except queue.Empty:
+                        self.wfile.write(b": still here\n\n")
+                    self.wfile.flush()
+            except OSError:
+                pass
+            finally:
+                app.hub.leave(page)
+
+        def do_POST(self):
+            try:
+                body = self._body()
+            except ValueError:
+                return self._json({"error": "bad request"}, 400)
+            if self.path == "/api/tool":
+                entry = app.session.call(body.get("tool"), body.get("args"))
+                return self._json(entry)
+            if self.path == "/api/new":
+                try:
+                    length = int(body.get("length", 20))
+                except (TypeError, ValueError):
+                    length = 20
+                session = app.new_session(max(1, min(length, 40)), body.get("seed"))
+                return self._json(session.snapshot())
+            if self.path == "/api/snapshot":
+                app.renderer.deliver(body.get("id"), body.get("image"), body.get("pattern"))
+                return self._json({"ok": True})
+            self._json({"error": "not found"}, 404)
+
+    return Handler
+
+
+def serve(port, length, seed):
+    """Start the server. Returns (server, app); call server.serve_forever() to run it."""
+    app = App(length, seed)
+    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
+    server.daemon_threads = True
+    return server, app
