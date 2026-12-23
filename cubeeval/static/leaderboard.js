@@ -93,9 +93,10 @@ function show(level) {
     const entry = at(model, level);
     return entry.solved ? entry.cubes.findIndex((cube) => cube.solved) : Infinity;
   };
-  // Solvers first, by the try they solved on; then by fewer looks, then fewer moves.
+  // Solvers first, by the try they solved on; then by fewer looks, lower cost, fewer moves.
   reached.sort((a, b) => tryOf(a) - tryOf(b)
     || at(a, level).looks - at(b, level).looks
+    || (at(a, level).cost ?? Infinity) - (at(b, level).cost ?? Infinity)
     || (at(a, level).moves_when_solved ?? Infinity) - (at(b, level).moves_when_solved ?? Infinity)
     || a.label.localeCompare(b.label));
   $("rows").replaceChildren();
