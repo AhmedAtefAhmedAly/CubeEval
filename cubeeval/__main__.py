@@ -32,6 +32,9 @@ def main():
                                                  "for export: the folder to write the site into")
     parser.add_argument("--base", default="", help="for export: the folder the site sits in on its host, "
                                                    "such as /CubeEval")
+    parser.add_argument("--url", default="", help="for export: the site's full public address, so search "
+                                                  "engines are given a sitemap")
+    parser.add_argument("--analytics", default="", help="for export: a Google Analytics measurement ID")
     parser.add_argument("--length", type=int, default=20, help="for run: number of scramble turns (default 20)")
     parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)
@@ -49,7 +52,7 @@ def main():
     if args.command == "export":
         if not args.model:
             parser.error("export needs a folder, for example: python3 -m cubeeval export site")
-        export(args.model, args.base)
+        export(args.model, args.base, args.url, args.analytics)
         return print(f"Wrote the site to {args.model}.")
     if args.command == "upload":
         return upload()
