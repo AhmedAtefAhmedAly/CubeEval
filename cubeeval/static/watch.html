@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch · CubeEval</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">CubeEval</a>
+  <a href="/play">Play</a>
+  <a href="/watch" aria-current="page">Watch</a>
+  <a href="/leaderboard">Leaderboard</a>
+</nav>
+
+<div id="gallery" class="gallery" hidden>
+  <p id="crumbs" class="crumbs" hidden><a href="/watch">All models</a></p>
+  <h1 id="heading"></h1>
+  <p id="lead" class="lead"></p>
+  <div id="groups"></div>
+  <p id="none" class="lead" hidden></p>
+</div>
+
+<main id="replay" hidden>
+  <section class="cube">
+    <div id="player"></div>
+    <dl class="stats">
+      <div><dt>Moves</dt><dd id="moves">0</dd></div>
+      <div id="looks-stat"><dt>Looks</dt><dd id="looks">0</dd></div>
+      <div><dt>Time</dt><dd id="time">0.0</dd></div>
+    </dl>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="chat">
+    <p class="playing"><a id="up" href="/watch">All runs</a><span id="title"></span></p>
+    <ol id="log" aria-label="What the player said and did"></ol>
+    <div class="controls">
+      <button type="button" id="restart" title="Back to the start">Restart</button>
+      <button type="button" id="back" title="One step back">Back</button>
+      <button type="button" id="toggle" class="primary">Play</button>
+      <button type="button" id="next" title="One step forward">Next</button>
+      <input id="position" type="range" min="0" max="0" value="0" aria-label="Position in the run">
+      <span id="counter" class="counter"></span>
+      <select id="speed" aria-label="Speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+  </section>
+</main>
+<script type="module" src="/watch.js"></script>
+</body>
+</html>

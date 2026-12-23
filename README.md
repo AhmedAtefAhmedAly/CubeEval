@@ -21,7 +21,7 @@ solve, saved runs, and scoring.
 
 ## Play
 
-Needs Python 3 (tested on 3.12) and a browser with an internet connection. Nothing
+Needs Python 3.11 or later (tested on 3.12) and a browser with an internet connection. Nothing
 to install.
 
 ```bash

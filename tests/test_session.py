@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from cubeeval.cube import Cube, inverse  # noqa: E402
-from cubeeval.session import PERSON_TOOLS, Session  # noqa: E402
+from cubeeval.session import Session  # noqa: E402
 
 
 def new_session(length=3, seed=7):
@@ -81,7 +81,7 @@ class AttemptTests(unittest.TestCase):
         self.assertTrue(session.cube.is_solved())
 
     def test_a_persons_attempt_has_no_look(self):
-        session = Session(renderer=None, publish=lambda event: None, length=3, seed=7, tools=PERSON_TOOLS)
+        session = Session(renderer=None, publish=lambda event: None, length=3, seed=7, person=True)
         entry = session.call("look")
         self.assertFalse(entry["ok"])
         self.assertIn("rotate_view, turn, submit", entry["text"])
@@ -102,6 +102,25 @@ class AttemptTests(unittest.TestCase):
         entry = session.call("rotate_view", {"direction": "up"})
         self.assertTrue(entry["ok"])
         self.assertEqual(session.camera(), before)
+
+    def test_a_scramble_never_turns_a_face_again_straight_after_itself_or_its_opposite(self):
+        from cubeeval.session import OPPOSITE, make_scramble
+        for seed in range(300):
+            moves = make_scramble(20, seed)
+            self.assertEqual(len(moves), 20)
+            for i in range(1, 20):
+                self.assertNotEqual(moves[i][0], moves[i - 1][0])
+                if i > 1 and OPPOSITE[moves[i][0]] == moves[i - 1][0]:
+                    self.assertNotEqual(moves[i][0], moves[i - 2][0])
+
+    def test_the_ladder_gives_every_model_the_same_cubes(self):
+        from cubeeval import protocol
+        from cubeeval.session import make_scramble
+        for level in protocol.LADDER:
+            scrambles = [tuple(make_scramble(level, protocol.ladder_seed(level, attempt)))
+                         for attempt in range(protocol.LADDER_RUNS)]
+            self.assertEqual(len(set(scrambles)), protocol.LADDER_RUNS, f"repeated cube at level {level}")
+        self.assertEqual(make_scramble(7, protocol.ladder_seed(7, 2)), make_scramble(7, protocol.ladder_seed(7, 2)))
 
     def test_the_scramble_is_the_same_for_the_same_seed(self):
         first, _ = new_session(length=20, seed=123)

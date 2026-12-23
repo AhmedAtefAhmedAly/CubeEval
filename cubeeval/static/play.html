@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play · CubeEval</title>
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <nav class="nav" aria-label="Site">
-  <a class="brand" href="/"><img src="logo.svg" alt="" width="28" height="28">CubeEval</a>
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">CubeEval</a>
   <a href="/play" aria-current="page">Play</a>
+  <a href="/watch">Watch</a>
+  <a href="/leaderboard">Leaderboard</a>
 </nav>
 
 <main>
@@ -29,22 +31,9 @@
       <label>Scramble turns <input id="length" type="number" min="1" max="40" value="20"></label>
       <button type="submit">New scramble</button>
     </form>
-    <ol id="log" aria-label="Tool calls"></ol>
-    <div class="tools" role="group" aria-label="Tools. Choose one to put it in the box.">
-      <span class="tool">
-        <code>rotate_view</code>
-        <button type="button" data-fill="rotate_view left">left</button>
-        <button type="button" data-fill="rotate_view right">right</button>
-        <button type="button" data-fill="rotate_view up">up</button>
-        <button type="button" data-fill="rotate_view down">down</button>
-      </span>
-      <span class="tool">
-        <button type="button" data-fill="turn " title="For example: turn R U' F2">turn</button>
-      </span>
-      <span class="tool">
-        <button type="button" data-fill="submit">submit</button>
-      </span>
-    </div>
+    <p id="playing" class="playing" hidden></p>
+    <ol id="log" aria-label="What the player said and did"></ol>
+    <div id="tools" class="tools" role="group" aria-label="Tools. Choose one to put it in the box."></div>
     <form id="command" class="command">
       <input id="input" type="text" autocomplete="off" spellcheck="false" autofocus
              placeholder="Type a tool call" aria-label="Type a tool call">
@@ -52,6 +41,6 @@
     </form>
   </section>
 </main>
-<script type="module" src="play.js"></script>
+<script type="module" src="/play.js"></script>
 </body>
 </html>

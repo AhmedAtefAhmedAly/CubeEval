@@ -1,0 +1,42 @@
+# The models CubeEval can run. Add a section to add a model, then run it with
+#
+#     python3 -m cubeeval run NAME
+#
+# Each section needs:
+#   url      the address of the model server (any OpenAI-compatible server)
+#   model    the model's name on that server
+# and may have:
+#   label    the name shown on the website
+#   size     the model's size in billions of parameters, used to order models
+#            on the website. Leave it out when the maker has not published it.
+#   key_env  the environment variable that holds the API key, for servers
+#            that need one. The key itself never goes in this file.
+
+# Local models, smallest first. The local server holds one model at a time, so
+# start it with the model you want before running that model here.
+
+[qwen-2b]
+url = "http://127.0.0.1:8000/v1"
+model = "Qwen/Qwen3-VL-2B-Instruct"
+label = "Qwen3-VL 2B"
+size = 2
+
+[qwen-4b]
+url = "http://127.0.0.1:8000/v1"
+model = "Qwen/Qwen3-VL-4B-Instruct"
+label = "Qwen3-VL 4B"
+size = 4
+
+[qwen]
+url = "http://127.0.0.1:8000/v1"
+model = "Qwen/Qwen3-VL-8B-Instruct-FP8"
+label = "Qwen3-VL 8B"
+size = 8
+
+# A model reached through OpenRouter looks like this:
+#
+# [name-you-choose]
+# url = "https://openrouter.ai/api/v1"
+# model = "the model's id on OpenRouter"
+# label = "The name to show"
+# key_env = "OPENROUTER_API_KEY"

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · CubeEval</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">CubeEval</a>
+  <a href="/play">Play</a>
+  <a href="/watch">Watch</a>
+  <a href="/leaderboard" aria-current="page">Leaderboard</a>
+</nav>
+
+<div class="gallery">
+  <h1>Leaderboard</h1>
+  <p id="lead" class="lead"></p>
+  <div id="order" class="filters" role="group" aria-label="Order by">
+    <button type="button" data-order="rank" aria-pressed="true">Best first</button>
+    <button type="button" data-order="size" aria-pressed="false">Smallest model first</button>
+  </div>
+  <div class="group">
+    <table class="runs board">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Model</th>
+          <th scope="col">Highest level solved</th>
+          <th scope="col">Cubes solved</th>
+          <th scope="col">By level</th>
+          <th scope="col">Moves when solved</th>
+          <th scope="col">Looks</th>
+          <th scope="col">Time</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="none" class="group-summary" hidden>No model has climbed the ladder yet. Start one with: python3 -m cubeeval bench qwen</p>
+  </div>
+  <p id="how" class="lead small"></p>
+</div>
+<script type="module" src="/leaderboard.js"></script>
+</body>
+</html>

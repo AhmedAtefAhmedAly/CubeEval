@@ -1,0 +1,155 @@
+"""Saves attempts.
+
+Every finished attempt, a person's or a model's, becomes one file in the runs
+folder at the top of the project, in a subfolder for whoever played:
+
+    runs/models/qwen/20261222-143005-seed7.json
+    runs/people/ahmed/20261222-150210-seed7.json
+
+A file holds everything needed to repeat the
+attempt and to check its result: who played, the rules version, the scramble,
+each thing the player said and did with the cube's state after it, and the
+outcome.
+
+Pictures are not stored. Each look records the camera position and the cube's
+state, which is enough to draw the same picture again.
+"""
+
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import protocol
+from .cube import Cube
+
+RUNS_DIR = Path(__file__).parent.parent / "runs"
+FORMAT = 1
+
+
+def record(session, model=None, ladder=None):
+    """Everything about a finished attempt, ready to be written to a file.
+
+    ladder says which cube of which ladder this was, when it was part of one.
+    """
+    started = datetime.fromtimestamp(session.started or session.finished, timezone.utc)
+    log = [{**entry, "image": True} if entry.get("image") else entry for entry in session.log]
+    return {
+        "format": FORMAT,
+        "rules_version": protocol.VERSION,
+        "started": started.isoformat(timespec="seconds"),
+        "player": {
+            "name": session.player,
+            "person": session.person,
+            **({"model": model.model, "url": model.url} if model else {}),
+        },
+        "ladder": ladder,
+        "rules": {} if session.person else {
+            "instructions": protocol.INSTRUCTIONS,
+            "temperature": protocol.TEMPERATURE,
+        },
+        "cube": {
+            "seed": session.seed,
+            "scramble": session.scramble,
+            "start_state": Cube().apply_all(session.scramble).to_string(),
+        },
+        "tools": [tool.name for tool in session.tools],
+        "log": log,
+        "result": {**session.stats(), "final_state": session.cube.to_string(),
+                   "cube_moves": session.moves},
+    }
+
+
+def save(session, model=None, ladder=None, folder=RUNS_DIR):
+    """Write a finished attempt to the runs folder and return the file's path."""
+    data = record(session, model, ladder)
+    stamp = datetime.fromisoformat(data["started"]).strftime("%Y%m%d-%H%M%S")
+    name = re.sub(r"[^a-z0-9]+", "-", session.player.lower()).strip("-") or "player"
+    folder = folder / ("people" if session.person else "models") / name
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{stamp}-seed{session.seed}.json"
+    path.write_text(json.dumps(data, indent=1) + "\n")
+    return path
+
+
+def load_all(folder=RUNS_DIR):
+    """Every saved attempt, oldest first."""
+    paths = sorted(folder.glob("*/*/*.json"), key=lambda path: path.name)
+    return [json.loads(path.read_text()) for path in paths]
+
+
+def leaderboard(models, folder=RUNS_DIR):
+    """Every model's standing on the ladder under the current rules, best first.
+
+    models maps a model's name to what is known about it (label, size, local).
+    Each model is judged on its most recent ladder. Models are ranked by the
+    highest level they solved, then by how many cubes they solved, then by
+    fewer moves on the cubes they solved.
+    """
+    ladders = {}
+    for path in folder.glob("models/*/*.json"):
+        data = json.loads(path.read_text())
+        if not data.get("ladder") or data["rules_version"] != protocol.VERSION:
+            continue
+        ladders.setdefault(data["player"]["name"], {}).setdefault(data["ladder"]["id"], []).append(data)
+
+    def average(values):
+        return round(sum(values) / len(values), 1) if values else None
+
+    board = []
+    for name, by_id in ladders.items():
+        cubes = sorted(by_id[max(by_id)], key=lambda data: data["ladder"]["cube"])
+        solved = [data for data in cubes if data["result"]["solved"]]
+        levels = {}
+        for data in cubes:
+            tally = levels.setdefault(data["ladder"]["level"], {"solved": 0, "tried": 0})
+            tally["tried"] += 1
+            tally["solved"] += data["result"]["solved"]
+        known = models.get(name, {})
+        board.append({
+            "name": name,
+            "label": known.get("label", name),
+            "size": known.get("size"),
+            "local": known.get("local"),
+            "highest": max((data["ladder"]["level"] for data in solved), default=0),
+            "solved": len(solved),
+            "cubes": len(cubes),
+            "of": protocol.LADDER_RUNS,
+            "levels": [{"level": level, **levels[level]} for level in sorted(levels)],
+            "moves_when_solved": average([data["result"]["moves"] for data in solved]),
+            "looks": average([data["result"]["looks"] for data in cubes]),
+            "seconds": average([data["result"]["elapsed"] for data in cubes]),
+        })
+    board.sort(key=lambda row: (-row["highest"], -row["solved"],
+                                row["moves_when_solved"] if row["moves_when_solved"] is not None else float("inf"),
+                                row["label"]))
+    return board
+
+
+RUN_ID = re.compile(r"(models|people)/[a-z0-9-]+/[0-9]{8}-[0-9]{6}-seed[0-9]+")
+
+
+def load(run_id, folder=RUNS_DIR):
+    """One saved attempt by its id, such as models/qwen/20261222-143005-seed7. None if there is no such run."""
+    if not RUN_ID.fullmatch(run_id):
+        return None
+    path = folder / f"{run_id}.json"
+    return json.loads(path.read_text()) if path.is_file() else None
+
+
+def summaries(folder=RUNS_DIR):
+    """A short description of every saved attempt, newest first, for browsing."""
+    found = []
+    for path in sorted(folder.glob("*/*/*.json"), key=lambda path: path.name, reverse=True):
+        data = json.loads(path.read_text())
+        found.append({
+            "id": path.relative_to(folder).with_suffix("").as_posix(),
+            "player": data["player"]["name"],
+            "person": data["player"]["person"],
+            "started": data["started"],
+            "seed": data["cube"]["seed"],
+            "scramble_length": len(data["cube"]["scramble"]),
+            "ladder": data.get("ladder"),
+            **{key: data["result"][key] for key in ("solved", "submitted", "moves", "looks", "elapsed")},
+        })
+    return found

@@ -1,36 +1,13 @@
 // The live cube page. It draws whatever the server says happened, and takes
-// the pictures the look tool hands back. The cube itself is the cubing.js
-// twisty player, loaded from cdn.cubing.net (needs an internet connection).
-import { TwistyPlayer } from "https://cdn.cubing.net/v0/js/cubing/twisty";
-
-const PICTURE_SIZE = 512;
-const PICTURE_BACKGROUND = "#8a8f98";
-const MOVE_MS = 380;
-const VIEW_MS = 450;
+// the pictures the look tool hands back.
+import { createCube, entryElement, showNumbers, START_VIEW } from "/shared.js";
 
 const $ = (id) => document.getElementById(id);
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-// Browsers stop drawing frames in a tab that is not in view. The timer keeps
-// the page working there, so a picture can still be taken.
-const nextFrame = () => new Promise((done) => {
-  const fallback = setTimeout(done, 60);
-  requestAnimationFrame(() => { clearTimeout(fallback); done(); });
-});
+const cube = createCube($("player"));
 
-const player = new TwistyPlayer({
-  puzzle: "3x3x3",
-  hintFacelets: "none",
-  backView: "none",
-  background: "none",
-  controlPanel: "none",
-});
-player.experimentalDragInput = "none";
-player.cameraLatitudeLimit = 90;
-$("player").appendChild(player);
-
-let moves = [];
-let camera = { latitude: 35, longitude: 45 };
-let clock = { elapsed: 0, running: false, since: performance.now() };
+let tools = [];
+let person = true;
+let clock = { stats: null, since: performance.now() };
 
 // Events are handled strictly one after another, so a picture is never taken
 // while an earlier turn is still being drawn.
@@ -42,14 +19,24 @@ new EventSource("/api/events").onmessage = (message) => {
   enqueue(() => handlers[event.type](event));
 };
 
+// Take one picture as soon as the cube is drawn, then tell the server the page
+// is ready. A model's attempt does not start before this.
+enqueue(async () => {
+  await cube.picture(START_VIEW);
+  await post("/api/ready", {});
+});
+
 const handlers = {
   async sync({ session }) {
-    moves = [...session.moves];
-    player.experimentalSetupAlg = session.scramble.join(" ");
-    player.alg = moves.join(" ");
-    player.jumpToEnd();
-    setCamera(session.camera);
-    $("looks-stat").hidden = !session.tools.includes("look");
+    cube.set(session.scramble, session.moves, session.camera);
+    tools = session.tools;
+    person = session.person;
+    showTools();
+    // A model's attempt is for watching: nothing on the page can interfere with it.
+    for (const id of ["new", "tools", "command"]) $(id).hidden = !person;
+    $("playing").hidden = person;
+    $("playing").textContent = person ? "" : `${session.player} is playing`;
+    $("looks-stat").hidden = !tools.some((tool) => tool.name === "look");
     $("log").replaceChildren();
     session.log.forEach(addEntry);
     if (session.log.length === 0) showEmpty();
@@ -59,114 +46,82 @@ const handlers = {
   async entry({ entry }) {
     addEntry(entry);
     showStats(entry.stats);
-    if (!entry.ok) return;
-    if (entry.tool === "turn") {
-      for (const move of entry.applied) {
-        moves.push(move);
-        player.experimentalAddMove(move);
-        await sleep(MOVE_MS);
-      }
-    } else if (entry.tool === "rotate_view") {
-      await moveCamera(entry.camera);
-    }
+    if (entry.kind !== "call" || !entry.ok) return;
+    if (entry.tool === "turn") await cube.turn(entry.applied);
+    else if (entry.tool === "rotate_view") await cube.moveCamera(entry.camera);
   },
 
-  async snapshot({ id, camera: view }) {
-    player.alg = moves.join(" ");
-    player.jumpToEnd();
-    setCamera(view);
-    await sleep(150);
-    await nextFrame();
-    const raw = await player.experimentalScreenshot({ width: PICTURE_SIZE, height: PICTURE_SIZE });
-    const pattern = (await player.experimentalModel.currentPattern.get()).patternData;
-    const image = await onBackground(raw);
+  async snapshot({ id, camera }) {
+    const { image, pattern } = await cube.picture(camera);
     await post("/api/snapshot", { id, image, pattern });
   },
 };
 
-function setCamera(view) {
-  camera = { ...view };
-  player.cameraLatitude = view.latitude;
-  player.cameraLongitude = view.longitude;
-}
-
-async function moveCamera(target) {
-  const from = { ...camera };
-  const turn = ((target.longitude - from.longitude + 540) % 360) - 180;
-  const tilt = target.latitude - from.latitude;
-  const start = performance.now();
-  for (;;) {
-    const t = Math.min(1, (performance.now() - start) / VIEW_MS);
-    const eased = t * t * (3 - 2 * t);
-    player.cameraLatitude = from.latitude + tilt * eased;
-    player.cameraLongitude = from.longitude + turn * eased;
-    if (t === 1) break;
-    await nextFrame();
+// The tool row is built from the same tool list a model is given. A tool with
+// a short fixed set of choices gets a button for each; any other tool gets one
+// button that starts the call for you.
+function showTools() {
+  const row = $("tools");
+  row.replaceChildren();
+  for (const tool of tools) {
+    const group = document.createElement("span");
+    group.className = "tool";
+    const [first] = tool.parameters;
+    const button = (label, fill) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.dataset.fill = fill;
+      b.title = `${tool.description} Example: ${tool.example}`;
+      group.appendChild(b);
+    };
+    if (first && !first.many) {
+      const name = document.createElement("code");
+      name.textContent = tool.name;
+      group.appendChild(name);
+      for (const choice of first.choices) button(choice, `${tool.name} ${choice}`);
+    } else {
+      button(tool.name, first ? `${tool.name} ` : tool.name);
+    }
+    row.appendChild(group);
   }
-  setCamera(target);
 }
 
-// The player's picture has a see-through background; give it a plain one so
-// every model receives the same opaque image.
-async function onBackground(dataUrl) {
-  const picture = new Image();
-  picture.src = dataUrl;
-  await picture.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = PICTURE_SIZE;
-  const context = canvas.getContext("2d");
-  context.fillStyle = PICTURE_BACKGROUND;
-  context.fillRect(0, 0, PICTURE_SIZE, PICTURE_SIZE);
-  context.drawImage(picture, 0, 0, PICTURE_SIZE, PICTURE_SIZE);
-  return canvas.toDataURL("image/png");
+// Reads a typed line as a tool call, using the tool's own list of parameters.
+function readCall(line) {
+  const [name, ...rest] = line.replaceAll("\u2019", "'").trim().split(/\s+/).filter(Boolean);
+  if (name === undefined) return null;
+  const [first] = tools.find((tool) => tool.name === name.toLowerCase())?.parameters ?? [];
+  if (!first) return { tool: name, args: {} };
+  return { tool: name, args: { [first.name]: first.many ? rest : rest[0] } };
 }
 
 function showEmpty() {
   const item = document.createElement("li");
   item.className = "empty";
-  item.textContent = "Type a tool call below to begin. The clock starts on your first call.";
+  item.textContent = person
+    ? "Type a tool call below to begin. The clock starts on your first call."
+    : "Waiting for the model's first reply.";
   $("log").appendChild(item);
 }
 
 function addEntry(entry) {
   const log = $("log");
   log.querySelector(".empty")?.remove();
-  const item = document.createElement("li");
-  if (!entry.ok) item.className = "failed";
-
-  const call = document.createElement("div");
-  call.className = "call";
-  const detail = entry.tool === "turn" ? [].concat(entry.args.moves ?? []).join(" ") : entry.args.direction ?? "";
-  call.textContent = `${entry.tool} ${detail}`.trim();
-
-  const reply = document.createElement("div");
-  reply.className = "reply";
-  reply.textContent = entry.text;
-
-  item.append(call, reply);
-  if (entry.image) {
-    const picture = document.createElement("img");
-    picture.src = entry.image;
-    picture.alt = "The picture returned by look";
-    item.appendChild(picture);
-  }
-  log.appendChild(item);
+  log.appendChild(entryElement(entry));
   log.scrollTop = log.scrollHeight;
 }
 
+// The clock keeps ticking on the page between updates from the server.
 function showStats(stats) {
-  $("moves").textContent = stats.moves;
-  $("looks").textContent = stats.looks;
-  clock = { elapsed: stats.elapsed, running: stats.running, since: performance.now() };
-  const status = $("status");
-  status.className = "status" + (stats.finished ? (stats.solved ? " solved" : " unsolved") : "");
-  status.textContent = stats.finished ? (stats.solved ? "Solved" : "Not solved") : "";
+  clock = { stats, since: performance.now() };
   drawClock();
 }
 
 function drawClock() {
-  const extra = clock.running ? (performance.now() - clock.since) / 1000 : 0;
-  $("time").textContent = (clock.elapsed + extra).toFixed(1);
+  if (clock.stats === null) return;
+  const extra = clock.stats.running ? (performance.now() - clock.since) / 1000 : 0;
+  showNumbers(clock.stats, clock.stats.elapsed + extra);
 }
 setInterval(drawClock, 100);
 
@@ -176,16 +131,14 @@ function post(path, body) {
 
 $("command").addEventListener("submit", (event) => {
   event.preventDefault();
-  const words = $("input").value.replaceAll("\u2019", "'").trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return;
-  const [tool, ...rest] = words;
-  const args = tool === "turn" ? { moves: rest } : tool === "rotate_view" ? { direction: rest[0] } : {};
+  const call = readCall($("input").value);
+  if (call === null) return;
   $("input").value = "";
-  post("/api/tool", { tool, args });
+  post("/api/tool", call);
 });
 
 // Choosing a tool puts it in the box; Enter still sends it.
-document.querySelector(".tools").addEventListener("click", (event) => {
+$("tools").addEventListener("click", (event) => {
   const fill = event.target.dataset.fill;
   if (fill === undefined) return;
   $("input").value = fill;
