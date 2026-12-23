@@ -26,7 +26,8 @@ board.models.forEach((model, index) => {
     name.appendChild(span);
   }
   cell(row, model.highest ? `${model.highest}-turn` : "None", model.highest ? "solved" : "unsolved");
-  const unfinished = model.cubes < model.of ? ` (ladder stopped at ${model.cubes})` : "";
+  // A ladder still being climbed shows how many of its cubes have been played.
+  const unfinished = model.cubes < model.of ? ` (${model.cubes} of ${model.of} played)` : "";
   cell(row, `${model.solved} of ${model.cubes}${unfinished}`);
   cell(row, model.levels.map((level) => `${level.level}-turn: ${level.solved}/${level.tried}`).join(" · "), "number");
   cell(row, model.moves_when_solved ?? "–", "number");
