@@ -3,7 +3,11 @@
 import { createCube, entryElement, showNumbers, START_VIEW } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
-const cube = createCube($("player"));
+// While the model is waiting for a picture, turns and camera moves still to be
+// drawn are shown at once, so the picture never waits on an animation. A model
+// that makes a hundred turns and then looks gets its picture straight away.
+let picturesWaiting = 0;
+const cube = createCube($("player"), () => (picturesWaiting ? 1000 : 1));
 let clock = { stats: null, since: performance.now() };
 
 // Events are handled strictly one after another, so a picture is never taken
@@ -13,6 +17,7 @@ const enqueue = (work) => { chain = chain.then(work).catch((error) => console.er
 
 new EventSource("/api/events").onmessage = (message) => {
   const event = JSON.parse(message.data);
+  if (event.type === "snapshot") picturesWaiting += 1;
   enqueue(() => handlers[event.type](event));
 };
 
@@ -47,8 +52,12 @@ const handlers = {
   },
 
   async snapshot({ id, camera }) {
-    const { image, pattern } = await cube.picture(camera);
-    await post("/api/snapshot", { id, image, pattern });
+    try {
+      const { image, pattern } = await cube.picture(camera);
+      await post("/api/snapshot", { id, image, pattern });
+    } finally {
+      picturesWaiting -= 1;
+    }
   },
 };
 
