@@ -98,6 +98,21 @@ class LeaderboardTests(unittest.TestCase):
                                          {"level": 7, "solved": 0, "tried": 1}])
         self.assertEqual((board[1]["highest"], board[1]["solved"], board[1]["moves_when_solved"]), (0, 0, None))
 
+    def test_a_ladder_is_finished_when_a_level_is_failed_ten_times_or_the_top_is_solved(self):
+        self.assertFalse(runs.finished({1: [False] * 9}))
+        self.assertTrue(runs.finished({1: [False] * 10}))
+        self.assertFalse(runs.finished({1: [False, True]}))
+        self.assertFalse(runs.finished({1: [True], 3: [True], 7: [False] * 4}))
+        self.assertTrue(runs.finished({1: [True], 3: [True], 7: [False] * 10}))
+        self.assertTrue(runs.finished({1: [True], 3: [True], 7: [True], 20: [False, True]}))
+
+    def test_an_unfinished_ladder_can_be_picked_up_where_it_stopped(self):
+        self.cube("m", "20261223-100000", 1, 1, True)
+        self.cube("m", "20261223-100000", 2, 3, False)
+        ladder, played = runs.unfinished_ladder("m", self.folder)
+        self.assertEqual((ladder, played), ("20261223-100000", {1: [True], 3: [False]}))
+        self.assertEqual(runs.unfinished_ladder("nobody", self.folder), (None, {}))
+
     def test_only_a_models_latest_ladder_counts(self):
         self.cube("m", "20261223-100000", 1, 1, True)
         self.cube("m", "20261224-100000", 1, 1, False)

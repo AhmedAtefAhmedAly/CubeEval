@@ -144,31 +144,37 @@ def run(args, model):
 
 
 def bench(args, model):
-    """Put a model through the ladder: a fixed number of cubes, harder each time it solves one."""
+    """Put a model through the ladder, carrying on from where an unfinished ladder stopped."""
+    ladder, played = runs.unfinished_ladder(model.name)
     args.length, args.seed = protocol.LADDER[0], protocol.ladder_seed(protocol.LADDER[0], 0)
     app = start_for_model(args, model)
-    ladder = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
-    print(f"{model.name} starts the ladder: {protocol.LADDER_RUNS} cubes, levels "
-          f"{', '.join(map(str, protocol.LADDER))} turns (rules version {protocol.VERSION}).")
+    if played:
+        print(f"{model.name} carries on its ladder: {sum(map(len, played.values()))} cubes already played.")
+    else:
+        ladder = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+        print(f"{model.name} starts the ladder: levels {', '.join(map(str, protocol.LADDER))} turns, "
+              f"up to {protocol.TRIES_PER_LEVEL} cubes at each (rules version {protocol.VERSION}).")
 
-    step = 0                               # where the model stands on the ladder
-    attempts = [0] * len(protocol.LADDER)  # cubes tried so far at each level
+    number = sum(map(len, played.values()))
     highest = 0
     try:
-        for number in range(1, protocol.LADDER_RUNS + 1):
-            level = protocol.LADDER[step]
-            session = app.new_session(level, protocol.ladder_seed(level, attempts[step]))
-            attempts[step] += 1
-            result = agent.play(session, model, token_guard=args.token_guard)
-            if session.fault:
-                sys.exit(f"Cube {number} did not take place, so the ladder stopped: {session.fault}")
-            runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level})
-            print(f"Cube {number} of {protocol.LADDER_RUNS}, {level}-turn: {describe(result)}. {tokens(session)}.")
-            if result["solved"]:
-                highest = max(highest, level)
-                step = min(step + 1, len(protocol.LADDER) - 1)
+        for level in protocol.LADDER:
+            tried = list(played.get(level, []))    # True or False for each cube already played at this level
+            while not any(tried) and len(tried) < protocol.TRIES_PER_LEVEL:
+                number += 1
+                session = app.new_session(level, protocol.ladder_seed(level, len(tried)))
+                result = agent.play(session, model, token_guard=args.token_guard)
+                if session.fault:
+                    sys.exit(f"Cube {number} did not take place, so the ladder stopped: {session.fault}")
+                runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level, "attempt": len(tried) + 1})
+                tried.append(bool(result["solved"]))
+                print(f"Cube {number}, {level}-turn, try {len(tried)} of {protocol.TRIES_PER_LEVEL}: "
+                      f"{describe(result)}. {tokens(session)}.")
+            if not any(tried):
+                break
+            highest = level
     except KeyboardInterrupt:
-        sys.exit("\nStopped. The cubes finished so far are saved; the ladder is incomplete.")
+        sys.exit("\nStopped. The cubes finished so far are saved; run the same command to carry on.")
     print(f"Ladder finished. Highest level solved: {f'{highest}-turn' if highest else 'none'}.")
     if not args.headless:
         keep_open()

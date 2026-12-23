@@ -17,12 +17,12 @@ INSTRUCTIONS = "Solve the Rubik's cube using the tools. Call submit when it is s
 # repeatable as a model allows.
 TEMPERATURE = 0
 
-# The ladder every model climbs for the leaderboard. A model gets LADDER_RUNS
-# cubes in total. It starts on the first level; each cube it solves moves it
-# up one level, and a cube it fails keeps it where it is. A level is the
-# number of turns in the scramble.
+# The ladder every model climbs for the leaderboard. A level is the number of
+# turns in the scramble. A model gets up to TRIES_PER_LEVEL cubes at a level.
+# The first one it solves moves it up to the next level; if it solves none of
+# them, its ladder ends there.
 LADDER = (1, 3, 7, 20)
-LADDER_RUNS = 10
+TRIES_PER_LEVEL = 10
 
 
 def ladder_seed(level, attempt):

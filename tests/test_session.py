@@ -132,8 +132,8 @@ class AttemptTests(unittest.TestCase):
         from cubeeval.session import make_scramble
         for level in protocol.LADDER:
             scrambles = [tuple(make_scramble(level, protocol.ladder_seed(level, attempt)))
-                         for attempt in range(protocol.LADDER_RUNS)]
-            self.assertEqual(len(set(scrambles)), protocol.LADDER_RUNS, f"repeated cube at level {level}")
+                         for attempt in range(protocol.TRIES_PER_LEVEL)]
+            self.assertEqual(len(set(scrambles)), protocol.TRIES_PER_LEVEL, f"repeated cube at level {level}")
         self.assertEqual(make_scramble(7, protocol.ladder_seed(7, 2)), make_scramble(7, protocol.ladder_seed(7, 2)))
 
     def test_the_scramble_is_the_same_for_the_same_seed(self):

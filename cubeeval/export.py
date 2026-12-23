@@ -46,7 +46,7 @@ def export(folder, base=""):
     listed = {name: model.describe() for name, model in models.load_models().items()}
     summaries = [run for run in runs.summaries() if not run["person"]]
     data({"runs": summaries, "models": listed}, "runs.json")
-    data({"rules_version": protocol.VERSION, "ladder": protocol.LADDER, "cubes": protocol.LADDER_RUNS,
+    data({"rules_version": protocol.VERSION, "ladder": protocol.LADDER, "tries": protocol.TRIES_PER_LEVEL,
           "models": runs.leaderboard(listed), "as_text": runs.text_reference()}, "leaderboard.json")
 
     page("leaderboard.html", "leaderboard")

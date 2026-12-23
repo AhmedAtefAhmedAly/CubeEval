@@ -31,7 +31,7 @@ def site_data():
         "tools": for_web(tools_for(person=True)),
         "ladder": [{"level": level,
                     "cubes": [make_scramble(level, protocol.ladder_seed(level, attempt))
-                              for attempt in range(protocol.LADDER_RUNS)]}
+                              for attempt in range(protocol.TRIES_PER_LEVEL)]}
                    for level in protocol.LADDER],
     }
 
@@ -148,7 +148,7 @@ def make_handler(app):
             if path == "/api/leaderboard":
                 listed = {name: model.describe() for name, model in models.load_models().items()}
                 return self._json({"rules_version": protocol.VERSION, "ladder": protocol.LADDER,
-                                   "cubes": protocol.LADDER_RUNS, "models": runs.leaderboard(listed),
+                                   "tries": protocol.TRIES_PER_LEVEL, "models": runs.leaderboard(listed),
                                    "as_text": runs.text_reference()})
             if path.startswith("/api/runs/"):
                 run = runs.load(path.removeprefix("/api/runs/"))
