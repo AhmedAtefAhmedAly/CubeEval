@@ -20,6 +20,7 @@ body { background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -app
 .nav a:hover { color: var(--text); }
 .nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .nav .brand { position: absolute; left: 20px; color: var(--text); font-weight: 650; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.nav .author { position: absolute; right: 20px; font-size: 13px; }
 .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 480px; }
@@ -146,6 +147,7 @@ a.square:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
   main { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .nav { justify-content: flex-end; gap: 16px; padding: 0 14px; }
   .nav .brand { left: 14px; }
+  .nav .author { display: none; }   /* no room beside the page links on a phone */
   .cube { padding: 10px 14px; gap: 6px; }
   #player { width: min(100%, 40dvh); }
   .cube .stats { gap: 28px; }
