@@ -24,7 +24,8 @@ REPLY_WAIT_SECONDS = 600
 # A busy or rate-limited server is asked again after each of these waits.
 RETRY_WAITS = (5, 15, 30, 60)
 BUSY = (429, 500, 502, 503, 504, 529)
-UNPAID = (402,)   # the account behind the key is out of credit: no fault of the model
+UNPAID = (402,)   # the account behind the key is short of credit: no fault of the model
+UNPAID_WAIT_SECONDS = 120   # credit held for other requests in progress comes back when they end
 
 
 class ModelError(Exception):
@@ -105,8 +106,8 @@ def send(model, url, body, headers):
                 return json.load(response)
         except urllib.error.HTTPError as error:
             detail = error.read().decode(errors="replace")[:500]
-            if error.code in BUSY and wait is not None:
-                time.sleep(wait)
+            if error.code in BUSY + UNPAID and wait is not None:
+                time.sleep(UNPAID_WAIT_SECONDS if error.code in UNPAID else wait)
                 continue
             raise ModelError(f"{model.name} refused the request ({error.code}): {detail}",
                              unavailable=error.code in BUSY + UNPAID) from error
