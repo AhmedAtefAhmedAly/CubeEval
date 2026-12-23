@@ -1,5 +1,5 @@
 // The Watch section, three pages deep:
-//   /watch/                     every model, smallest first
+//   /watch/                     every model, most cubes solved first
 //   /watch/?model=MODEL         that model's saved runs
 //   /watch/?model=MODEL&run=RUN one run, played back on the cube
 import { loadRecord, loadRuns, watchLink } from "./data.js";
@@ -23,7 +23,7 @@ function make(tag, className, text) {
   return element;
 }
 
-// The models that have played, each with its cubes newest first.
+// The models that have played, most cubes solved first, each with its cubes newest first.
 async function loadModels() {
   const { models, cubes } = await loadRuns();
   const found = new Map();
@@ -32,8 +32,10 @@ async function loadModels() {
     found.get(cube.model).runs.push(cube);
   }
   for (const entry of found.values()) entry.runs.sort((a, b) => b.started.localeCompare(a.started));
-  const size = (entry) => entry.about?.size ?? Infinity;
-  return [...found.values()].sort((a, b) => size(a) - size(b) || a.name.localeCompare(b.name));
+  const solved = (entry) => entry.runs.filter((cube) => cube.solved).length;
+  const label = (entry) => entry.about?.label ?? entry.name;
+  return [...found.values()].sort((a, b) => solved(b) - solved(a) || a.runs.length - b.runs.length
+    || label(a).localeCompare(label(b)));
 }
 
 function summary(runs) {
@@ -46,11 +48,11 @@ function tags(parent, about) {
   if (about) parent.appendChild(make("span", "tag", about.open ? "Open weights" : "Closed"));
 }
 
-// /watch: one card per model, smallest first. Models whose size is not published come last.
+// /watch: one card per model, most cubes solved first.
 async function showModels() {
   $("gallery").hidden = false;
   $("heading").textContent = "Watch";
-  $("lead").textContent = "Choose a model to see its saved runs. Smallest model first.";
+  $("lead").textContent = "Choose a model to see its saved runs. Most cubes solved first.";
   const models = await loadModels();
   const cards = make("div", "cards");
   for (const entry of models) {
