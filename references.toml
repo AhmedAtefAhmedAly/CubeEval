@@ -1,0 +1,21 @@
+# Results from other benchmarks, shown beside ours for comparison.
+#
+# RubiksBench gives a model the whole cube as text and reads one reply holding
+# the complete solution. CubeEval gives pictures and tools instead. The same
+# model's score on both shows what seeing and exploring cost it.
+#
+# Scores are cubes solved out of 10 at each scramble length, at the model's
+# best setting, copied by hand from the site's table. Only models that
+# CubeEval has also run are listed. Add a line when a new model is run.
+
+[rubiksbench]
+name = "RubiksBench"
+url = "https://rubiksbench.com/"
+updated = "2026-11-17"
+lengths = [6, 10, 20]
+
+[rubiksbench.solved]
+"GPT-6 Luna" = [0]
+"Claude Haiku 5.5" = [0]
+"DeepSeek V4.1 Flash" = [0]
+"GLM 5.3 Flash" = [0]

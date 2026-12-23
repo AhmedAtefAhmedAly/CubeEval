@@ -148,7 +148,8 @@ def make_handler(app):
             if path == "/api/leaderboard":
                 listed = {name: model.describe() for name, model in models.load_models().items()}
                 return self._json({"rules_version": protocol.VERSION, "ladder": protocol.LADDER,
-                                   "cubes": protocol.LADDER_RUNS, "models": runs.leaderboard(listed)})
+                                   "cubes": protocol.LADDER_RUNS, "models": runs.leaderboard(listed),
+                                   "as_text": runs.text_reference()})
             if path.startswith("/api/runs/"):
                 run = runs.load(path.removeprefix("/api/runs/"))
                 return self._json(run) if run else self._json({"error": "not found"}, 404)

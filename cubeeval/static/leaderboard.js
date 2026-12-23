@@ -32,4 +32,13 @@ board.models.forEach((model, index) => {
   cell(row, model.moves_when_solved ?? "–", "number");
   cell(row, model.looks ?? "–", "number");
   cell(row, model.seconds === null ? "–" : `${model.seconds} s`, "number");
+  // How the same model did on another benchmark that gives the cube as text.
+  const scores = board.as_text.solved[model.label];
+  cell(row, scores ? scores.map((solved, at) => `${board.as_text.lengths[at]}-move: ${solved}/10`).join(" · ") : "–", "number");
 });
+
+const source = document.createElement("a");
+source.href = board.as_text.url;
+source.textContent = board.as_text.name;
+$("source").append("From text: cubes solved when the whole cube is given as text and the answer written in one reply, from ",
+  source, `, updated ${board.as_text.updated}.`);

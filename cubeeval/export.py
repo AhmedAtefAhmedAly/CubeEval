@@ -47,7 +47,7 @@ def export(folder, base=""):
     summaries = [run for run in runs.summaries() if not run["person"]]
     data({"runs": summaries, "models": listed}, "runs.json")
     data({"rules_version": protocol.VERSION, "ladder": protocol.LADDER, "cubes": protocol.LADDER_RUNS,
-          "models": runs.leaderboard(listed)}, "leaderboard.json")
+          "models": runs.leaderboard(listed), "as_text": runs.text_reference()}, "leaderboard.json")
 
     page("leaderboard.html", "leaderboard")
     page("play.html", "play")

@@ -114,6 +114,16 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(runs.leaderboard({}, self.folder), [])
 
 
+class TextReferenceTests(unittest.TestCase):
+    def test_the_reference_names_its_source_and_gives_scores_out_of_ten(self):
+        reference = runs.text_reference()
+        self.assertTrue(reference["url"].startswith("https://"))
+        self.assertTrue(reference["solved"])
+        for name, scores in reference["solved"].items():
+            self.assertLessEqual(len(scores), len(reference["lengths"]), name)
+            self.assertTrue(all(0 <= score <= 10 for score in scores), name)
+
+
 class BrowseTests(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp())
