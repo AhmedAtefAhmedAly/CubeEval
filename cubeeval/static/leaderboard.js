@@ -122,23 +122,6 @@ for (const level of board.ladder) {
   tab.setAttribute("role", "tab");
   tab.addEventListener("click", () => show(level));
   $("tabs").append(tab);
-  $("across-head").append(Object.assign(make("th", "", turns(level)), { scope: "col" }));
-}
-
-if (humans.length) {
-  const row = $("across").insertRow();
-  row.className = "human";
-  cell(row, "Human average", "model");
-  for (const level of board.ladder) cell(row, humanAt(level) ? share(humanAt(level)) : "·", "number");
-}
-
-for (const model of board.models) {
-  const row = $("across").insertRow();
-  cell(row, nameOf(model), "model");
-  for (const level of board.ladder) {
-    const entry = at(model, level);
-    cell(row, entry ? outcome(entry) : "·", "number");
-  }
 }
 
 const leader = board.models.find((model) => model.highest);
