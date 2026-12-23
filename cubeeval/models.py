@@ -47,6 +47,12 @@ class Model:
     label: str | None = None
     size: float | None = None    # billions of parameters, when published
     api: str = "chat"            # "chat", or "responses" for OpenAI's reasoning models
+    temperature: bool = True     # False for services that refuse a fixed temperature
+
+    @property
+    def fixed_temperature(self):
+        """True when the rules' temperature is actually sent to this model."""
+        return self.temperature and self.api == "chat"
 
     @property
     def local(self):
@@ -69,7 +75,8 @@ def load_models(path=MODELS_FILE):
             raise ModelError(f"{name} in {path.name} is missing: {', '.join(missing)}.")
         models[name] = Model(name=name, url=fields["url"].rstrip("/"), model=fields["model"],
                              key_env=fields.get("key_env"), label=fields.get("label"),
-                             size=fields.get("size"), api=fields.get("api", "chat"))
+                             size=fields.get("size"), api=fields.get("api", "chat"),
+                             temperature=fields.get("temperature", True))
         if models[name].api not in ("chat", "responses"):
             raise ModelError(f"{name} in {path.name} has an unknown api: {models[name].api}.")
     return models
@@ -114,8 +121,9 @@ def ask(model, messages, tools, temperature):
         return from_responses(send(model, f"{model.url}/responses", to_responses(model, messages, tools), headers), model)
     # Anything kept for another format is left out of a chat request.
     plain = [{key: value for key, value in message.items() if key != "raw"} for message in messages]
-    body = {"model": model.model, "messages": plain, "tools": tools,
-            "temperature": temperature, "stream": False}
+    body = {"model": model.model, "messages": plain, "tools": tools, "stream": False}
+    if model.temperature:
+        body["temperature"] = temperature
     reply = send(model, f"{model.url}/chat/completions", body, headers)
     try:
         message = reply["choices"][0]["message"]

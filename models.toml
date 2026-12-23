@@ -13,6 +13,7 @@
 #            that need one. The key itself never goes in this file.
 #   api      "responses" for OpenAI's own reasoning models, which need that
 #            format to reason and call tools together. Leave it out otherwise.
+#   temperature  false for a service that refuses a fixed temperature.
 
 # Local models, smallest first. The local server holds one model at a time, so
 # start it with the model you want before running that model here.
@@ -62,6 +63,13 @@ label = "GPT-6 Luna"
 key_env = "OPENAI_API_KEY"
 api = "responses"
 
+[claude-haiku]
+url = "https://api.anthropic.com/v1"
+model = "claude-haiku-5-5"
+label = "Claude Haiku 5.5"
+key_env = "ANTHROPIC_API_KEY"
+temperature = false
+
 # Low-cost models on OpenRouter, paid for from the OpenRouter balance.
 
 [or-qwen4-35b]
@@ -103,12 +111,6 @@ key_env = "OPENROUTER_API_KEY"
 url = "https://openrouter.ai/api/v1"
 model = "mistralai/mistral-5-flash"
 label = "Mistral 5 Flash"
-key_env = "OPENROUTER_API_KEY"
-
-[or-claude-haiku]
-url = "https://openrouter.ai/api/v1"
-model = "anthropic/claude-haiku-5.5"
-label = "Claude Haiku 5.5"
 key_env = "OPENROUTER_API_KEY"
 
 [or-deepseek-flash]

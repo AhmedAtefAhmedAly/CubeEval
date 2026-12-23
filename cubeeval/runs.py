@@ -46,8 +46,8 @@ def record(session, model=None, ladder=None):
         "ladder": ladder,
         "rules": {} if session.person else {
             "instructions": protocol.INSTRUCTIONS,
-            # Reasoning models reached in the responses format set their own.
-            "temperature": protocol.TEMPERATURE if model is None or model.api == "chat" else None,
+            # Some services refuse a fixed temperature and set their own.
+            "temperature": protocol.TEMPERATURE if model is None or model.fixed_temperature else None,
         },
         "cube": {
             "seed": session.seed,
