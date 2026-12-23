@@ -102,6 +102,16 @@ class LoopTests(unittest.TestCase):
         self.assertEqual([(e["kind"], e["text"]) for e in session.log[:2]],
                          [("thinking", "Thinking it over."), ("say", "Done.")])
 
+    def test_reasoning_left_inside_the_reply_is_separated_out(self):
+        session = new_session()
+        ask = replies({"content": "<think>The top looks wrong.</think>\n\nI will turn it.",
+                       "tool_calls": [call("turn", {"moves": ["U"]})]},
+                      {"content": "Still thinking.</think>", "tool_calls": [call("submit", {}, id="c2")]})
+        agent.play(session, MODEL, ask=ask)
+        self.assertEqual([(e["kind"], e.get("text")) for e in session.log if e["kind"] != "call"],
+                         [("thinking", "The top looks wrong."), ("say", "I will turn it."),
+                          ("thinking", "Still thinking.")])
+
     def test_there_is_no_turn_limit(self):
         session = new_session()
         many = [{"content": "", "tool_calls": [call("turn", {"moves": ["R"]})]}] * 300

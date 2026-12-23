@@ -9,6 +9,20 @@ from . import models, protocol
 from .tools import for_model
 
 
+def split_thinking(reply):
+    """A model's reasoning and what it then said, as two pieces of text.
+
+    Some servers hand the reasoning over separately. Others leave it in the
+    reply between <think> and </think>, sometimes without the opening tag.
+    """
+    thinking = reply.get("reasoning_content") or reply.get("reasoning") or ""
+    said = reply.get("content") or ""
+    if "</think>" in said:
+        inside, said = said.split("</think>", 1)
+        thinking = (thinking + "\n" + inside.replace("<think>", "")).strip()
+    return thinking.strip(), said.strip()
+
+
 def play(session, model, ask=models.ask):
     """Run one attempt on the session's cube. Returns the session's final numbers."""
     tools = for_model(session.tools)
@@ -27,11 +41,11 @@ def play(session, model, ask=models.ask):
         messages.append({"role": "assistant", "content": reply.get("content") or "",
                          **({"tool_calls": calls} if calls else {})})
 
-        thinking = reply.get("reasoning_content") or reply.get("reasoning")
+        thinking, said = split_thinking(reply)
         if thinking:
             session.say(thinking, thinking=True)
-        if reply.get("content"):
-            session.say(reply["content"])
+        if said:
+            session.say(said)
         if not calls:
             session.stop("The model stopped without calling submit.")
             break

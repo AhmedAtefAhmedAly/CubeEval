@@ -5,10 +5,6 @@ const $ = (id) => document.getElementById(id);
 
 const board = await fetch(`${BASE}/api/leaderboard.json`).then((response) => response.json());
 $("lead").textContent = `How far each model climbed the ladder, under rules version ${board.rules_version}.`;
-$("how").textContent = `Every model gets ${board.cubes} cubes. It starts on a ${board.ladder[0]}-turn scramble; `
-  + `each cube it solves moves it up a level (${board.ladder.join(", ")} turns) and a failed cube keeps it where it is. `
-  + "Models are ranked by the highest level solved, then by cubes solved, then by fewer moves. "
-  + "Looks and time are averages over all of a model's cubes.";
 $("none").hidden = board.models.length > 0;
 
 function cell(row, text, className = "") {

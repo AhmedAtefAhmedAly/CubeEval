@@ -15,11 +15,11 @@
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
 
-.nav { display: flex; align-items: center; gap: 24px; height: 52px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+.nav { position: relative; display: flex; align-items: center; justify-content: center; gap: 28px; height: 52px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .nav a:hover { color: var(--text); }
 .nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
-.nav .brand { color: var(--text); font-weight: 650; font-size: 15px; margin-right: 8px; display: inline-flex; align-items: center; gap: 8px; }
+.nav .brand { position: absolute; left: 20px; color: var(--text); font-weight: 650; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 480px; }
@@ -80,7 +80,6 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .runs .tag { margin-left: 8px; }
 .runs a { color: var(--call); }
 .board .model { font-weight: 600; }
-.lead.small { font-size: 13px; margin-top: 4px; }
 .command-line { font: 13px/1.6 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
 .group p { margin: 0 0 12px; }
 .group code { font: 13px var(--mono); }
@@ -112,5 +111,6 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
   main { grid-template-columns: 1fr; grid-template-rows: auto minmax(320px, 1fr); }
   body { height: auto; min-height: 100%; }
   .tools { flex-wrap: wrap; gap: 6px 14px; }
+  .nav { justify-content: flex-end; gap: 18px; }
   .chat { border-left: 0; border-top: 1px solid var(--line); }
 }
