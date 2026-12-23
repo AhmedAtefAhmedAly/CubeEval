@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import models, protocol, runs
 from .session import Session, make_scramble
-from .tools import ToolError, for_web, tools_for
+from .tools import PictureUnavailable, for_web, tools_for
 
 STATIC = Path(__file__).parent / "static"
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}
@@ -73,7 +73,7 @@ class BrowserRenderer:
 
     def snapshot(self, camera, move_count):
         if self.hub.count() == 0:
-            raise ToolError("No cube page is open, so no picture can be taken. Open the page and try again.")
+            raise PictureUnavailable("No cube page is open, so no picture can be taken.")
         request = uuid.uuid4().hex
         arrived = threading.Event()
         with self.lock:
@@ -83,7 +83,7 @@ class BrowserRenderer:
         with self.lock:
             answer = self.waiting.pop(request)
         if not answered:
-            raise ToolError("The cube page did not send a picture in time. Keep its window visible and try again.")
+            raise PictureUnavailable("The cube page did not send a picture in time.")
         return answer["image"], answer["pattern"]
 
     def deliver(self, request, image, pattern):

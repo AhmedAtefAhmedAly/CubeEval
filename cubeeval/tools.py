@@ -24,6 +24,11 @@ class ToolError(Exception):
     """A tool call that could not be carried out. The message is shown to the caller."""
 
 
+class PictureUnavailable(ToolError):
+    """No picture of the cube could be taken. That is the benchmark failing, not
+    the player, so an attempt it happens in is not a result."""
+
+
 @dataclass(frozen=True)
 class Parameter:
     name: str
@@ -70,7 +75,7 @@ class Tool:
 def look(session):
     picture, pattern = session.renderer.snapshot(session.camera(), len(session.moves))
     if pattern_to_state(pattern) != session.cube.to_string():
-        raise ToolError("The picture did not match the cube. No picture was returned.")
+        raise PictureUnavailable("The picture did not match the cube. No picture was returned.")
     session.looks += 1
     return "Picture of the cube from the current view.", picture
 

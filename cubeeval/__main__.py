@@ -7,7 +7,10 @@
 """
 
 import argparse
+import shutil
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
@@ -31,6 +34,9 @@ def main():
     parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+    parser.add_argument("--headless", action="store_true",
+                        help="for run and bench: take the pictures in a browser with no window, "
+                             "so nothing has to stay open on screen")
     args = parser.parse_args()
 
     if args.command == "play":
@@ -53,9 +59,29 @@ def start(args, player=None):
     server, app = serve(args.port, player, args.length, args.seed)
     url = f"http://127.0.0.1:{args.port}/{'live' if player else 'play'}"
     print(f"Open {url}")
-    if not args.no_browser:
+    if player and args.headless:
+        open_without_a_window(url)
+    elif not args.no_browser:
         webbrowser.open(url)
     return server, app
+
+
+def open_without_a_window(url):
+    """Open the page in a Chrome that has no window. A page in a hidden or
+    minimised window stops drawing, and then no picture can be taken; a
+    windowless browser has no such problem. It closes when this program ends."""
+    chrome = next((path for name in ("google-chrome", "chromium", "chromium-browser")
+                   if (path := shutil.which(name))), None)
+    if chrome is None:
+        sys.exit("--headless needs Google Chrome or Chromium, and neither was found.")
+    profile = tempfile.mkdtemp(prefix="cubeeval-browser-")
+    browser = subprocess.Popen(
+        [chrome, "--headless=new", "--no-first-run", "--disable-extensions", f"--user-data-dir={profile}",
+         "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist",
+         "--remote-debugging-port=0", "--window-size=900,700", url],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    import atexit
+    atexit.register(lambda: (browser.terminate(), shutil.rmtree(profile, ignore_errors=True)))
 
 
 def play(args):

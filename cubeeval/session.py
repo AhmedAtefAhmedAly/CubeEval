@@ -10,7 +10,7 @@ import threading
 import time
 
 from .cube import MOVES, Cube
-from .tools import ToolError, for_web, tools_for
+from .tools import PictureUnavailable, ToolError, for_web, tools_for
 
 # The camera sits at one of eight corners of the cube, so every view shows
 # three faces. Longitude 45 shows the front and right faces; each step to the
@@ -132,6 +132,12 @@ class Session:
                 ok = True
             except ToolError as error:
                 text, ok = str(error), False
+                if isinstance(error, PictureUnavailable):
+                    # Without a picture the player is blind through no fault
+                    # of its own, so the attempt ends here and is not a result.
+                    self.fault = text
+                    self.finished = time.time()
+                    self.solved = self.cube.is_solved()
             return self._record(kind="call", tool=name, args=arguments, ok=ok, text=text, image=picture,
                                 applied=self.moves[moves_before:], camera=self.camera())
 

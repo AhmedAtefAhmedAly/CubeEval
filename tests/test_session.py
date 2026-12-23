@@ -87,6 +87,20 @@ class AttemptTests(unittest.TestCase):
         self.assertIn("rotate_view, turn, submit", entry["text"])
         self.assertNotIn("looks", session.call("submit")["text"])
 
+    def test_a_picture_that_cannot_be_taken_ends_the_attempt_as_no_result(self):
+        from cubeeval.tools import PictureUnavailable
+
+        class NoPictures:
+            def snapshot(self, camera, moves):
+                raise PictureUnavailable("The cube page did not send a picture in time.")
+
+        session = Session(renderer=NoPictures(), publish=lambda event: None, length=3, seed=7)
+        entry = session.call("look")
+        self.assertFalse(entry["ok"])
+        self.assertEqual(session.fault, "The cube page did not send a picture in time.")
+        self.assertIsNotNone(session.finished)
+        self.assertFalse(session.call("turn", {"moves": ["R"]})["ok"])
+
     def test_submitting_an_unsolved_cube_is_not_solved(self):
         session, _ = new_session()
         self.assertTrue(session.call("submit")["text"].startswith("Not solved"))
