@@ -23,8 +23,13 @@ def split_thinking(reply):
     return thinking.strip(), said.strip()
 
 
-def play(session, model, ask=models.ask):
-    """Run one attempt on the session's cube. Returns the session's final numbers."""
+def play(session, model, ask=models.ask, token_guard=None):
+    """Run one attempt on the session's cube. Returns the session's final numbers.
+
+    token_guard protects a budget. If the attempt uses more tokens than that,
+    it is halted and marked as not having taken place, so it is never scored
+    as a failure: the rules themselves put no limit on a model.
+    """
     tools = for_model(session.tools)
     messages = [{"role": "user", "content": protocol.INSTRUCTIONS}]
     first = True
@@ -43,6 +48,11 @@ def play(session, model, ask=models.ask):
         used = reply.get("usage") or {}
         session.tokens["in"] += used.get("in", 0)
         session.tokens["out"] += used.get("out", 0)
+        used = session.tokens["in"] + session.tokens["out"]
+        if token_guard is not None and used > token_guard:
+            session.stop(f"Halted after {used:,} tokens to protect the budget. This attempt is not a result.",
+                         fault=True)
+            break
         calls = reply.get("tool_calls") or []
         messages.append({"role": "assistant", "content": reply.get("content") or "",
                          **({"tool_calls": calls} if calls else {}),
