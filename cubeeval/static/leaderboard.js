@@ -80,6 +80,12 @@ function humanRow(level) {
 function show(level) {
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.level === String(level));
   const reached = board.models.filter((model) => at(model, level));
+  $("lead").textContent = `Can a model solve a Rubik's cube scrambled with ${turns(level)}, seeing it only in pictures? `
+    + `Each model looks at the cube and turns it with the same tools you get on the Play page, with up to ${board.tries} cubes to solve one.`;
+  // The count beside the leader follows the level being shown.
+  $("solvers-label").textContent = `All models · ${turns(level)}`;
+  $("solvers").textContent = `${reached.filter((model) => at(model, level).solved).length} of ${board.models.length}`;
+  $("solvers-note").textContent = `models solved a ${level}-turn cube`;
   const tryOf = (model) => {
     const entry = at(model, level);
     return entry.solved ? entry.cubes.findIndex((cube) => cube.solved) : Infinity;
@@ -138,7 +144,6 @@ for (const model of board.models) {
 const leader = board.models.find((model) => model.highest);
 $("leader-label").textContent = leader ? `Leader · ${turns(leader.highest)}` : "Leader";
 $("leader").textContent = leader ? leader.label : "No cube solved yet";
-$("solvers").textContent = `${board.models.filter((model) => model.solved).length} of ${board.models.length}`;
 $("ladder-rule").textContent = `Scrambles of ${board.ladder.join(", ")} turns. A model gets up to ${board.tries} cubes at a level. `
   + "The first one it solves moves it up; if it solves none, its ladder ends there.";
 
