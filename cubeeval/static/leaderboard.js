@@ -1,5 +1,6 @@
 // The Leaderboard page: every model's standing on the ladder under the current rules.
-import { BASE } from "./shared.js";
+import { leaderboard } from "./board.js";
+import { loadRuns, site, watchLink } from "./data.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,7 +18,8 @@ function cell(row, content, className = "") {
   return td;
 }
 
-const board = await fetch(`${BASE}/api/leaderboard.json`).then((response) => response.json());
+const { models, cubes } = await loadRuns();
+const board = { ladder: site.ladder.map((entry) => entry.level), tries: site.tries, models: leaderboard(models, cubes) };
 const turns = (level) => `${level} turn${level === 1 ? "" : "s"}`;
 const at = (model, level) => model.levels.find((entry) => entry.level === level);
 
@@ -44,7 +46,7 @@ function strip(entry) {
     }
     const outcome = cube.solved ? "solved" : cube.submitted ? "wrong" : "quit";
     const square = make("a", `square ${outcome}`);
-    square.href = `${BASE}/watch/${cube.id.replace("models/", "")}/`;
+    square.href = watchLink(...cube.id.split("/").slice(1));
     square.title = `Cube ${index + 1}: ${{ solved: "solved", wrong: "submitted, not solved", quit: "stopped without submitting" }[outcome]}`;
     squares.append(square);
   }

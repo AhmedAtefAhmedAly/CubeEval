@@ -1,14 +1,17 @@
 """Checks that a saved attempt holds what is needed to repeat and verify it."""
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from cubeeval import protocol, runs  # noqa: E402
+from cubeeval import database, protocol, runs  # noqa: E402
 from cubeeval.cube import Cube, inverse  # noqa: E402
 from cubeeval.models import Model  # noqa: E402
 from cubeeval.session import Session  # noqa: E402
@@ -73,7 +76,7 @@ class SaveTests(unittest.TestCase):
         self.assertEqual(len(runs.load_all(self.folder)), 2)
 
 
-class LeaderboardTests(unittest.TestCase):
+class LadderTests(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp())
 
@@ -84,27 +87,6 @@ class LeaderboardTests(unittest.TestCase):
         session.call("submit")
         return runs.save(session, Model(player, "http://x", "x"),
                          ladder={"id": ladder, "cube": number, "level": level}, folder=self.folder)
-
-    def test_models_are_ranked_by_highest_level_solved(self):
-        for number, (level, solve) in enumerate([(1, True), (3, True), (6, False)], start=1):
-            self.cube("climber", "20261223-100000", number, level, solve)
-        self.cube("stuck", "20261223-110000", 1, 1, False)
-        self.cube("stuck", "20261223-110000", 2, 1, False)
-        board = runs.leaderboard({"climber": {"label": "Climber", "size": 2, "open": True}}, self.folder)
-        self.assertEqual([row["name"] for row in board], ["climber", "stuck"])
-        top = board[0]
-        self.assertEqual((top["label"], top["highest"], top["solved"], top["cubes"]), ("Climber", 3, 2, 3))
-        self.assertEqual([(level["level"], level["solved"], level["tried"]) for level in top["levels"]],
-                         [(1, 1, 1), (3, 1, 1), (6, 0, 1)])
-        self.assertEqual([[cube["solved"] for cube in level["cubes"]] for level in top["levels"]], [[True], [True], [False]])
-        self.assertTrue(all(cube["id"].startswith("models/climber/") for level in top["levels"] for cube in level["cubes"]))
-        self.assertEqual((board[1]["highest"], board[1]["solved"], board[1]["moves_when_solved"]), (0, 0, None))
-
-    def test_cost_comes_from_tokens_and_the_models_price(self):
-        data = {"result": {"tokens": {"in": 2_000_000, "out": 1_000_000}}}
-        self.assertAlmostEqual(runs.cost(data, (0.10, 0.50)), 0.70)
-        self.assertIsNone(runs.cost(data, None))
-        self.assertIsNone(runs.cost({"result": {}}, (0.10, 0.50)))
 
     def test_a_ladder_is_finished_when_a_level_is_failed_ten_times_or_the_top_is_solved(self):
         self.assertFalse(runs.finished({1: [False] * 9}))
@@ -121,40 +103,89 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual((ladder, played), ("20261223-100000", {1: [True], 3: [False]}))
         self.assertEqual(runs.unfinished_ladder("nobody", self.folder), (None, {}))
 
-    def test_only_a_models_latest_ladder_counts(self):
+    def test_only_a_models_latest_ladder_under_the_current_rules_counts(self):
         self.cube("m", "20261223-100000", 1, 1, True)
         self.cube("m", "20261224-100000", 1, 1, False)
-        [row] = runs.leaderboard({}, self.folder)
-        self.assertEqual((row["highest"], row["cubes"]), (0, 1))
-
-    def test_single_runs_people_and_old_rules_do_not_count(self):
-        runs.save(solved_session(player="m"), Model("m", "http://x", "x"), folder=self.folder)
-        runs.save(solved_session(person=True, player="Ahmed"), folder=self.folder)
-        old = self.cube("m", "20261223-100000", 1, 1, True)
-        data = json.loads(old.read_text())
-        data["rules_version"] = protocol.VERSION - 1
-        old.write_text(json.dumps(data))
-        self.assertEqual(runs.leaderboard({}, self.folder), [])
+        runs.save(solved_session(player="m"), Model("m", "http://x", "x"), folder=self.folder)   # not a ladder cube
+        ladder, cubes = runs.ladders(self.folder)["m"]
+        self.assertEqual((ladder, [bool(data["result"]["solved"]) for data in cubes]), ("20261224-100000", [False]))
+        for path in self.folder.glob("models/m/*.json"):
+            data = json.loads(path.read_text())
+            data["rules_version"] = protocol.VERSION - 1
+            path.write_text(json.dumps(data))
+        self.assertEqual(runs.ladders(self.folder), {})
 
 
-class BrowseTests(unittest.TestCase):
+class DatabaseTests(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp())
-        self.path = runs.save(solved_session(player="Test Model"), MODEL, folder=self.folder)
-        self.id = self.path.relative_to(self.folder).with_suffix("").as_posix()
 
-    def test_the_summary_describes_a_run_and_gives_its_id(self):
-        [summary] = runs.summaries(self.folder)
-        self.assertEqual(summary["id"], self.id)
-        self.assertEqual((summary["player"], summary["person"]), ("Test Model", False))
-        self.assertEqual((summary["solved"], summary["moves"], summary["scramble_length"]), (True, 3, 3))
+    def test_a_saved_run_goes_by_its_path_under_the_runs_folder(self):
+        path = runs.save(solved_session(player="Test Model"), MODEL, folder=self.folder)
+        [(run_id, data)] = runs.saved(self.folder)
+        self.assertEqual(run_id, runs.run_id(path, self.folder))
+        self.assertTrue(run_id.startswith("models/test-model/") and run_id.endswith("-seed7"))
+        self.assertEqual(data["cube"]["seed"], 7)
 
-    def test_a_run_loads_by_its_id(self):
-        self.assertEqual(runs.load(self.id, self.folder)["cube"]["seed"], 7)
+    def test_a_ladder_cube_becomes_a_row_with_the_whole_record(self):
+        path = runs.save(solved_session(player="m"), Model("m", "http://x", "x"),
+                         ladder={"id": "20261223-100000", "cube": 4, "level": 3}, folder=self.folder)
+        data = json.loads(path.read_text())
+        row = database.run_row("models/m/x", data)
+        self.assertEqual((row["id"], row["model"], row["ladder"], row["cube"], row["level"]),
+                         ("models/m/x", "m", "20261223-100000", 4, 3))
+        self.assertEqual((row["solved"], row["submitted"], row["moves"], row["rules_version"]),
+                         (True, True, 3, protocol.VERSION))
+        self.assertEqual(row["record"], data)
 
-    def test_an_id_that_is_not_a_run_loads_nothing(self):
-        for bad in ("../secrets", "models/../../etc/passwd", "models/test-model/nothing", ""):
-            self.assertIsNone(runs.load(bad, self.folder), bad)
+    def test_a_model_becomes_a_row_with_its_price(self):
+        priced = Model("p", "http://x", "x", label="P", size=8, open=True, price=(0.1, 0.5))
+        self.assertEqual(database.model_row(priced), {"name": "p", "label": "P", "size": 8, "open": True,
+                                                      "price_in": 0.1, "price_out": 0.5})
+        self.assertEqual(database.model_row(Model("q", "http://x", "x"))["price_in"], None)
+
+    def test_only_ladder_cubes_are_sent_and_nothing_without_the_secret_key(self):
+        single = json.loads(runs.save(solved_session(player="m"), MODEL, folder=self.folder).read_text())
+        self.assertFalse(database.send_run("models/m/x", single))
+        cube = {**single, "ladder": {"id": "a", "cube": 1, "level": 1}}
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(database.can_write())
+            with self.assertRaises(database.DatabaseError):
+                database.send_run("models/m/x", cube)
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class BoardTests(unittest.TestCase):
+    """The page's own ranking, run in node."""
+
+    def board(self, models, cubes):
+        done = subprocess.run(["node", os.path.join(os.path.dirname(__file__), "board_check.mjs")],
+                              input=json.dumps({"models": models, "cubes": cubes}),
+                              capture_output=True, text=True, check=True)
+        return json.loads(done.stdout)
+
+    def cube(self, model, ladder, number, level, solved, moves=3, tokens=(1_000_000, 100_000)):
+        return {"id": f"models/{model}/{ladder}-{number}", "model": model, "ladder": ladder, "cube": number,
+                "level": level, "solved": solved, "submitted": True, "moves": moves, "looks": 2, "seconds": 1.0,
+                "tokens_in": tokens[0], "tokens_out": tokens[1]}
+
+    def test_models_are_ranked_by_highest_level_then_fewer_cubes(self):
+        cubes = [self.cube("slow", "a", 1, 1, False), self.cube("slow", "a", 2, 1, True), self.cube("slow", "a", 3, 3, True),
+                 self.cube("quick", "a", 1, 1, True), self.cube("quick", "a", 2, 3, True),
+                 self.cube("stuck", "a", 1, 1, False)]
+        board = self.board([{"name": "quick", "label": "Quick", "size": 2, "open": True,
+                             "price_in": 0.1, "price_out": 0.5}], cubes)
+        self.assertEqual([row["name"] for row in board], ["quick", "slow", "stuck"])
+        top = board[0]
+        self.assertEqual((top["label"], top["highest"], top["solved"], top["cubes"]), ("Quick", 3, 2, 2))
+        self.assertEqual([(level["level"], level["solved"], level["tried"]) for level in top["levels"]], [(1, 1, 1), (3, 1, 1)])
+        self.assertAlmostEqual(top["levels"][0]["cost"], 0.15)
+        self.assertIsNone(board[1]["levels"][0]["cost"])
+        self.assertEqual((board[2]["highest"], board[2]["moves_when_solved"]), (0, None))
+
+    def test_only_a_models_latest_ladder_counts(self):
+        [row] = self.board([], [self.cube("m", "20261223-100000", 1, 1, True), self.cube("m", "20261224-100000", 1, 1, False)])
+        self.assertEqual((row["highest"], row["cubes"]), (0, 1))
 
 
 if __name__ == "__main__":

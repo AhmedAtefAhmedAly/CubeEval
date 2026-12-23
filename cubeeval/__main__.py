@@ -3,10 +3,12 @@
     python3 -m cubeeval                open the site on your own computer and play
     python3 -m cubeeval run MODEL      watch a model from models.toml play one cube
     python3 -m cubeeval bench MODEL    put a model through the ladder for the leaderboard
-    python3 -m cubeeval export FOLDER  write the Watch and Leaderboard pages as plain files
+    python3 -m cubeeval export FOLDER  write the site as plain files
+    python3 -m cubeeval upload         send every model and saved ladder cube to the database
 """
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -15,9 +17,9 @@ import threading
 import time
 import webbrowser
 
-from . import agent, protocol, runs
+from . import agent, database, protocol, runs
 from .export import export
-from .models import ModelError, get_model
+from .models import ModelError, get_model, load_models
 from .server import serve
 
 PAGE_WAIT_SECONDS = 120
@@ -25,7 +27,7 @@ PAGE_WAIT_SECONDS = 120
 
 def main():
     parser = argparse.ArgumentParser(prog="python3 -m cubeeval", description="Rubik's cube benchmark.")
-    parser.add_argument("command", nargs="?", default="play", choices=("play", "run", "bench", "export"))
+    parser.add_argument("command", nargs="?", default="play", choices=("play", "run", "bench", "export", "upload"))
     parser.add_argument("model", nargs="?", help="for run and bench: a model name from models.toml; "
                                                  "for export: the folder to write the site into")
     parser.add_argument("--base", default="", help="for export: the folder the site sits in on its host, "
@@ -47,8 +49,10 @@ def main():
     if args.command == "export":
         if not args.model:
             parser.error("export needs a folder, for example: python3 -m cubeeval export site")
-        count = export(args.model, args.base)
-        return print(f"Wrote the site to {args.model} with {count} model runs.")
+        export(args.model, args.base)
+        return print(f"Wrote the site to {args.model}.")
+    if args.command == "upload":
+        return upload()
     if not args.model:
         parser.error(f"{args.command} needs a model name, for example: python3 -m cubeeval {args.command} qwen")
     try:
@@ -127,6 +131,29 @@ def keep_open():
         print()
 
 
+def upload():
+    """Send every model and every saved ladder cube to the database."""
+    try:
+        database.send_models(load_models())
+        sent = sum(database.send_run(run_id, data) for run_id, data in runs.saved())
+    except database.DatabaseError as error:
+        sys.exit(str(error))
+    print(f"Sent {len(load_models())} models and {sent} ladder cubes to the database.")
+
+
+def send(path):
+    """Send a cube that was just saved to the database, so the site shows it at once.
+
+    The file is the record, so a failure here loses nothing: upload sends it later.
+    """
+    if not database.can_write():
+        return
+    try:
+        database.send_run(runs.run_id(path), json.loads(path.read_text()))
+    except database.DatabaseError as error:
+        print(f"Saved, but not sent to the database: {error}")
+
+
 def run(args, model):
     app = start_for_model(args, model)
     session = app.session
@@ -166,7 +193,8 @@ def bench(args, model):
                 result = agent.play(session, model, token_guard=args.token_guard)
                 if session.fault:
                     sys.exit(f"Cube {number} did not take place, so the ladder stopped: {session.fault}")
-                runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level, "attempt": len(tried) + 1})
+                send(runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level,
+                                                       "attempt": len(tried) + 1}))
                 tried.append(bool(result["solved"]))
                 print(f"Cube {number}, {level}-turn, try {len(tried)} of {protocol.TRIES_PER_LEVEL}: "
                       f"{describe(result)}. {tokens(session)}.")

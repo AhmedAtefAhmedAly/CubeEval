@@ -1,7 +1,9 @@
 """Writes the site as plain files, for a host that only serves files.
 
-The exported site has the Play, Watch and Leaderboard pages and every saved
-model run. It leaves out the Live page, which needs a model playing.
+The exported site has the Play, Watch and Leaderboard pages. The Watch and
+Leaderboard pages read the models' cubes from the database when they are
+opened, so the site does not have to be written again when a model plays.
+It leaves out the Live page, which needs a model playing.
 
     python3 -m cubeeval export FOLDER --base /CubeEval
 
@@ -13,15 +15,15 @@ import re
 import shutil
 from pathlib import Path
 
-from . import models, protocol, runs
 from .server import site_data
 
 STATIC = Path(__file__).parent / "static"
-ASSETS = ("site.css", "logo.svg", "shared.js", "cube.js", "game.js", "play.js", "watch.js", "leaderboard.js")
+ASSETS = ("site.css", "logo.svg", "shared.js", "cube.js", "game.js", "play.js", "watch.js", "leaderboard.js",
+          "data.js", "board.js")
 
 
 def export(folder, base=""):
-    """Write the whole site into folder. Returns the number of runs included."""
+    """Write the whole site into folder."""
     folder = Path(folder)
     base = "/" + base.strip("/") if base.strip("/") else ""
     if folder.exists():
@@ -38,30 +40,14 @@ def export(folder, base=""):
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(html)
 
-    def data(content, *where):
-        target = folder.joinpath("api", *where)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(content))
-
-    listed = {name: model.describe() for name, model in models.load_models().items()}
-    summaries = [run for run in runs.summaries() if not run["person"]]
-    data({"runs": summaries, "models": listed}, "runs.json")
-    data({"rules_version": protocol.VERSION, "ladder": protocol.LADDER, "tries": protocol.TRIES_PER_LEVEL,
-          "models": runs.leaderboard(listed)}, "leaderboard.json")
-
     page("leaderboard.html", "leaderboard")
     page("play.html", "play")
-    data(site_data(), "site.json")
     page("watch.html", "watch")
-    for run in summaries:
-        _, model, name = run["id"].split("/")
-        data(runs.load(run["id"]), "runs", "models", model, f"{name}.json")
-        page("watch.html", "watch", model)
-        page("watch.html", "watch", model, name)
+    (folder / "api").mkdir()
+    (folder / "api" / "site.json").write_text(json.dumps(site_data()))
 
     # The front page sends visitors to the leaderboard.
     (folder / "index.html").write_text(
         f'<!DOCTYPE html><meta charset="utf-8"><title>CubeEval</title>'
         f'<meta http-equiv="refresh" content="0; url={base}/leaderboard/">'
         f'<a href="{base}/leaderboard/">CubeEval leaderboard</a>\n')
-    return len(summaries)

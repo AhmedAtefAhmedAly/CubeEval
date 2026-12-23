@@ -13,7 +13,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import models, protocol, runs
+from . import database, protocol
 from .session import Session, make_scramble
 from .tools import PictureUnavailable, for_web, tools_for
 
@@ -28,6 +28,9 @@ def site_data():
     """What the pages read that does not change while the site is up: the
     tools a person plays with, and the ladder's cubes."""
     return {
+        "rules_version": protocol.VERSION,
+        "tries": protocol.TRIES_PER_LEVEL,
+        "database": {"url": database.URL, "key": database.PUBLISHABLE_KEY},
         "tools": for_web(tools_for(person=True)),
         "ladder": [{"level": level,
                     "cubes": [make_scramble(level, protocol.ladder_seed(level, attempt))
@@ -142,24 +145,12 @@ def make_handler(app):
                 return self._events() if app.session else self._json({"error": "no model is playing"}, 404)
             if path == "/api/site":
                 return self._json(site_data())
-            if path == "/api/runs":
-                listed = {name: model.describe() for name, model in models.load_models().items()}
-                return self._json({"runs": runs.summaries(), "models": listed})
-            if path == "/api/leaderboard":
-                listed = {name: model.describe() for name, model in models.load_models().items()}
-                return self._json({"rules_version": protocol.VERSION, "ladder": protocol.LADDER,
-                                   "tries": protocol.TRIES_PER_LEVEL, "models": runs.leaderboard(listed)})
-            if path.startswith("/api/runs/"):
-                run = runs.load(path.removeprefix("/api/runs/"))
-                return self._json(run) if run else self._json({"error": "not found"}, 404)
             if path == "/":
                 self.send_response(302)
                 self.send_header("Location", HOME)
                 self.end_headers()
                 return
-            # /watch, /watch/MODEL and /watch/MODEL/RUN are all the Watch page.
-            page = "/watch" if path.startswith("/watch/") else path
-            file = STATIC / PAGES.get(page, path.lstrip("/"))
+            file = STATIC / PAGES.get(path.rstrip("/"), path.lstrip("/"))
             if file.parent != STATIC or not file.is_file():
                 return self._json({"error": "not found"}, 404)
             self._send(200, file.read_bytes(), TYPES.get(file.suffix, "application/octet-stream"))

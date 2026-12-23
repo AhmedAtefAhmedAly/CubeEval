@@ -61,6 +61,17 @@ def record(session, model=None, ladder=None):
     }
 
 
+def run_id(path, folder=RUNS_DIR):
+    """The name a saved attempt goes by, such as models/qwen/20261222-143005-seed7."""
+    return path.relative_to(folder).with_suffix("").as_posix()
+
+
+def saved(folder=RUNS_DIR):
+    """Every saved attempt as (id, contents), oldest first."""
+    for path in sorted(folder.glob("*/*/*.json"), key=lambda path: path.name):
+        yield run_id(path, folder), json.loads(path.read_text())
+
+
 def save(session, model=None, ladder=None, folder=RUNS_DIR):
     """Write a finished attempt to the runs folder and return the file's path."""
     data = record(session, model, ladder)
@@ -114,92 +125,3 @@ def unfinished_ladder(name, folder=RUNS_DIR):
     ladder_id, cubes = ladders(folder).get(name, (None, []))
     levels = by_level(cubes)
     return (ladder_id, levels) if cubes and not finished(levels) else (None, {})
-
-
-def cost(data, price):
-    """What an attempt cost in US dollars, or None when its tokens or the model's price are not known."""
-    tokens = data["result"].get("tokens")
-    if not price or not tokens:
-        return None
-    return (tokens["in"] * price[0] + tokens["out"] * price[1]) / 1_000_000
-
-
-def leaderboard(models, folder=RUNS_DIR):
-    """Every model's standing on the ladder under the current rules, best first.
-
-    models maps a model's name to what is known about it (label, size, open, price).
-    Each model is judged on its most recent ladder. Models are ranked by the
-    highest level they solved, then by fewer cubes needed to get there, then
-    by fewer moves on the cubes they solved. Each level lists its cubes in
-    the order played, so the page can show them one by one.
-    """
-    def average(values):
-        values = [value for value in values if value is not None]
-        return sum(values) / len(values) if values else None
-
-    def rounded(value, places=1):
-        return None if value is None else round(value, places)
-
-    board = []
-    for name, (_, cubes) in ladders(folder).items():
-        known = models.get(name, {})
-        solved = [data for data in cubes if data["result"]["solved"]]
-        levels = []
-        for level in sorted({data["ladder"]["level"] for data in cubes}):
-            played = [data for data in cubes if data["ladder"]["level"] == level]
-            won = [data for data in played if data["result"]["solved"]]
-            levels.append({
-                "level": level,
-                "solved": len(won),
-                "tried": len(played),
-                "moves_when_solved": rounded(average([data["result"]["moves"] for data in won])),
-                "looks": rounded(average([data["result"]["looks"] for data in played])),
-                "cost": rounded(average([cost(data, known.get("price")) for data in played]), 4),
-                "cubes": [{"id": data["id"], "solved": bool(data["result"]["solved"]),
-                           "submitted": bool(data["result"]["submitted"])} for data in played],
-            })
-        board.append({
-            "name": name,
-            "label": known.get("label", name),
-            "size": known.get("size"),
-            "open": known.get("open"),
-            "highest": max((data["ladder"]["level"] for data in solved), default=0),
-            "solved": len(solved),
-            "cubes": len(cubes),
-            "finished": finished(by_level(cubes)),
-            "levels": levels,
-            "moves_when_solved": rounded(average([data["result"]["moves"] for data in solved])),
-        })
-    board.sort(key=lambda row: (-row["highest"], row["cubes"] if row["highest"] else 0,
-                                row["moves_when_solved"] if row["moves_when_solved"] is not None else float("inf"),
-                                row["label"]))
-    return board
-
-
-RUN_ID = re.compile(r"(models|people)/[a-z0-9-]+/[0-9]{8}-[0-9]{6}-seed[0-9]+")
-
-
-def load(run_id, folder=RUNS_DIR):
-    """One saved attempt by its id, such as models/qwen/20261222-143005-seed7. None if there is no such run."""
-    if not RUN_ID.fullmatch(run_id):
-        return None
-    path = folder / f"{run_id}.json"
-    return json.loads(path.read_text()) if path.is_file() else None
-
-
-def summaries(folder=RUNS_DIR):
-    """A short description of every saved attempt, newest first, for browsing."""
-    found = []
-    for path in sorted(folder.glob("*/*/*.json"), key=lambda path: path.name, reverse=True):
-        data = json.loads(path.read_text())
-        found.append({
-            "id": path.relative_to(folder).with_suffix("").as_posix(),
-            "player": data["player"]["name"],
-            "person": data["player"]["person"],
-            "started": data["started"],
-            "seed": data["cube"]["seed"],
-            "scramble_length": len(data["cube"]["scramble"]),
-            "ladder": data.get("ladder"),
-            **{key: data["result"][key] for key in ("solved", "submitted", "moves", "looks", "elapsed")},
-        })
-    return found

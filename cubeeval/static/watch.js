@@ -1,13 +1,16 @@
 // The Watch section, three pages deep:
-//   /watch              every model, smallest first
-//   /watch/MODEL        that model's saved runs
-//   /watch/MODEL/RUN    one run, played back on the cube
+//   /watch/                     every model, smallest first
+//   /watch/?model=MODEL         that model's saved runs
+//   /watch/?model=MODEL&run=RUN one run, played back on the cube
+import { loadRecord, loadRuns, watchLink } from "./data.js";
 import { BASE, createCube, entryElement, showNumbers, sleep, START_VIEW } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
-const [model, run] = location.pathname.slice(BASE.length).split("/").filter(Boolean).slice(1);
+const asked = new URLSearchParams(location.search);
+const model = asked.get("model");
+const run = asked.get("run");
 
-if (run) showReplay(`models/${model}/${run}`, model);
+if (model && run) showReplay(`models/${model}/${run}`, model);
 else if (model) showModel(model);
 else showModels();
 
@@ -20,15 +23,15 @@ function make(tag, className, text) {
   return element;
 }
 
-// Model runs grouped by the folder they are saved in, with what is known about each model.
+// The models that have played, each with its cubes newest first.
 async function loadModels() {
-  const { runs, models } = await fetch(`${BASE}/api/runs.json`).then((response) => response.json());
+  const { models, cubes } = await loadRuns();
   const found = new Map();
-  for (const run of runs.filter((run) => !run.person)) {
-    const folder = run.id.split("/")[1];
-    if (!found.has(folder)) found.set(folder, { folder, name: run.player, about: models[run.player], runs: [] });
-    found.get(folder).runs.push(run);
+  for (const cube of cubes) {
+    if (!found.has(cube.model)) found.set(cube.model, { name: cube.model, about: models.get(cube.model), runs: [] });
+    found.get(cube.model).runs.push(cube);
   }
+  for (const entry of found.values()) entry.runs.sort((a, b) => b.started.localeCompare(a.started));
   const size = (entry) => entry.about?.size ?? Infinity;
   return [...found.values()].sort((a, b) => size(a) - size(b) || a.name.localeCompare(b.name));
 }
@@ -52,7 +55,7 @@ async function showModels() {
   const cards = make("div", "cards");
   for (const entry of models) {
     const card = make("a", "card");
-    card.href = `${BASE}/watch/${entry.folder}`;
+    card.href = watchLink(entry.name);
     const name = card.appendChild(make("div", "card-name", entry.about?.label ?? entry.name));
     tags(name, entry.about);
     card.appendChild(make("div", "card-detail", summary(entry.runs)));
@@ -60,12 +63,12 @@ async function showModels() {
   }
   $("groups").replaceChildren(cards);
   $("none").hidden = models.length > 0;
-  $("none").textContent = "No model runs are saved yet. Run one with: python3 -m cubeeval run qwen";
+  $("none").textContent = "No model has played yet.";
 }
 
-// /watch/MODEL: that model's runs, newest first.
-async function showModel(folder) {
-  const entry = (await loadModels()).find((candidate) => candidate.folder === folder);
+// One model's runs, newest first.
+async function showModel(name) {
+  const entry = (await loadModels()).find((candidate) => candidate.name === name);
   if (!entry) {
     location.replace(`${BASE}/watch`);
     return;
@@ -76,7 +79,7 @@ async function showModel(folder) {
   $("crumbs").hidden = false;
   $("heading").textContent = label;
   tags($("heading"), entry.about);
-  $("lead").textContent = entry.about ? `${summary(entry.runs)} · ${entry.about.model}` : summary(entry.runs);
+  $("lead").textContent = summary(entry.runs);
 
   const table = make("table", "runs");
   const head = table.createTHead().insertRow();
@@ -87,15 +90,15 @@ async function showModel(folder) {
   for (const run of entry.runs) {
     const row = body.insertRow();
     const result = (run.solved ? "Solved" : "Not solved") + (run.submitted ? "" : " (no submit)");
-    row.appendChild(make("td", "", `${run.scramble_length}-turn`));
+    row.appendChild(make("td", "", `${run.level}-turn`));
     row.appendChild(make("td", run.solved ? "solved" : "unsolved", result));
     row.appendChild(make("td", "number", run.moves));
     row.appendChild(make("td", "number", run.looks));
-    row.appendChild(make("td", "number", `${run.elapsed.toFixed(1)} s`));
+    row.appendChild(make("td", "number", `${run.seconds.toFixed(1)} s`));
     row.appendChild(make("td", "", new Date(run.started).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })));
     const link = make("a", "", "Watch");
-    link.href = `${BASE}/watch/${folder}/${run.id.split("/")[2]}`;
-    link.setAttribute("aria-label", `Watch ${label}, ${run.scramble_length}-turn scramble, ${result}`);
+    link.href = watchLink(name, run.id.split("/")[2]);
+    link.setAttribute("aria-label", `Watch ${label}, ${run.level}-turn scramble, ${result}`);
     row.appendChild(make("td", "")).appendChild(link);
   }
   const group = make("section", "group");
@@ -105,18 +108,16 @@ async function showModel(folder) {
 
 // ---- Playing a run back ----
 
-// /watch/MODEL/RUN
-async function showReplay(id, folder) {
-  const response = await fetch(`${BASE}/api/runs/${id}.json`);
-  if (!response.ok) {
-    location.replace(`${BASE}/watch/${folder}`);
+async function showReplay(id, name) {
+  const run = await loadRecord(id);
+  if (!run) {
+    location.replace(watchLink(name));
     return;
   }
-  const run = await response.json();
   const log = run.log;
   $("replay").hidden = false;
   $("looks-stat").hidden = !run.tools.includes("look");
-  $("up").href = `${BASE}/watch/${folder}`;
+  $("up").href = watchLink(name);
   $("title").textContent = `${run.player.name} · ${run.cube.scramble.length}-turn scramble`;
   document.title = `${run.player.name}, ${run.cube.scramble.length}-turn scramble · Watch · CubeEval`;
   $("position").max = log.length;
