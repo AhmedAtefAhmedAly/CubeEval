@@ -1,0 +1,1852 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T11:26:44+00:00",
+ "player": {
+  "name": "gpt-sol",
+  "person": false,
+  "model": "gpt-6.2-sol",
+  "url": "https://api.openai.com/v1"
+ },
+ "ladder": {
+  "id": "20261223-112508",
+  "cube": 4,
+  "level": 10,
+  "attempt": 1
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "temperature": null
+ },
+ "cube": {
+  "seed": 10000,
+  "scramble": [
+   "D",
+   "R2",
+   "U2",
+   "F2",
+   "D",
+   "R2",
+   "L",
+   "D",
+   "F",
+   "D2"
+  ],
+  "start_state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 1.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 2,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 3.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 3,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 5.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 4,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 6.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 5,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "down"
+   },
+   "ok": true,
+   "text": "View moved down.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 225
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 8.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 6,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 225
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 9.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 7,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "View moved up.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 21.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 8,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 22.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 9,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWWBWWYGGRBBYROORBRYYRGOOOBWWYYYWORWGOBROBYBGOGWGBYRGG",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 23.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 10,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F",
+     "R'",
+     "D'",
+     "L",
+     "U2",
+     "L'",
+     "R2"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F R' D' L U2 L' R2. 7 moves made so far.",
+   "image": null,
+   "applied": [
+    "F",
+    "R'",
+    "D'",
+    "L",
+    "U2",
+    "L'",
+    "R2"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 4,
+    "elapsed": 31.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 11,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 5,
+    "elapsed": 34.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 12,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 5,
+    "elapsed": 38.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 13,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "down"
+   },
+   "ok": true,
+   "text": "View moved down.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 135
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 5,
+    "elapsed": 39.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 14,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 135
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 6,
+    "elapsed": 41.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 15,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "View moved up.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 6,
+    "elapsed": 51.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 16,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBYBWRGWOGGRRRBGRBOGYOGWYGRRYWYYYWYYBOWOOWBOBGRRWBGOBO",
+   "stats": {
+    "moves": 7,
+    "looks": 6,
+    "elapsed": 52.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 17,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U",
+     "R",
+     "U",
+     "R'",
+     "U'",
+     "R",
+     "U",
+     "R'",
+     "U'",
+     "R",
+     "U",
+     "R'",
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U R U R' U' R U R' U' R U R' U'. 20 moves made so far.",
+   "image": null,
+   "applied": [
+    "U",
+    "R",
+    "U",
+    "R'",
+    "U'",
+    "R",
+    "U",
+    "R'",
+    "U'",
+    "R",
+    "U",
+    "R'",
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BBWWWBORWRRORRBRRBGGGOGWYGGRYYYYYWYYRGYOOWBOBGOWWBGOBO",
+   "stats": {
+    "moves": 20,
+    "looks": 6,
+    "elapsed": 54.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 18,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BBWWWBORWRRORRBRRBGGGOGWYGGRYYYYYWYYRGYOOWBOBGOWWBGOBO",
+   "stats": {
+    "moves": 20,
+    "looks": 7,
+    "elapsed": 59.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 19,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "L'",
+     "U'",
+     "L",
+     "U",
+     "U2",
+     "B",
+     "U",
+     "B'",
+     "U'",
+     "B",
+     "U",
+     "B'",
+     "U'",
+     "B",
+     "U",
+     "B'",
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned L' U' L U U2 B U B' U' B U B' U' B U B' U'. 37 moves made so far.",
+   "image": null,
+   "applied": [
+    "L'",
+    "U'",
+    "L",
+    "U",
+    "U2",
+    "B",
+    "U",
+    "B'",
+    "U'",
+    "B",
+    "U",
+    "B'",
+    "U'",
+    "B",
+    "U",
+    "B'",
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WRYBWORWOWWORRBRRRGGGBGWGGGYYYYYYWYYBRWOOOBOOBGRWBGBBO",
+   "stats": {
+    "moves": 37,
+    "looks": 7,
+    "elapsed": 70.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 20,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WRYBWORWOWWORRBRRRGGGBGWGGGYYYYYYWYYBRWOOOBOOBGRWBGBBO",
+   "stats": {
+    "moves": 37,
+    "looks": 7,
+    "elapsed": 71.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 21,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WRYBWORWOWWORRBRRRGGGBGWGGGYYYYYYWYYBRWOOOBOOBGRWBGBBO",
+   "stats": {
+    "moves": 37,
+    "looks": 8,
+    "elapsed": 77.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 22,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WRYBWORWOWWORRBRRRGGGBGWGGGYYYYYYWYYBRWOOOBOOBGRWBGBBO",
+   "stats": {
+    "moves": 37,
+    "looks": 8,
+    "elapsed": 79.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 23,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'",
+     "L",
+     "U",
+     "L'",
+     "U'",
+     "L",
+     "U",
+     "L'",
+     "U'",
+     "L",
+     "U",
+     "L'",
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U' L U L' U' L U L' U' L U L' U'. 50 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'",
+    "L",
+    "U",
+    "L'",
+    "U'",
+    "L",
+    "U",
+    "L'",
+    "U'",
+    "L",
+    "U",
+    "L'",
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WOORWWWBBRGGRRBRRRRRWBGWGGGYYYYYYYYYOGGOOOOOOWWBWBGBBB",
+   "stats": {
+    "moves": 50,
+    "looks": 8,
+    "elapsed": 81.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 24,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WOORWWWBBRGGRRBRRRRRWBGWGGGYYYYYYYYYOGGOOOOOOWWBWBGBBB",
+   "stats": {
+    "moves": 50,
+    "looks": 9,
+    "elapsed": 86.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 25,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "B",
+     "U'",
+     "B'",
+     "U'",
+     "R'",
+     "U",
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned B U' B' U' R' U R. 57 moves made so far.",
+   "image": null,
+   "applied": [
+    "B",
+    "U'",
+    "B'",
+    "U'",
+    "R'",
+    "U",
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WOBBWRRGGOGWRRRRRRGWWBGWGGGYYYYYYYYYOWWOOOOOORWBBBGBBB",
+   "stats": {
+    "moves": 57,
+    "looks": 9,
+    "elapsed": 90.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 26,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WOBBWRRGGOGWRRRRRRGWWBGWGGGYYYYYYYYYOWWOOOOOORWBBBGBBB",
+   "stats": {
+    "moves": 57,
+    "looks": 10,
+    "elapsed": 93.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 27,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WOBBWRRGGOGWRRRRRRGWWBGWGGGYYYYYYYYYOWWOOOOOORWBBBGBBB",
+   "stats": {
+    "moves": 57,
+    "looks": 10,
+    "elapsed": 94.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 28,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WOBBWRRGGOGWRRRRRRGWWBGWGGGYYYYYYYYYOWWOOOOOORWBBBGBBB",
+   "stats": {
+    "moves": 57,
+    "looks": 11,
+    "elapsed": 96.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 29,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WOBBWRRGGOGWRRRRRRGWWBGWGGGYYYYYYYYYOWWOOOOOORWBBBGBBB",
+   "stats": {
+    "moves": 57,
+    "looks": 11,
+    "elapsed": 99.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 30,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U2",
+     "R",
+     "U'",
+     "R'",
+     "U'",
+     "F'",
+     "U",
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U2 R U' R' U' F' U F. 65 moves made so far.",
+   "image": null,
+   "applied": [
+    "U2",
+    "R",
+    "U'",
+    "R'",
+    "U'",
+    "F'",
+    "U",
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "OWRWWBBGBRWWRRRRRRWWWBGGGGGYYYYYYYYYWOOOOOOOOGRGBBGBBB",
+   "stats": {
+    "moves": 65,
+    "looks": 11,
+    "elapsed": 100.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 31,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "OWRWWBBGBRWWRRRRRRWWWBGGGGGYYYYYYYYYWOOOOOOOOGRGBBGBBB",
+   "stats": {
+    "moves": 65,
+    "looks": 11,
+    "elapsed": 102.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 32,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "OWRWWBBGBRWWRRRRRRWWWBGGGGGYYYYYYYYYWOOOOOOOOGRGBBGBBB",
+   "stats": {
+    "moves": 65,
+    "looks": 12,
+    "elapsed": 104.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 33,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "OWRWWBBGBRWWRRRRRRWWWBGGGGGYYYYYYYYYWOOOOOOOOGRGBBGBBB",
+   "stats": {
+    "moves": 65,
+    "looks": 12,
+    "elapsed": 110.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 34,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U",
+     "F",
+     "U'",
+     "F'",
+     "U'",
+     "L'",
+     "U",
+     "L",
+     "L",
+     "U'",
+     "L'",
+     "U'",
+     "B'",
+     "U",
+     "B",
+     "U2",
+     "F",
+     "U'",
+     "F'",
+     "U'",
+     "L'",
+     "U",
+     "L"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U F U' F' U' L' U L L U' L' U' B' U B U2 F U' F' U' L' U L. 88 moves made so far.",
+   "image": null,
+   "applied": [
+    "U",
+    "F",
+    "U'",
+    "F'",
+    "U'",
+    "L'",
+    "U",
+    "L",
+    "L",
+    "U'",
+    "L'",
+    "U'",
+    "B'",
+    "U",
+    "B",
+    "U2",
+    "F",
+    "U'",
+    "F'",
+    "U'",
+    "L'",
+    "U",
+    "L"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWWWWOGBWGWBRRRRRRWWOGGGGGGYYYYYYYYYRRROOOOOOOGWBBBBBB",
+   "stats": {
+    "moves": 88,
+    "looks": 12,
+    "elapsed": 112.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 35,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWWWWOGBWGWBRRRRRRWWOGGGGGGYYYYYYYYYRRROOOOOOOGWBBBBBB",
+   "stats": {
+    "moves": 88,
+    "looks": 13,
+    "elapsed": 121.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 36,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F",
+     "U",
+     "R",
+     "U'",
+     "R'",
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F U R U' R' F'. 94 moves made so far.",
+   "image": null,
+   "applied": [
+    "F",
+    "U",
+    "R",
+    "U'",
+    "R'",
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWBWWWGWGWGWRRRRRROORGGGGGGYYYYYYYYYWRWOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 94,
+    "looks": 13,
+    "elapsed": 130.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 37,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWBWWWGWGWGWRRRRRROORGGGGGGYYYYYYYYYWRWOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 94,
+    "looks": 14,
+    "elapsed": 133.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 38,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "BWBWWWGWGWGWRRRRRROORGGGGGGYYYYYYYYYWRWOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 94,
+    "looks": 14,
+    "elapsed": 136.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 39,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "BWBWWWGWGWGWRRRRRROORGGGGGGYYYYYYYYYWRWOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 94,
+    "looks": 15,
+    "elapsed": 138.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 40,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWBWWWGWGWGWRRRRRROORGGGGGGYYYYYYYYYWRWOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 94,
+    "looks": 15,
+    "elapsed": 143.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 41,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "L",
+     "U2",
+     "L'",
+     "U'",
+     "L",
+     "U'",
+     "L'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned L U2 L' U' L U' L'. 101 moves made so far.",
+   "image": null,
+   "applied": [
+    "L",
+    "U2",
+    "L'",
+    "U'",
+    "L",
+    "U'",
+    "L'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWGWWWRWWORWRRRRRRWGBGGGGGGYYYYYYYYYROBOOOOOOOBGBBBBBB",
+   "stats": {
+    "moves": 101,
+    "looks": 15,
+    "elapsed": 145.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 42,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWGWWWRWWORWRRRRRRWGBGGGGGGYYYYYYYYYROBOOOOOOOBGBBBBBB",
+   "stats": {
+    "moves": 101,
+    "looks": 16,
+    "elapsed": 148.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 43,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWGWWWRWWORWRRRRRRWGBGGGGGGYYYYYYYYYROBOOOOOOOBGBBBBBB",
+   "stats": {
+    "moves": 101,
+    "looks": 16,
+    "elapsed": 150.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 44,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWGWWWRWWORWRRRRRRWGBGGGGGGYYYYYYYYYROBOOOOOOOBGBBBBBB",
+   "stats": {
+    "moves": 101,
+    "looks": 17,
+    "elapsed": 152.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 45,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWGWWWRWWORWRRRRRRWGBGGGGGGYYYYYYYYYROBOOOOOOOBGBBBBBB",
+   "stats": {
+    "moves": 101,
+    "looks": 17,
+    "elapsed": 160.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 46,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U",
+     "R",
+     "U'",
+     "L'",
+     "U",
+     "R'",
+     "U'",
+     "L",
+     "U",
+     "B",
+     "U'",
+     "F'",
+     "U",
+     "B'",
+     "U'",
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U R U' L' U R' U' L U B U' F' U B' U' F. 117 moves made so far.",
+   "image": null,
+   "applied": [
+    "U",
+    "R",
+    "U'",
+    "L'",
+    "U",
+    "R'",
+    "U'",
+    "L",
+    "U",
+    "B",
+    "U'",
+    "F'",
+    "U",
+    "B'",
+    "U'",
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWBWWWOWRGRWRRRRRRWGWGGGGGGYYYYYYYYYWOGOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 117,
+    "looks": 17,
+    "elapsed": 162.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 47,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "BWBWWWOWRGRWRRRRRRWGWGGGGGGYYYYYYYYYWOGOOOOOORBOBBBBBB",
+   "stats": {
+    "moves": 117,
+    "looks": 18,
+    "elapsed": 168.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 48,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "U",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "U",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "U",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "R'",
+     "D'",
+     "R",
+     "D",
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R' D' R D R' D' R D R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U R' D' R D R' D' R D U R' D' R D R' D' R D U. 169 moves made so far.",
+   "image": null,
+   "applied": [
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "U",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "U",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "U",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "R'",
+    "D'",
+    "R",
+    "D",
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWWWWWWWWRRRRRRRRRGGGGGGGGGYYYYYYYYYOOOOOOOOOBBBBBBBBB",
+   "stats": {
+    "moves": 169,
+    "looks": 18,
+    "elapsed": 178.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 49,
+   "kind": "call",
+   "tool": "submit",
+   "args": {},
+   "ok": true,
+   "text": "Solved. 169 moves, 18 looks, 179.6 seconds.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWWWWWWWWRRRRRRRRRGGGGGGGGGYYYYYYYYYOOOOOOOOOBBBBBBBBB",
+   "stats": {
+    "moves": 169,
+    "looks": 18,
+    "elapsed": 179.6,
+    "running": false,
+    "finished": true,
+    "submitted": true,
+    "solved": true
+   }
+  }
+ ],
+ "result": {
+  "moves": 169,
+  "looks": 18,
+  "elapsed": 179.6,
+  "running": false,
+  "finished": true,
+  "submitted": true,
+  "solved": true,
+  "final_state": "WWWWWWWWWRRRRRRRRRGGGGGGGGGYYYYYYYYYOOOOOOOOOBBBBBBBBB",
+  "cube_moves": [
+   "F",
+   "R'",
+   "D'",
+   "L",
+   "U2",
+   "L'",
+   "R2",
+   "U",
+   "R",
+   "U",
+   "R'",
+   "U'",
+   "R",
+   "U",
+   "R'",
+   "U'",
+   "R",
+   "U",
+   "R'",
+   "U'",
+   "L'",
+   "U'",
+   "L",
+   "U",
+   "U2",
+   "B",
+   "U",
+   "B'",
+   "U'",
+   "B",
+   "U",
+   "B'",
+   "U'",
+   "B",
+   "U",
+   "B'",
+   "U'",
+   "U'",
+   "L",
+   "U",
+   "L'",
+   "U'",
+   "L",
+   "U",
+   "L'",
+   "U'",
+   "L",
+   "U",
+   "L'",
+   "U'",
+   "B",
+   "U'",
+   "B'",
+   "U'",
+   "R'",
+   "U",
+   "R",
+   "U2",
+   "R",
+   "U'",
+   "R'",
+   "U'",
+   "F'",
+   "U",
+   "F",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "U'",
+   "L'",
+   "U",
+   "L",
+   "L",
+   "U'",
+   "L'",
+   "U'",
+   "B'",
+   "U",
+   "B",
+   "U2",
+   "F",
+   "U'",
+   "F'",
+   "U'",
+   "L'",
+   "U",
+   "L",
+   "F",
+   "U",
+   "R",
+   "U'",
+   "R'",
+   "F'",
+   "L",
+   "U2",
+   "L'",
+   "U'",
+   "L",
+   "U'",
+   "L'",
+   "U",
+   "R",
+   "U'",
+   "L'",
+   "U",
+   "R'",
+   "U'",
+   "L",
+   "U",
+   "B",
+   "U'",
+   "F'",
+   "U",
+   "B'",
+   "U'",
+   "F",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "U",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "U",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "U",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "R'",
+   "D'",
+   "R",
+   "D",
+   "U"
+  ],
+  "tokens": {
+   "in": 304493,
+   "out": 5462
+  }
+ }
+}
