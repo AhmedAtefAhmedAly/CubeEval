@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T10:34:15+00:00",
+ "player": {
+  "name": "or-gemma-4-26b",
+  "person": false,
+  "model": "google/gemma-4-26b-a4b-it",
+  "url": "https://openrouter.ai/api/v1"
+ },
+ "ladder": {
+  "id": "20261223-103100",
+  "cube": 7,
+  "level": 1
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "temperature": 0
+ },
+ "cube": {
+  "seed": 1007,
+  "scramble": [
+   "U2"
+  ],
+  "start_state": "WWWWWWWWWOOORRRRRRBBBGGGGGGYYYYYYYYYRRROOOOOOGGGBBBBBB"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWWWWWWWWOOORRRRRRBBBGGGGGGYYYYYYYYYRRROOOOOOGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "stop",
+   "text": "The model stopped without calling submit.",
+   "state": "WWWWWWWWWOOORRRRRRBBBGGGGGGYYYYYYYYYRRROOOOOOGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 139.8,
+    "running": false,
+    "finished": true,
+    "submitted": false,
+    "solved": false
+   }
+  }
+ ],
+ "result": {
+  "moves": 0,
+  "looks": 1,
+  "elapsed": 139.8,
+  "running": false,
+  "finished": true,
+  "submitted": false,
+  "solved": false,
+  "final_state": "WWWWWWWWWOOORRRRRRBBBGGGGGGYYYYYYYYYRRROOOOOOGGGBBBBBB",
+  "cube_moves": [],
+  "tokens": {
+   "in": 1030,
+   "out": 128007
+  }
+ }
+}

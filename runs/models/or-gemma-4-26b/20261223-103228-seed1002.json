@@ -1,0 +1,355 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T10:32:28+00:00",
+ "player": {
+  "name": "or-gemma-4-26b",
+  "person": false,
+  "model": "google/gemma-4-26b-a4b-it",
+  "url": "https://openrouter.ai/api/v1"
+ },
+ "ladder": {
+  "id": "20261223-103100",
+  "cube": 3,
+  "level": 1
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "temperature": 0
+ },
+ "cube": {
+  "seed": 1002,
+  "scramble": [
+   "B2"
+  ],
+  "start_state": "YYYWWWWWWRRORRORROGGGGGGGGGYYYYYYWWWROOROOROOBBBBBBBBB"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "YYYWWWWWWRRORRORROGGGGGGGGGYYYYYYWWWROOROOROOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'",
+     "R'",
+     "F'",
+     "U",
+     "R",
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U' R' F' U R F. 6 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'",
+    "R'",
+    "F'",
+    "U",
+    "R",
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOGWGYWWGYWBRRGROROOGGOGGORRYYYYWWBWWBROOROYBBRWBBYBB",
+   "stats": {
+    "moves": 6,
+    "looks": 1,
+    "elapsed": 1.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 2,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOGWGYWWGYWBRRGROROOGGOGGORRYYYYWWBWWBROOROYBBRWBBYBB",
+   "stats": {
+    "moves": 6,
+    "looks": 2,
+    "elapsed": 4.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 3,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R2",
+     "U2",
+     "F2",
+     "R2",
+     "U2",
+     "F2"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R2 U2 F2 R2 U2 F2. 12 moves made so far.",
+   "image": null,
+   "applied": [
+    "R2",
+    "U2",
+    "F2",
+    "R2",
+    "U2",
+    "F2"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WROGWYYYGWRWRROGWYRBROGWYOOBWYYYGWWRGYBROBROOBGOGBBGBB",
+   "stats": {
+    "moves": 12,
+    "looks": 2,
+    "elapsed": 4.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 4,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WROGWYYYGWRWRROGWYRBROGWYOOBWYYYGWWRGYBROBROOBGOGBBGBB",
+   "stats": {
+    "moves": 12,
+    "looks": 3,
+    "elapsed": 7.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 5,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "L2",
+     "U2",
+     "F2",
+     "L2",
+     "U2",
+     "F2"
+    ]
+   },
+   "ok": true,
+   "text": "Turned L2 U2 F2 L2 U2 F2. 18 moves made so far.",
+   "image": null,
+   "applied": [
+    "L2",
+    "U2",
+    "F2",
+    "L2",
+    "U2",
+    "F2"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWYYWGORGWYBBRORWYBGRBGOYBBBYWYYGYWRGOWRORGROROOGBWGBO",
+   "stats": {
+    "moves": 18,
+    "looks": 3,
+    "elapsed": 9.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 6,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWYYWGORGWYBBRORWYBGRBGOYBBBYWYYGYWRGOWRORGROROOGBWGBO",
+   "stats": {
+    "moves": 18,
+    "looks": 4,
+    "elapsed": 11.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 7,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R2",
+     "U2",
+     "F2",
+     "R2",
+     "U2",
+     "F2"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R2 U2 F2 R2 U2 F2. 24 moves made so far.",
+   "image": null,
+   "applied": [
+    "R2",
+    "U2",
+    "F2",
+    "R2",
+    "U2",
+    "F2"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYYGWGOWWGWBORRROOBOOOGGGGBRRWYYYYWBWYWROBGRYRBRBBWYBO",
+   "stats": {
+    "moves": 24,
+    "looks": 4,
+    "elapsed": 12.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 8,
+   "kind": "call",
+   "tool": "submit",
+   "args": {},
+   "ok": true,
+   "text": "Not solved. 24 moves, 4 looks, 14.2 seconds.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYYGWGOWWGWBORRROOBOOOGGGGBRRWYYYYWBWYWROBGRYRBRBBWYBO",
+   "stats": {
+    "moves": 24,
+    "looks": 4,
+    "elapsed": 14.2,
+    "running": false,
+    "finished": true,
+    "submitted": true,
+    "solved": false
+   }
+  }
+ ],
+ "result": {
+  "moves": 24,
+  "looks": 4,
+  "elapsed": 14.2,
+  "running": false,
+  "finished": true,
+  "submitted": true,
+  "solved": false,
+  "final_state": "GYYGWGOWWGWBORRROOBOOOGGGGBRRWYYYYWBWYWROBGRYRBRBBWYBO",
+  "cube_moves": [
+   "U'",
+   "R'",
+   "F'",
+   "U",
+   "R",
+   "F",
+   "R2",
+   "U2",
+   "F2",
+   "R2",
+   "U2",
+   "F2",
+   "L2",
+   "U2",
+   "F2",
+   "L2",
+   "U2",
+   "F2",
+   "R2",
+   "U2",
+   "F2",
+   "R2",
+   "U2",
+   "F2"
+  ],
+  "tokens": {
+   "in": 10342,
+   "out": 188
+  }
+ }
+}

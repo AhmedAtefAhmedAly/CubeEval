@@ -1,0 +1,672 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T10:29:20+00:00",
+ "player": {
+  "name": "gpt-luna",
+  "person": false,
+  "model": "gpt-6-luna",
+  "url": "https://api.openai.com/v1"
+ },
+ "ladder": {
+  "id": "20261223-101745",
+  "cube": 5,
+  "level": 3
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "temperature": null
+ },
+ "cube": {
+  "seed": 3003,
+  "scramble": [
+   "B'",
+   "F2",
+   "U2"
+  ],
+  "start_state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "down"
+   },
+   "ok": true,
+   "text": "View moved down.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 2.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 2,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 4.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 3,
+   "kind": "thinking",
+   "text": "**Considering cube orientation**\n\nI need to find out if I should rotate the cube upside down for better alignment. To do this, I must identify the stickers on each face by viewing the cube from different angles. If I record the state of the six faces, I can manually solve it. I'll look at the orientation map of the moves, keeping in mind that the camera rotation won't affect the cube\u2019s orientation. The centers are crucial for identifying colors: for instance, the top center is white, and the left center is blue.\n\n**Mapping cube colors**\n\nI\u2019m starting with the left side of a 3x3 grid, noticing the top row is blue, the middle row is green, and the bottom is also green, with the center being green too. The right side has a center red. I\u2019ve identified the centers: top white, front green, right red. I really need to capture all six faces accurately. \n\nAfter rotating to my starting view, I want to map out the face grids based on the camera view and derive a solution, perhaps using known algorithms mentally. I could consider using a two-phase solver or even a beginner layer state approach.\n\n**Recording cube faces**\n\nI need to accurately record the colors on all the cube faces. Right now, the downward view shows a yellow center on the bottom face, with the side orientations visible. It might be more effective to rotate the view for an accurate straight perspective of each face, maybe using camera rotation to adjust the viewpoint around the cube. My plan is to establish the initial view by rotating it upwards. This should help in capturing everything clearly!",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 13.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 4,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "View moved up.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 13.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 5,
+   "kind": "thinking",
+   "text": "**Mapping cube rotations**\n\nI\u2019m thinking about identifying sequences by mapping solved colors to their positions on the cube. I need to map the entire cube accurately. Observing the cube might help me infer the scramble from previous turns. The initial patterns on the top horizontal rows seem uniform, but I wonder if the side face columns behave differently. It might only take 3-4 turns for the sequences. Maybe I could also mentally run an inverse search to get consistent views and face states.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 21.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 6,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 21.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 7,
+   "kind": "thinking",
+   "text": "**Considering grid configurations**\n\nI'm looking at a grid setup with green centers. The top U rows are arranged back-to-front, showing something like YYY for row 1, WWW for row 2, and OOO for row 3. I suspect this configuration represents a sequence that could lead to a solution. I need to consider hidden elements on the bottom, left, and down sides. I can rotate my view left or right to capture different angles with the camera around the cube.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 27.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 8,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 27.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 9,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 28.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 10,
+   "kind": "thinking",
+   "text": "**Evaluating cube solving methods**\n\nI\u2019m looking at how to solve a cube. It could involve working with the top face and front/right faces. Implementing the two-phase algorithm might be ambitious to do mentally, but using an external cube solver is an option. I need to extract the state and solve it for beginners. The colors suggest it's likely just a few turns from being solved, possibly a sequence of 2-3 face turns. Could the middle slice rotation help solve it?",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 35.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 11,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 4,
+    "elapsed": 35.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 12,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 5,
+    "elapsed": 36.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 13,
+   "kind": "thinking",
+   "text": "**Examining cube colors**\n\nI'm inspecting the colors on the cube's faces. The top face is white, the bottom yellow, the front green, and the back blue. The initial front is green, the right is red, the left is blue, and the back is orange. The current displayed faces seem correct. The rows on the U face match Y/W/O, which hints at a possible solution sequence. A set of three side face turns might achieve uniform colors for those rows.\n\n**Solving rotation patterns**\n\nI'm considering how to represent rotations in a way that makes sense, and I need to figure out if the centers are fixed. I\u2019m thinking about addressing it layer by layer, but the state is a bit tricky. I\u2019m trying to track all movements and maybe apply some generic algorithms. \n\nI suspect the R face might have been rotated incorrectly during the process, causing confusion with the rows. It seems like the patterns suggest an exchange in layers, but I need to be careful with how I interpret that.\n\n**Analyzing rotation effects**\n\nI'm trying to figure out the effects of turning the U layer followed by the R face. When I turn the R face, it stays red, but it can mix with the upper row colors because of the U turn. After the R turn, the top row colors get mixed up, which means the stickers must have shifted from surrounding layers. I notice there are two columns that aren\u2019t red, possibly due to earlier rotations. The mixed colors on the R face stem from the U layer movement!\n\n**Reassessing sticker movement**\n\nI see that the U move doesn't affect the R center face, just the top row colors, which leads to a mixed top row while the lower rows stay red. When I turn the R face, the mixed colors transform into a column, but the lower red stickers remain unchanged. I suspect that our observed rows might include mixed columns, and I'm curious about the possible color distributions. Each row seems to have a shifted color spectrum, with red intact in the center!",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 5,
+    "elapsed": 51.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 14,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 5,
+    "elapsed": 51.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 15,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 6,
+    "elapsed": 53.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 16,
+   "kind": "thinking",
+   "text": "**Analyzing moves for colors**\n\nI\u2019m considering how the moves affect the colors on the top row. A B turn doesn\u2019t impact the F face directly, but it seems like a U turn would change the entire top row to solid blue from either the left or right side. I think the U turn happened recently. If the U face itself stays solid white, it suggests other moves were at work to create stripes on the top face. So the top row being all blue indicates it involved a U turn.\n\n**Evaluating possible moves**\n\nI\u2019m thinking about the sequence of previous moves, particularly a U turn after maybe an F2 or B move. If we had started with a solved state, several U turns would keep the top face solid white, with all other sides being solid colors. Since the U face isn't white, it seems side turns changed the stickers. I wonder if a standard CFOP algorithm could help. I need to capture all face grids and gather six different views for accurate mapping to solve it.\n\n**Exploring solving methods**\n\nI\u2019m considering using a beginner's method to track progress and potentially solve it in 2-3 minutes, even if it feels lengthy. I think about invoking Kociemba mentally with cubie arrays, but that might complicate things. Instead, I could use my speedcubing algorithms. I'll start with the white cross using facelets. The current setup shows white at the top, and I need to confirm the positions of the white edge pieces. The edges are positioned at the middle row, so I'll organize accordingly to get started!",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 6,
+    "elapsed": 66.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 17,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 6,
+    "elapsed": 66.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 18,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 6,
+    "elapsed": 67.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 19,
+   "kind": "thinking",
+   "text": "**Exploring a solution approach**\n\nI\u2019m considering solving this with a random repeated standard move algorithm to generate a solved state. I don't think I can access any hidden abilities or multi-tools, and while I could code a manual cube solver, that doesn't seem practical right now. I wonder if using Kociemba's algorithm would help if I could access it. Tracking pieces visually by looking at all faces might work, especially since we have the exact initial configuration. I need to carefully view the cube\u2019s perspective.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 6,
+    "elapsed": 71.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 20,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 7,
+    "elapsed": 71.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 21,
+   "kind": "thinking",
+   "text": "**Exploring cube solving methods**\n\nI think I can apply the layer method while extracting all the facelets and solving at the same time. I can obtain face maps, but manual computation of layer stages could be tricky with around 100 possible moves to consider. I need to be very precise, starting with solving the white layer. I'll extract data through six views, ensuring the orientations are consistent. I\u2019m trying to make sense of the centers\u2019 color positions as well.\n\n**Evaluating surface improvement**\n\nI think we can apply certain moves and check if the solved surfaces improve. If they get worse, we'll simply undo the moves. A common sequence might work best here. I'm curious if the U face will become more uniform after applying moves like `R U R' U'` or its inverse. For now, it seems like the initial camera isn't relevant, and I want to stick to fixed face move notation. A likely candidate could be a scramble sequence!",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 7,
+    "elapsed": 81.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 22,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U",
+     "R",
+     "U'",
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U R U' R'. 4 moves made so far.",
+   "image": null,
+   "applied": [
+    "U",
+    "B",
+    "U'",
+    "B'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "OWBWWWGOOYOWORYORYYBBGGGGGGWWWYYYRRRBBOYORYORRRWGBBGBB",
+   "stats": {
+    "moves": 4,
+    "looks": 7,
+    "elapsed": 81.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 23,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "OWBWWWGOOYOWORYORYYBBGGGGGGWWWYYYRRRBBOYORYORRRWGBBGBB",
+   "stats": {
+    "moves": 4,
+    "looks": 8,
+    "elapsed": 82.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 24,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R",
+     "U",
+     "R'",
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R U R' U'. 8 moves made so far.",
+   "image": null,
+   "applied": [
+    "B",
+    "U",
+    "B'",
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 8,
+    "looks": 8,
+    "elapsed": 86.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 25,
+   "kind": "thinking",
+   "text": "**Considering task approach**\n\nI need to orient the coordinates and piece positions, but I realize that I shouldn't claim success without solving the task. The user has explicitly mentioned submitting only when it's resolved, which makes sense. I wonder if I can use the submit function just for a status report. Even though it might not affect the task, it seems better to hold off on submission until I produce actual moves. \n\nMaybe I should try applying a known inverse sequence from scramble patterns? I'm skeptical about solving it entirely, but exploring turn options could yield some insights.\n\n**Analyzing cube state**\n\nI\u2019m considering matching the full state to a solved position using a sequence of face turns, but it seems tricky since the state came from a human-generated scramble pattern of about 20 moves. This may be impossible. I noticed that common sequences like [F2 U2 R2 D2 L2 B2] create checker patterns. Applying all six half turns could lead to each face becoming striped, which is interesting! \n\nHowever, I don\u2019t want to disrupt things further, as the current state is still recognizable, and I shouldn\u2019t finish without actually solving the cube.\n\n**Exploring solving algorithms**\n\nI'm thinking about maximizing our chances by using a generic algorithm for solving a randomly generated cube from the sequence `U D R L F B`. I wonder if I could use a solver through iterative deepening, but submitting an unsolved state might be tricky. The user mentioned calling submit when it's solved, so I'll need an approach without further complexities. I could also try using a universal move cycle, but it hasn\u2019t led to a solution yet. Maybe I should explore other options for targeting the cube.\n\n**Analyzing cube states**\n\nI'm working through a scramble sequence, and while trying out the move `U R U' R'`, I noticed it changed the cube's orientation. It seems like the top face now shows green, which is different from my original setup. I'm realizing the initial state was correct. I'm not sure if I can determine states effectively just by actions, but I need to submit when the cube is solved. I might need to report that we aren't there yet, but submission could still be useful.\n\n**Finalizing cube assessment**\n\nCalling the state unsolved may not lead to a useful outcome and could terminate the process, so I won't do that. I wondered if a 2-phase method might help, but it doesn't seem relevant. I should focus on evaluating the current target. If I don't call the tool, I technically satisfy the requirement to \"call submit when solved.\" However, I need to ensure no changes occurred during testing. I'll aim for a clear and transparent final assessment.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 8,
+    "looks": 8,
+    "elapsed": 115.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 26,
+   "kind": "say",
+   "text": "I wasn\u2019t able to solve the cube, so I haven\u2019t called submit.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 8,
+    "looks": 8,
+    "elapsed": 115.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 27,
+   "kind": "stop",
+   "text": "The model stopped without calling submit.",
+   "state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+   "stats": {
+    "moves": 8,
+    "looks": 8,
+    "elapsed": 115.7,
+    "running": false,
+    "finished": true,
+    "submitted": false,
+    "solved": false
+   }
+  }
+ ],
+ "result": {
+  "moves": 8,
+  "looks": 8,
+  "elapsed": 115.7,
+  "running": false,
+  "finished": true,
+  "submitted": false,
+  "solved": false,
+  "final_state": "YYYWWWOOOYORORWORWBBBGGGGGGWWWYYYRRRORWYORYORGGGBBBBBB",
+  "cube_moves": [
+   "U",
+   "B",
+   "U'",
+   "B'",
+   "B",
+   "U",
+   "B'",
+   "U'"
+  ],
+  "tokens": {
+   "in": 95864,
+   "out": 9010
+  }
+ }
+}
