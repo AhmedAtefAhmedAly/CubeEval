@@ -11,8 +11,10 @@ create table if not exists models (
     size       real,                        -- billions of parameters, when published
     open       boolean not null default false,
     price_in   real,                        -- US dollars per million tokens
-    price_out  real
+    price_out  real,
+    logo       text                         -- the maker's logo, an icon name from the lobe-icons set
 );
+alter table models add column if not exists logo text;
 
 -- One row for each cube a model played.
 create table if not exists model_runs (

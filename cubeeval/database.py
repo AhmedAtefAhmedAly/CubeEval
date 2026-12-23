@@ -53,7 +53,7 @@ def model_row(model):
     """A model from models.toml as a row of the models table."""
     price_in, price_out = model.price or (None, None)
     return {"name": model.name, "label": model.label or model.name, "size": model.size, "open": model.open,
-            "price_in": price_in, "price_out": price_out}
+            "price_in": price_in, "price_out": price_out, "logo": model.logo}
 
 
 def run_row(run_id, data):

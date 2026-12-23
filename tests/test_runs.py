@@ -141,7 +141,7 @@ class DatabaseTests(unittest.TestCase):
     def test_a_model_becomes_a_row_with_its_price(self):
         priced = Model("p", "http://x", "x", label="P", size=8, open=True, price=(0.1, 0.5))
         self.assertEqual(database.model_row(priced), {"name": "p", "label": "P", "size": 8, "open": True,
-                                                      "price_in": 0.1, "price_out": 0.5})
+                                                      "price_in": 0.1, "price_out": 0.5, "logo": None})
         self.assertEqual(database.model_row(Model("q", "http://x", "x"))["price_in"], None)
 
     def test_only_ladder_cubes_are_sent_and_nothing_without_the_secret_key(self):

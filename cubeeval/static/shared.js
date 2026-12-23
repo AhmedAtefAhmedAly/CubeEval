@@ -150,6 +150,16 @@ export function entryElement(entry, picture = entry.image) {
 }
 
 // Moves, looks, time and the final result under the cube.
+// A maker's logo, from the lobe-icons set (MIT licence). icon is its name there.
+export function logoElement(icon) {
+  const image = document.createElement("img");
+  image.className = "logo";
+  image.src = `https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/${icon}.svg`;
+  image.alt = "";
+  image.width = image.height = 18;
+  return image;
+}
+
 export function showNumbers(stats, seconds = stats.elapsed) {
   const $ = (id) => document.getElementById(id);
   $("moves").textContent = stats.moves;

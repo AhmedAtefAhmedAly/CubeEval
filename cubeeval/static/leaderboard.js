@@ -1,6 +1,7 @@
 // The Leaderboard page: every model's standing on the ladder under the current rules.
 import { leaderboard } from "./board.js";
 import { loadHumanLevels, loadRuns, site, watchLink } from "./data.js";
+import { logoElement } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -24,7 +25,9 @@ const turns = (level) => `${level} turn${level === 1 ? "" : "s"}`;
 const at = (model, level) => model.levels.find((entry) => entry.level === level);
 
 function nameOf(model) {
-  const name = make("span", "", model.label);
+  const name = make("span", "named");
+  if (model.logo) name.append(logoElement(model.logo));
+  name.append(model.label);
   if (model.size) name.append(make("span", "tag", `${model.size}B`));
   name.append(make("span", "tag", model.open ? "Open weights" : "Closed"));
   return name;

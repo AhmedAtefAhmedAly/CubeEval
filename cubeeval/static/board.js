@@ -44,6 +44,7 @@ export function leaderboard(models, cubes) {
     board.push({
       name,
       label: model?.label ?? name,
+      logo: model?.logo ?? null,
       size: model?.size ?? null,
       open: model?.open ?? null,
       highest: Math.max(0, ...solved.map((cube) => cube.level)),

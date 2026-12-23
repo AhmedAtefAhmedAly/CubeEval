@@ -50,6 +50,7 @@ class Model:
     temperature: bool = True     # False for services that refuse a fixed temperature
     open: bool = False           # True when the weights are published
     price: tuple | None = None   # US dollars per million tokens: (in, out)
+    logo: str | None = None      # the maker's logo, an icon name from the lobe-icons set
 
     @property
     def fixed_temperature(self):
@@ -80,7 +81,8 @@ def load_models(path=MODELS_FILE):
                              key_env=fields.get("key_env"), label=fields.get("label"),
                              size=fields.get("size"), api=fields.get("api", "chat"),
                              temperature=fields.get("temperature", True), open=fields.get("open", False),
-                             price=tuple(fields["price"]) if "price" in fields else None)
+                             price=tuple(fields["price"]) if "price" in fields else None,
+                             logo=fields.get("logo"))
         if models[name].api not in ("chat", "responses"):
             raise ModelError(f"{name} in {path.name} has an unknown api: {models[name].api}.")
     return models

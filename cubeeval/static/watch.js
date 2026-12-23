@@ -3,7 +3,7 @@
 //   /watch/?model=MODEL         that model's saved runs
 //   /watch/?model=MODEL&run=RUN one run, played back on the cube
 import { loadRecord, loadRuns, watchLink } from "./data.js";
-import { BASE, createCube, entryElement, showNumbers, sleep, START_VIEW } from "./shared.js";
+import { BASE, createCube, entryElement, logoElement, showNumbers, sleep, START_VIEW } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.search);
@@ -56,7 +56,9 @@ async function showModels() {
   for (const entry of models) {
     const card = make("a", "card");
     card.href = watchLink(entry.name);
-    const name = card.appendChild(make("div", "card-name", entry.about?.label ?? entry.name));
+    const name = card.appendChild(make("div", "card-name"));
+    if (entry.about?.logo) name.append(logoElement(entry.about.logo));
+    name.append(entry.about?.label ?? entry.name);
     tags(name, entry.about);
     card.appendChild(make("div", "card-detail", summary(entry.runs)));
     cards.appendChild(card);
@@ -77,7 +79,7 @@ async function showModel(name) {
   document.title = `${label} · Watch · CubeEval`;
   $("gallery").hidden = false;
   $("crumbs").hidden = false;
-  $("heading").textContent = label;
+  $("heading").replaceChildren(...(entry.about?.logo ? [logoElement(entry.about.logo)] : []), label);
   tags($("heading"), entry.about);
   $("lead").textContent = summary(entry.runs);
 
