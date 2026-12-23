@@ -39,9 +39,6 @@ def main():
     parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
-    parser.add_argument("--token-guard", type=int,
-                        help="for run and bench: halt an attempt that uses more tokens than this, to protect "
-                             "a budget. A halted attempt is not scored")
     parser.add_argument("--headless", action="store_true",
                         help="for run and bench: take the pictures in a browser with no window, "
                              "so nothing has to stay open on screen")
@@ -162,7 +159,7 @@ def run(args, model):
     session = app.session
     print(f"{model.name} is playing seed {session.seed} (rules version {protocol.VERSION}). Watch it in the browser.")
     try:
-        result = agent.play(session, model, token_guard=args.token_guard)
+        result = agent.play(session, model)
     except KeyboardInterrupt:
         sys.exit("\nStopped. Nothing was saved.")
     if session.fault:
@@ -193,7 +190,7 @@ def bench(args, model):
             while not any(tried) and len(tried) < protocol.TRIES_PER_LEVEL:
                 number += 1
                 session = app.new_session(level, protocol.ladder_seed(level, len(tried)))
-                result = agent.play(session, model, token_guard=args.token_guard)
+                result = agent.play(session, model)
                 if session.fault:
                     sys.exit(f"Cube {number} did not take place, so the ladder stopped: {session.fault}")
                 send(runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level,

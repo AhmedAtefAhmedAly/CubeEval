@@ -68,6 +68,8 @@ the ten, its ladder ends there. Every attempt is saved under `runs/`.
 - A model is told only: "Solve the Rubik's cube using the tools. Call submit when
   it is solved." It gets no reward, no hints and no training.
 - `submit` ends the attempt, solved or not. There is no limit on turns.
+- One attempt may use up to 10 million tokens, counting everything the model
+  reads and writes. Past that it ends, not solved.
 - The clock starts on the first tool call.
 
 ## Tests

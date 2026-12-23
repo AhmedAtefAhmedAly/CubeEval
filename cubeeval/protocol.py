@@ -17,6 +17,11 @@ INSTRUCTIONS = "Solve the Rubik's cube using the tools. Call submit when it is s
 # repeatable as a model allows.
 TEMPERATURE = 0
 
+# The most tokens one attempt may use, counting what the model reads and what
+# it writes over every request. An attempt that goes past it ends there and
+# counts as not solved. Every solved cube so far needed well under half of it.
+TOKEN_LIMIT = 10_000_000
+
 # The ladder every model climbs for the leaderboard. A level is the number of
 # turns in the scramble. A model gets up to TRIES_PER_LEVEL cubes at a level.
 # The first one it solves moves it up to the next level; if it solves none of

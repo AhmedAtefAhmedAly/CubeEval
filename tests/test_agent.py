@@ -53,6 +53,20 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(result["moves"], 3)
         self.assertEqual([e["kind"] for e in session.log], ["say", "call", "call"])
 
+    def test_an_attempt_past_the_token_limit_ends_as_not_solved(self):
+        session = new_session()
+        ask = replies(
+            {"content": "", "tool_calls": [call("turn", {"moves": ["R"]})], "usage": {"in": 60, "out": 10}},
+            {"content": "", "tool_calls": [call("turn", {"moves": ["R"]}, id="c2")], "usage": {"in": 60, "out": 10}},
+            {"content": "", "tool_calls": [call("submit", {}, id="c3")]},
+        )
+        result = agent.play(session, MODEL, ask=ask, token_limit=100)
+        self.assertEqual(len(ask.seen), 2)
+        self.assertEqual((result["finished"], result["submitted"], result["solved"], result["moves"]), (True, False, False, 1))
+        self.assertIsNone(session.fault)
+        self.assertEqual(session.log[-1]["kind"], "stop")
+        self.assertIn("past the limit of 100", session.log[-1]["text"])
+
     def test_the_model_is_sent_the_instruction_the_tools_and_the_fixed_temperature(self):
         ask = replies({"content": "", "tool_calls": [call("submit", {})]})
         agent.play(new_session(), MODEL, ask=ask)

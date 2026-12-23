@@ -46,6 +46,7 @@ def record(session, model=None, ladder=None):
         "ladder": ladder,
         "rules": {} if session.person else {
             "instructions": protocol.INSTRUCTIONS,
+            "token_limit": protocol.TOKEN_LIMIT,
             # Some services refuse a fixed temperature and set their own.
             "temperature": protocol.TEMPERATURE if model is None or model.fixed_temperature else None,
         },
