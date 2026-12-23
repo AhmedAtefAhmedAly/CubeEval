@@ -34,7 +34,7 @@ def main():
                                                    "such as /CubeEval")
     parser.add_argument("--url", default="", help="for export: the site's full public address, so search "
                                                   "engines are given a sitemap")
-    parser.add_argument("--analytics", default="", help="for export: a Google Analytics measurement ID")
+    parser.add_argument("--analytics", default="", help="for export: a Google tag ID, such as G-XXXXXXXXXX or GTM-XXXXXXXX")
     parser.add_argument("--length", type=int, default=20, help="for run: number of scramble turns (default 20)")
     parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)

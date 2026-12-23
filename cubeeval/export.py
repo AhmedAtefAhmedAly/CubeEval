@@ -10,8 +10,8 @@ It leaves out the Live page, which needs a model playing.
 base is the folder the site sits in on the host, or empty for the top level.
 url is the site's full public address. With it, every page names its own
 address, and a sitemap and robots.txt are written so search engines can find
-the pages. analytics is a Google Analytics measurement ID, such as
-G-XXXXXXXXXX; with it, every page reports its visits.
+the pages. analytics is a Google tag ID, such as G-XXXXXXXXXX or
+GTM-XXXXXXXX; with it, every page reports its visits.
 """
 
 import json
@@ -27,10 +27,17 @@ ASSETS = ("site.css", "logo.svg", "shared.js", "cube.js", "game.js", "play.js", 
           "data.js", "board.js")
 
 
-ANALYTICS = """<script async src="https://www.googletagmanager.com/gtag/js?id={id}"></script>
+# The Google tag, as Google gives it, for each kind of ID.
+ANALYTICS = {
+    "G": """<script async src="https://www.googletagmanager.com/gtag/js?id={id}"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}}
 gtag("js", new Date()); gtag("config", "{id}");</script>
-"""
+""",
+    "GTM": """<script async src="https://www.googletagmanager.com/gtm.js?id={id}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}}
+gtag("js", new Date());</script>
+""",
+}
 
 
 def export(folder, base="", url="", analytics=""):
@@ -39,8 +46,8 @@ def export(folder, base="", url="", analytics=""):
     base = "/" + base.strip("/") if base.strip("/") else ""
     host = urlsplit(url)
     url = urlunsplit(host._replace(netloc=host.netloc.lower())).rstrip("/")   # a host is written in small letters
-    if analytics and not re.fullmatch(r"G-[A-Z0-9]+", analytics):
-        raise ValueError(f"Not a Google Analytics measurement ID: {analytics}")
+    if analytics and not re.fullmatch(r"(G|GTM)-[A-Z0-9]+", analytics):
+        raise ValueError(f"Not a Google tag ID: {analytics}")
     if folder.exists():
         shutil.rmtree(folder)
     folder.mkdir(parents=True)
@@ -58,9 +65,9 @@ def export(folder, base="", url="", analytics=""):
         if url:
             own = f"{url}/{address if address is not None else '/'.join(where)}/".replace("//", "/").replace(":/", "://")
             extra += f'<link rel="canonical" href="{own}">\n<meta property="og:url" content="{own}">\n'
-        if analytics:
-            extra += ANALYTICS.format(id=analytics)
         html = html.replace("</head>", extra + "</head>", 1)
+        if analytics:   # Google asks for its tag straight after <head>
+            html = html.replace("<head>\n", "<head>\n" + ANALYTICS[analytics.split("-")[0]].format(id=analytics), 1)
         target = folder.joinpath(*where)
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(html)
