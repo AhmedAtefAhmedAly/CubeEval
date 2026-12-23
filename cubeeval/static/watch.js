@@ -40,7 +40,7 @@ function summary(runs) {
 
 function tags(parent, about) {
   if (about?.size) parent.appendChild(make("span", "tag", `${about.size}B parameters`));
-  if (about) parent.appendChild(make("span", "tag", about.local ? "Runs locally" : "Hosted"));
+  if (about) parent.appendChild(make("span", "tag", about.open ? "Open weights" : "Closed"));
 }
 
 // /watch: one card per model, smallest first. Models whose size is not published come last.

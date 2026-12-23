@@ -86,6 +86,7 @@ def ladders(folder=RUNS_DIR):
         data = json.loads(path.read_text())
         if not data.get("ladder") or data["rules_version"] != protocol.VERSION:
             continue
+        data["id"] = path.relative_to(folder).with_suffix("").as_posix()
         found.setdefault(data["player"]["name"], {}).setdefault(data["ladder"]["id"], []).append(data)
     return {name: (max(by_id), sorted(by_id[max(by_id)], key=lambda data: data["ladder"]["cube"]))
             for name, by_id in found.items()}
@@ -115,36 +116,59 @@ def unfinished_ladder(name, folder=RUNS_DIR):
     return (ladder_id, levels) if cubes and not finished(levels) else (None, {})
 
 
+def cost(data, price):
+    """What an attempt cost in US dollars, or None when its tokens or the model's price are not known."""
+    tokens = data["result"].get("tokens")
+    if not price or not tokens:
+        return None
+    return (tokens["in"] * price[0] + tokens["out"] * price[1]) / 1_000_000
+
+
 def leaderboard(models, folder=RUNS_DIR):
     """Every model's standing on the ladder under the current rules, best first.
 
-    models maps a model's name to what is known about it (label, size, local).
+    models maps a model's name to what is known about it (label, size, open, price).
     Each model is judged on its most recent ladder. Models are ranked by the
     highest level they solved, then by fewer cubes needed to get there, then
-    by fewer moves on the cubes they solved.
+    by fewer moves on the cubes they solved. Each level lists its cubes in
+    the order played, so the page can show them one by one.
     """
     def average(values):
-        return round(sum(values) / len(values), 1) if values else None
+        values = [value for value in values if value is not None]
+        return sum(values) / len(values) if values else None
+
+    def rounded(value, places=1):
+        return None if value is None else round(value, places)
 
     board = []
     for name, (_, cubes) in ladders(folder).items():
-        solved = [data for data in cubes if data["result"]["solved"]]
-        levels = by_level(cubes)
         known = models.get(name, {})
+        solved = [data for data in cubes if data["result"]["solved"]]
+        levels = []
+        for level in sorted({data["ladder"]["level"] for data in cubes}):
+            played = [data for data in cubes if data["ladder"]["level"] == level]
+            won = [data for data in played if data["result"]["solved"]]
+            levels.append({
+                "level": level,
+                "solved": len(won),
+                "tried": len(played),
+                "moves_when_solved": rounded(average([data["result"]["moves"] for data in won])),
+                "looks": rounded(average([data["result"]["looks"] for data in played])),
+                "cost": rounded(average([cost(data, known.get("price")) for data in played]), 4),
+                "cubes": [{"id": data["id"], "solved": bool(data["result"]["solved"]),
+                           "submitted": bool(data["result"]["submitted"])} for data in played],
+            })
         board.append({
             "name": name,
             "label": known.get("label", name),
             "size": known.get("size"),
-            "local": known.get("local"),
+            "open": known.get("open"),
             "highest": max((data["ladder"]["level"] for data in solved), default=0),
             "solved": len(solved),
             "cubes": len(cubes),
-            "finished": finished(levels),
-            "levels": [{"level": level, "solved": sum(levels[level]), "tried": len(levels[level])}
-                       for level in sorted(levels)],
-            "moves_when_solved": average([data["result"]["moves"] for data in solved]),
-            "looks": average([data["result"]["looks"] for data in cubes]),
-            "seconds": average([data["result"]["elapsed"] for data in cubes]),
+            "finished": finished(by_level(cubes)),
+            "levels": levels,
+            "moves_when_solved": rounded(average([data["result"]["moves"] for data in solved])),
         })
     board.sort(key=lambda row: (-row["highest"], row["cubes"] if row["highest"] else 0,
                                 row["moves_when_solved"] if row["moves_when_solved"] is not None else float("inf"),

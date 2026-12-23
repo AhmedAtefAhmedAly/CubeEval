@@ -14,6 +14,8 @@
 #   api      "responses" for OpenAI's own reasoning models, which need that
 #            format to reason and call tools together. Leave it out otherwise.
 #   temperature  false for a service that refuses a fixed temperature.
+#   open     true when the model's weights are published, so anyone can run it.
+#   price    what the service charges, in US dollars per million tokens: [in, out].
 
 # Local models, smallest first. The local server holds one model at a time, so
 # start it with the model you want before running that model here.
@@ -23,36 +25,42 @@ url = "http://127.0.0.1:8000/v1"
 model = "Qwen/Qwen3-VL-2B-Instruct"
 label = "Qwen3-VL 2B"
 size = 2
+open = true
 
 [qwen-4b]
 url = "http://127.0.0.1:8000/v1"
 model = "Qwen/Qwen3-VL-4B-Instruct"
 label = "Qwen3-VL 4B"
 size = 4
+open = true
 
 [qwen]
 url = "http://127.0.0.1:8000/v1"
 model = "Qwen/Qwen3-VL-8B-Instruct-FP8"
 label = "Qwen3-VL 8B"
 size = 8
+open = true
 
 [qwen-thinking]
 url = "http://127.0.0.1:8000/v1"
 model = "Qwen/Qwen3-VL-8B-Thinking-FP8"
 label = "Qwen3-VL 8B Thinking"
 size = 8
+open = true
 
 [gemma-e4b]
 url = "http://127.0.0.1:8000/v1"
 model = "google/gemma-4-E4B-it"
 label = "Gemma 4 E4B"
 size = 8
+open = true
 
 [ministral-8b]
 url = "http://127.0.0.1:8000/v1"
 model = "mistralai/Ministral-3-8B-Instruct-2512"
 label = "Ministral 3 8B"
 size = 8.9
+open = true
 
 # OpenAI and Anthropic, each with its own key.
 
@@ -62,6 +70,7 @@ model = "gpt-6-luna"
 label = "GPT-6 Luna"
 key_env = "OPENAI_API_KEY"
 api = "responses"
+price = [0.1, 0.5]
 
 [claude-haiku]
 url = "https://api.anthropic.com/v1"
@@ -69,6 +78,7 @@ model = "claude-haiku-5-5"
 label = "Claude Haiku 5.5"
 key_env = "ANTHROPIC_API_KEY"
 temperature = false
+price = [0.1, 0.5]
 
 # Low-cost models on OpenRouter, paid for from the OpenRouter balance.
 
@@ -78,6 +88,8 @@ model = "qwen/qwen4-35b-a3b"
 label = "Qwen4 35B"
 size = 35
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.02, 0.15]
 
 [or-qwen3-vl-8b]
 url = "https://openrouter.ai/api/v1"
@@ -85,6 +97,8 @@ model = "qwen/qwen3-vl-8b-instruct"
 label = "Qwen3-VL 8B (hosted)"
 size = 8
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.25, 0.75]
 
 [or-gemma-4-26b]
 url = "https://openrouter.ai/api/v1"
@@ -92,6 +106,8 @@ model = "google/gemma-4-26b-a4b-it"
 label = "Gemma 4 26B"
 size = 26
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.075, 0.225]
 
 [or-gemma-4-31b]
 url = "https://openrouter.ai/api/v1"
@@ -99,6 +115,8 @@ model = "google/gemma-4-31b-it"
 label = "Gemma 4 31B"
 size = 31
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.2, 0.4]
 
 [or-ministral-8b]
 url = "https://openrouter.ai/api/v1"
@@ -106,54 +124,70 @@ model = "mistralai/ministral-8b-2512"
 label = "Ministral 3 8B"
 size = 8
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.15, 0.15]
 
 [or-mistral-5-flash]
 url = "https://openrouter.ai/api/v1"
 model = "mistralai/mistral-5-flash"
 label = "Mistral 5 Flash"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.084, 0.24]
 
 [or-deepseek-flash]
 url = "https://openrouter.ai/api/v1"
 model = "deepseek/deepseek-v4.1-flash-1214"
 label = "DeepSeek V4.1 Flash"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.019, 0.13]
 
 [or-llama-4-scout]
 url = "https://openrouter.ai/api/v1"
 model = "meta-llama/llama-4-scout"
 label = "Llama 4 Scout"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.1, 0.3]
 
 [or-muse-ember]
 url = "https://openrouter.ai/api/v1"
 model = "meta/muse-ember-1.1"
 label = "Muse Ember 1.1"
 key_env = "OPENROUTER_API_KEY"
+price = [0.07, 0.35]
 
 [or-nemotron-super]
 url = "https://openrouter.ai/api/v1"
 model = "nvidia/nemotron-3.5-super-vl"
 label = "Nemotron 3.5 Super VL"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.15, 0.47]
 
 [or-glm-flash]
 url = "https://openrouter.ai/api/v1"
 model = "z-ai/glm-5.3-flash"
 label = "GLM 5.3 Flash"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.075, 0.25]
 
 [or-hy4-flash]
 url = "https://openrouter.ai/api/v1"
 model = "tencent/hy4-flash"
 label = "Hy4 Flash"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0.07, 0.281]
 
 [or-nova-lite]
 url = "https://openrouter.ai/api/v1"
 model = "amazon/nova-lite-v1"
 label = "Nova Lite"
 key_env = "OPENROUTER_API_KEY"
+price = [0.06, 0.24]
 
 # Free models on OpenRouter. They need an OpenRouter key but cost nothing.
 
@@ -163,6 +197,8 @@ model = "google/gemma-4-26b-a4b-it:free"
 label = "Gemma 4 26B"
 size = 26
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0, 0]
 
 [gemma-31b-free]
 url = "https://openrouter.ai/api/v1"
@@ -170,6 +206,8 @@ model = "google/gemma-4-31b-it:free"
 label = "Gemma 4 31B"
 size = 31
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0, 0]
 
 [nemotron-nano-free]
 url = "https://openrouter.ai/api/v1"
@@ -177,12 +215,16 @@ model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
 label = "Nemotron 3 Nano Omni 30B"
 size = 30
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0, 0]
 
 [nemotron-super-free]
 url = "https://openrouter.ai/api/v1"
 model = "nvidia/nemotron-3.5-super-vl:free"
 label = "Nemotron 3.5 Super VL"
 key_env = "OPENROUTER_API_KEY"
+open = true
+price = [0, 0]
 
 # A model reached through OpenRouter looks like this:
 #

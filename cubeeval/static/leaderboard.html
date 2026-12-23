@@ -17,24 +17,52 @@
 
 <div class="gallery">
   <h1>Leaderboard</h1>
-  <p id="lead" class="lead"></p>
+  <p class="lead">Can a model solve a Rubik's cube it can only see in pictures? Each model looks at the cube, turns it with the same tools you get on the Play page, and climbs a ladder of harder scrambles.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label" id="leader-label">Leader</div><div class="stat-value" id="leader"></div></div>
+    <div class="stat"><div class="stat-label">All models</div><div class="stat-value" id="solvers"></div><div class="stat-note">models solved even one cube</div></div>
+  </div>
+
   <div class="group">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Scramble"></div>
     <table class="runs board">
       <thead>
         <tr>
-          <th scope="col">Rank</th>
+          <th scope="col">#</th>
           <th scope="col">Model</th>
-          <th scope="col">Highest level solved</th>
-          <th scope="col">Cubes solved</th>
-          <th scope="col">By level</th>
-          <th scope="col">Moves when solved</th>
+          <th scope="col">Cubes</th>
+          <th scope="col">Solved</th>
+          <th scope="col">Moves</th>
           <th scope="col">Looks</th>
-          <th scope="col">Time</th>
+          <th scope="col">$ / cube</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
-    <p id="none" class="group-summary" hidden>No model has climbed the ladder yet. Start one with: python3 -m cubeeval bench qwen</p>
+    <p id="none" class="group-summary" hidden></p>
+    <p class="legend"><span class="square solved"></span>solved <span class="square wrong"></span>submitted, not solved <span class="square quit"></span>stopped without submitting <span class="square"></span>not played</p>
+  </div>
+
+  <div class="group">
+    <h2>Across levels</h2>
+    <table class="runs board">
+      <thead><tr id="across-head"><th scope="col">Model</th></tr></thead>
+      <tbody id="across"></tbody>
+    </table>
+  </div>
+
+  <div class="group method">
+    <h2>Method</h2>
+    <dl>
+      <dt>Input</dt><dd>Pictures of the cube, three faces at a time. The model asks for each picture and moves the camera to see the hidden faces.</dd>
+      <dt>Actions</dt><dd>Four tools: look, rotate the view, turn faces, submit. A model may think, look and turn as much as it likes.</dd>
+      <dt>Check</dt><dd>A cube counts as solved only when the model submits and every sticker is in place.</dd>
+      <dt>Ladder</dt><dd id="ladder-rule"></dd>
+      <dt>Cubes</dt><dd>Every model gets the same cubes, in the same order.</dd>
+      <dt>Moves</dt><dd>Average number of face turns on the cubes a model solved.</dd>
+      <dt>$ / cube</dt><dd>Average cost of one attempt at the service's listed price. Blank for models run on our own machine.</dd>
+    </dl>
   </div>
 </div>
 <script type="module" src="/leaderboard.js"></script>

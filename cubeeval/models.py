@@ -48,6 +48,8 @@ class Model:
     size: float | None = None    # billions of parameters, when published
     api: str = "chat"            # "chat", or "responses" for OpenAI's reasoning models
     temperature: bool = True     # False for services that refuse a fixed temperature
+    open: bool = False           # True when the weights are published
+    price: tuple | None = None   # US dollars per million tokens: (in, out)
 
     @property
     def fixed_temperature(self):
@@ -61,7 +63,8 @@ class Model:
 
     def describe(self):
         """What the website shows about this model."""
-        return {"label": self.label or self.name, "size": self.size, "local": self.local, "model": self.model}
+        return {"label": self.label or self.name, "size": self.size, "open": self.open,
+                "price": self.price, "model": self.model}
 
 
 def load_models(path=MODELS_FILE):
@@ -76,7 +79,8 @@ def load_models(path=MODELS_FILE):
         models[name] = Model(name=name, url=fields["url"].rstrip("/"), model=fields["model"],
                              key_env=fields.get("key_env"), label=fields.get("label"),
                              size=fields.get("size"), api=fields.get("api", "chat"),
-                             temperature=fields.get("temperature", True))
+                             temperature=fields.get("temperature", True), open=fields.get("open", False),
+                             price=tuple(fields["price"]) if "price" in fields else None)
         if models[name].api not in ("chat", "responses"):
             raise ModelError(f"{name} in {path.name} has an unknown api: {models[name].api}.")
     return models

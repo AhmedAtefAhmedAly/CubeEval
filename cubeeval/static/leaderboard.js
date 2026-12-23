@@ -3,32 +3,114 @@ import { BASE } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
 
-const board = await fetch(`${BASE}/api/leaderboard.json`).then((response) => response.json());
-$("lead").textContent = `How far each model climbed the ladder, under rules version ${board.rules_version}.`;
-$("none").hidden = board.models.length > 0;
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
 
-function cell(row, text, className = "") {
+function cell(row, content, className = "") {
   const td = row.insertCell();
   td.className = className;
-  td.textContent = text;
+  td.append(content);
   return td;
 }
 
-board.models.forEach((model, index) => {
-  const row = $("rows").insertRow();
-  cell(row, index + 1, "number");
-  const name = cell(row, model.label, "model");
-  for (const tag of [model.size ? `${model.size}B` : null, model.local === true ? "Local" : model.local === false ? "Hosted" : null]) {
-    if (!tag) continue;
-    const span = document.createElement("span");
-    span.className = "tag";
-    span.textContent = tag;
-    name.appendChild(span);
+const board = await fetch(`${BASE}/api/leaderboard.json`).then((response) => response.json());
+const turns = (level) => `${level} turn${level === 1 ? "" : "s"}`;
+const at = (model, level) => model.levels.find((entry) => entry.level === level);
+
+function nameOf(model) {
+  const name = make("span", "", model.label);
+  if (model.size) name.append(make("span", "tag", `${model.size}B`));
+  name.append(make("span", "tag", model.open ? "Open weights" : "Closed"));
+  return name;
+}
+
+function dollars(amount) {
+  if (amount === null) return "–";
+  return amount < 0.01 ? "<$0.01" : `$${amount.toFixed(2)}`;
+}
+
+// One square for each cube a model may play at a level; a played cube links to its replay.
+function strip(entry) {
+  const squares = make("span", "strip");
+  for (let index = 0; index < board.tries; index++) {
+    const cube = entry.cubes[index];
+    if (!cube) {
+      squares.append(make("span", "square"));
+      continue;
+    }
+    const outcome = cube.solved ? "solved" : cube.submitted ? "wrong" : "quit";
+    const square = make("a", `square ${outcome}`);
+    square.href = `${BASE}/watch/${cube.id.replace("models/", "")}/`;
+    square.title = `Cube ${index + 1}: ${{ solved: "solved", wrong: "submitted, not solved", quit: "stopped without submitting" }[outcome]}`;
+    squares.append(square);
   }
-  cell(row, model.highest ? `${model.highest}-turn` : "None", model.highest ? "solved" : "unsolved");
-  cell(row, `${model.solved} of ${model.cubes}`);
-  cell(row, model.levels.map((level) => `${level.level}-turn: ${level.solved}/${level.tried}`).join(" · "), "number");
-  cell(row, model.moves_when_solved ?? "–", "number");
-  cell(row, model.looks ?? "–", "number");
-  cell(row, model.seconds === null ? "–" : `${model.seconds} s`, "number");
-});
+  return squares;
+}
+
+// A model solves a level with one cube, so what matters is which try it took.
+function outcome(entry) {
+  if (entry.solved) return make("span", "solved", `On try ${entry.cubes.findIndex((cube) => cube.solved) + 1}`);
+  return make("span", "unsolved", `0 of ${entry.tried}`);
+}
+
+function show(level) {
+  for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.level === String(level));
+  const reached = board.models.filter((model) => at(model, level));
+  const tryOf = (model) => {
+    const entry = at(model, level);
+    return entry.solved ? entry.cubes.findIndex((cube) => cube.solved) : Infinity;
+  };
+  reached.sort((a, b) => tryOf(a) - tryOf(b)
+    || (at(a, level).moves_when_solved ?? Infinity) - (at(b, level).moves_when_solved ?? Infinity)
+    || a.label.localeCompare(b.label));
+  $("rows").replaceChildren();
+  reached.forEach((model, index) => {
+    const entry = at(model, level);
+    const row = $("rows").insertRow();
+    cell(row, String(index + 1).padStart(2, "0"), "number");
+    cell(row, nameOf(model), "model");
+    cell(row, strip(entry));
+    cell(row, outcome(entry));
+    cell(row, entry.moves_when_solved ?? "–", "number");
+    cell(row, entry.looks ?? "–", "number");
+    cell(row, dollars(entry.cost), "number");
+  });
+  const missing = board.models.length - reached.length;
+  $("none").hidden = missing === 0;
+  $("none").textContent = reached.length
+    ? `${missing} more model${missing === 1 ? " has" : "s have"} not reached this level.`
+    : "No model has reached this level yet.";
+}
+
+for (const level of board.ladder) {
+  const tab = make("button", "tab", turns(level));
+  tab.type = "button";
+  tab.dataset.level = level;
+  tab.setAttribute("role", "tab");
+  tab.addEventListener("click", () => show(level));
+  $("tabs").append(tab);
+  $("across-head").append(Object.assign(make("th", "", turns(level)), { scope: "col" }));
+}
+
+for (const model of board.models) {
+  const row = $("across").insertRow();
+  cell(row, nameOf(model), "model");
+  for (const level of board.ladder) {
+    const entry = at(model, level);
+    cell(row, entry ? outcome(entry) : "·", "number");
+  }
+}
+
+const leader = board.models.find((model) => model.highest);
+$("leader-label").textContent = leader ? `Leader · ${turns(leader.highest)}` : "Leader";
+$("leader").textContent = leader ? leader.label : "No cube solved yet";
+$("solvers").textContent = `${board.models.filter((model) => model.solved).length} of ${board.models.length}`;
+$("ladder-rule").textContent = `Scrambles of ${board.ladder.join(", ")} turns. A model gets up to ${board.tries} cubes at a level. `
+  + "The first one it solves moves it up; if it solves none, its ladder ends there.";
+
+// Open on the hardest level any model has solved, or the first one.
+show(Math.max(board.ladder[0], ...board.models.map((model) => model.highest)));

@@ -80,6 +80,29 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .runs .tag { margin-left: 8px; }
 .runs a { color: var(--call); }
 .board .model { font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.stat-label { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stat-value { font-size: 28px; font-weight: 650; margin-top: 6px; }
+.stat-note { font-size: 13px; color: var(--muted); }
+.tabs { display: flex; flex-wrap: wrap; margin-bottom: 14px; }
+.tab { padding: 7px 14px; border: 1px solid var(--line); border-right-width: 0; background: var(--bg); color: var(--text); font: 13px var(--mono); cursor: pointer; }
+.tab:first-child { border-radius: 8px 0 0 8px; }
+.tab:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; }
+.tab[aria-selected=true] { background: var(--text); border-color: var(--text); color: var(--panel); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.strip { display: inline-flex; gap: 3px; vertical-align: middle; }
+.square { display: inline-block; width: 13px; height: 13px; border: 1px solid var(--line); border-radius: 2px; box-sizing: border-box; }
+.square.solved { background: var(--good); border-color: var(--good); }
+.square.wrong { background: var(--bad); border-color: var(--bad); }
+.square.quit { border-color: var(--bad); background: repeating-linear-gradient(45deg, var(--bad) 0 2px, transparent 2px 4px); }
+a.square:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+.legend { margin: 14px 0 10px; font-size: 12px; color: var(--muted); }
+.legend .square { margin: 0 5px 0 12px; vertical-align: -2px; }
+.legend .square:first-child { margin-left: 0; }
+.method dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px 16px; margin: 12px 0; font-size: 14px; }
+.method dt { font: 11px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.method dd { margin: 0; }
 .command-line { font: 13px/1.6 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
 .group p { margin: 0 0 12px; }
 .group code { font: 13px var(--mono); }

@@ -86,17 +86,25 @@ class LeaderboardTests(unittest.TestCase):
                          ladder={"id": ladder, "cube": number, "level": level}, folder=self.folder)
 
     def test_models_are_ranked_by_highest_level_solved(self):
-        for number, (level, solve) in enumerate([(1, True), (3, True), (7, False)], start=1):
+        for number, (level, solve) in enumerate([(1, True), (3, True), (6, False)], start=1):
             self.cube("climber", "20261223-100000", number, level, solve)
         self.cube("stuck", "20261223-110000", 1, 1, False)
         self.cube("stuck", "20261223-110000", 2, 1, False)
-        board = runs.leaderboard({"climber": {"label": "Climber", "size": 2, "local": True}}, self.folder)
+        board = runs.leaderboard({"climber": {"label": "Climber", "size": 2, "open": True}}, self.folder)
         self.assertEqual([row["name"] for row in board], ["climber", "stuck"])
         top = board[0]
         self.assertEqual((top["label"], top["highest"], top["solved"], top["cubes"]), ("Climber", 3, 2, 3))
-        self.assertEqual(top["levels"], [{"level": 1, "solved": 1, "tried": 1}, {"level": 3, "solved": 1, "tried": 1},
-                                         {"level": 7, "solved": 0, "tried": 1}])
+        self.assertEqual([(level["level"], level["solved"], level["tried"]) for level in top["levels"]],
+                         [(1, 1, 1), (3, 1, 1), (6, 0, 1)])
+        self.assertEqual([[cube["solved"] for cube in level["cubes"]] for level in top["levels"]], [[True], [True], [False]])
+        self.assertTrue(all(cube["id"].startswith("models/climber/") for level in top["levels"] for cube in level["cubes"]))
         self.assertEqual((board[1]["highest"], board[1]["solved"], board[1]["moves_when_solved"]), (0, 0, None))
+
+    def test_cost_comes_from_tokens_and_the_models_price(self):
+        data = {"result": {"tokens": {"in": 2_000_000, "out": 1_000_000}}}
+        self.assertAlmostEqual(runs.cost(data, (0.10, 0.50)), 0.70)
+        self.assertIsNone(runs.cost(data, None))
+        self.assertIsNone(runs.cost({"result": {}}, (0.10, 0.50)))
 
     def test_a_ladder_is_finished_when_a_level_is_failed_ten_times_or_the_top_is_solved(self):
         self.assertFalse(runs.finished({1: [False] * 9}))

@@ -214,10 +214,10 @@ class ModelListTests(unittest.TestCase):
 
     def test_a_model_describes_itself_for_the_website(self):
         self.assertEqual(load_models()["qwen"].describe(),
-                         {"label": "Qwen3-VL 8B", "size": 8, "local": True,
+                         {"label": "Qwen3-VL 8B", "size": 8, "open": True, "price": None,
                           "model": "Qwen/Qwen3-VL-8B-Instruct-FP8"})
         hosted = Model(name="x", url="https://openrouter.ai/api/v1", model="some/model")
-        self.assertEqual(hosted.describe(), {"label": "x", "size": None, "local": False, "model": "some/model"})
+        self.assertEqual(hosted.describe(), {"label": "x", "size": None, "open": False, "price": None, "model": "some/model"})
 
     def test_an_unknown_model_is_refused_with_the_names_that_exist(self):
         with self.assertRaises(ModelError) as raised:
