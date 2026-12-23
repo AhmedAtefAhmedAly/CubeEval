@@ -1,8 +1,9 @@
-"""Local web server for the live cube page.
+"""The local website.
 
-The page shows the cube and the list of tool calls as they happen. Pictures
-for the look tool are taken from that same page, so what a person watches is
-exactly what the player was shown.
+It serves the same pages as the public site: Play, Watch and Leaderboard.
+While a model is playing it also serves the Live page, which shows the cube
+and the model's steps as they happen. Pictures for the look tool are taken
+from that page, so what you watch is exactly what the model was shown.
 """
 
 import json
@@ -13,14 +14,26 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from . import models, protocol, runs
-from .session import Session
-from .tools import ToolError
+from .session import Session, make_scramble
+from .tools import ToolError, for_web, tools_for
 
 STATIC = Path(__file__).parent / "static"
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}
-PAGES = {"/play": "play.html", "/watch": "watch.html", "/leaderboard": "leaderboard.html"}
+PAGES = {"/play": "play.html", "/watch": "watch.html", "/leaderboard": "leaderboard.html", "/live": "live.html"}
 HOME = "/play"
 SNAPSHOT_WAIT_SECONDS = 30
+
+
+def site_data():
+    """What the pages read that does not change while the site is up: the
+    tools a person plays with, and the ladder's cubes."""
+    return {
+        "tools": for_web(tools_for(person=True)),
+        "ladder": [{"level": level,
+                    "cubes": [make_scramble(level, protocol.ladder_seed(level, attempt))
+                              for attempt in range(protocol.LADDER_RUNS)]}
+                   for level in protocol.LADDER],
+    }
 
 
 class Hub:
@@ -83,21 +96,20 @@ class BrowserRenderer:
 
 
 class App:
-    """One cube and the pages watching it. player is None when a person plays."""
+    """The site, and the cube a model is playing when there is one."""
 
-    def __init__(self, length, seed, player=None, name="You"):
+    def __init__(self, player=None, length=20, seed=None):
         self.hub = Hub()
         # Set once a page has shown it can take a picture of the cube.
         self.ready = threading.Event()
-        self.name = name
         self.renderer = BrowserRenderer(self.hub)
         self.player = player
         self.session = None
-        self.new_session(length, seed)
+        if player:
+            self.new_session(length, seed)
 
     def new_session(self, length, seed=None):
-        self.session = Session(self.renderer, self.hub.publish, length=length, seed=seed,
-                               person=self.player is None, player=self.player or self.name)
+        self.session = Session(self.renderer, self.hub.publish, length=length, seed=seed, player=self.player)
         self.hub.publish({"type": "sync", "session": self.session.snapshot()})
         return self.session
 
@@ -127,7 +139,9 @@ def make_handler(app):
             if path.startswith("/api/"):
                 path = path.removesuffix(".json")
             if path == "/api/events":
-                return self._events()
+                return self._events() if app.session else self._json({"error": "no model is playing"}, 404)
+            if path == "/api/site":
+                return self._json(site_data())
             if path == "/api/runs":
                 listed = {name: model.describe() for name, model in models.load_models().items()}
                 return self._json({"runs": runs.summaries(), "models": listed})
@@ -175,22 +189,6 @@ def make_handler(app):
                 body = self._body()
             except ValueError:
                 return self._json({"error": "bad request"}, 400)
-            if self.path in ("/api/tool", "/api/new") and not app.session.person:
-                return self._json({"error": "A model is playing this cube."}, 403)
-            if self.path == "/api/tool":
-                session = app.session
-                entry = session.call(body.get("tool"), body.get("args"))
-                # A person's attempt is saved the moment they submit.
-                if session.submitted and entry["ok"] and entry["tool"] == "submit":
-                    print(f"Saved to {runs.save(session)}")
-                return self._json(entry)
-            if self.path == "/api/new":
-                try:
-                    length = int(body.get("length", 20))
-                except (TypeError, ValueError):
-                    length = 20
-                session = app.new_session(max(1, min(length, 40)), body.get("seed"))
-                return self._json(session.snapshot())
             if self.path == "/api/ready":
                 app.ready.set()
                 return self._json({"ok": True})
@@ -202,9 +200,12 @@ def make_handler(app):
     return Handler
 
 
-def serve(port, length, seed, player=None, name="You"):
-    """Start the server. Returns (server, app); call server.serve_forever() to run it."""
-    app = App(length, seed, player, name)
+def serve(port, player=None, length=20, seed=None):
+    """Start the server. Returns (server, app); call server.serve_forever() to run it.
+
+    player is the name of the model about to play, or None to serve the site alone.
+    """
+    app = App(player, length, seed)
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
     server.daemon_threads = True
     return server, app

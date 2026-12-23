@@ -153,7 +153,7 @@ export function entryElement(entry, picture = entry.image) {
 export function showNumbers(stats, seconds = stats.elapsed) {
   const $ = (id) => document.getElementById(id);
   $("moves").textContent = stats.moves;
-  $("looks").textContent = stats.looks;
+  if ($("looks")) $("looks").textContent = stats.looks;
   $("time").textContent = seconds.toFixed(1);
   const status = $("status");
   const ending = stats.submitted ? "" : " (no submit)";

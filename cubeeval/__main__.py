@@ -1,6 +1,6 @@
 """CubeEval's commands.
 
-    python3 -m cubeeval                play a scrambled cube yourself
+    python3 -m cubeeval                open the site on your own computer and play
     python3 -m cubeeval run MODEL      watch a model from models.toml play one cube
     python3 -m cubeeval bench MODEL    put a model through the ladder for the leaderboard
     python3 -m cubeeval export FOLDER  write the Watch and Leaderboard pages as plain files
@@ -27,9 +27,8 @@ def main():
                                                  "for export: the folder to write the site into")
     parser.add_argument("--base", default="", help="for export: the folder the site sits in on its host, "
                                                    "such as /CubeEval")
-    parser.add_argument("--length", type=int, default=20, help="for play and run: number of scramble turns (default 20)")
-    parser.add_argument("--seed", type=int, help="for play and run: repeat a particular scramble")
-    parser.add_argument("--name", default="You", help="for play: your name, saved with your attempts")
+    parser.add_argument("--length", type=int, default=20, help="for run: number of scramble turns (default 20)")
+    parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
     args = parser.parse_args()
@@ -51,17 +50,17 @@ def main():
 
 
 def start(args, player=None):
-    server, app = serve(args.port, args.length, args.seed, player, args.name)
-    url = f"http://127.0.0.1:{args.port}/play"
-    print(f"Cube ready at {url}")
+    server, app = serve(args.port, player, args.length, args.seed)
+    url = f"http://127.0.0.1:{args.port}/{'live' if player else 'play'}"
+    print(f"Open {url}")
     if not args.no_browser:
         webbrowser.open(url)
     return server, app
 
 
 def play(args):
-    server, app = start(args)
-    print(f"Scramble seed {app.session.seed}. Press Ctrl+C to stop.")
+    server, _ = start(args)
+    print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,7 +1,7 @@
 """Writes the site as plain files, for a host that only serves files.
 
-The exported site has the Watch and Leaderboard pages and every saved model
-run. It does not include playing: that needs the cube running in Python.
+The exported site has the Play, Watch and Leaderboard pages and every saved
+model run. It leaves out the Live page, which needs a model playing.
 
     python3 -m cubeeval export FOLDER --base /CubeEval
 
@@ -14,9 +14,10 @@ import shutil
 from pathlib import Path
 
 from . import models, protocol, runs
+from .server import site_data
 
 STATIC = Path(__file__).parent / "static"
-ASSETS = ("site.css", "logo.svg", "shared.js", "watch.js", "leaderboard.js")
+ASSETS = ("site.css", "logo.svg", "shared.js", "cube.js", "game.js", "play.js", "watch.js", "leaderboard.js")
 
 
 def export(folder, base=""):
@@ -49,7 +50,8 @@ def export(folder, base=""):
           "models": runs.leaderboard(listed)}, "leaderboard.json")
 
     page("leaderboard.html", "leaderboard")
-    page("play-hosted.html", "play")
+    page("play.html", "play")
+    data(site_data(), "site.json")
     page("watch.html", "watch")
     for run in summaries:
         _, model, name = run["id"].split("/")

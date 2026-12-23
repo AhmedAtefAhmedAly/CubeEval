@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live · CubeEval</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">CubeEval</a>
+  <a href="/play">Play</a>
+  <a href="/watch">Watch</a>
+  <a href="/leaderboard">Leaderboard</a>
+</nav>
+
+<main>
+  <section class="cube">
+    <div id="player"></div>
+    <dl class="stats">
+      <div><dt>Moves</dt><dd id="moves">0</dd></div>
+      <div><dt>Looks</dt><dd id="looks">0</dd></div>
+      <div><dt>Time</dt><dd id="time">0.0</dd></div>
+    </dl>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="chat">
+    <p id="playing" class="playing"></p>
+    <ol id="log" aria-label="What the model said and did"></ol>
+  </section>
+</main>
+<script type="module" src="/live.js"></script>
+</body>
+</html>

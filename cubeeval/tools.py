@@ -174,7 +174,7 @@ def for_web(tools):
         "name": tool.name,
         "description": tool.description,
         "example": tool.example,
-        "parameters": [{"name": p.name, "many": p.many, "choices": list(p.choices)}
+        "parameters": [{"name": p.name, "many": p.many, "choices": list(p.choices), "hint": p.hint}
                        for p in tool.parameters],
     } for tool in tools]
 

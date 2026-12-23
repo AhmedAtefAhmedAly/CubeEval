@@ -40,14 +40,14 @@ def make_scramble(length, seed):
 
 
 class Session:
-    def __init__(self, renderer, publish, length=20, seed=None, person=False, player="You"):
+    def __init__(self, renderer, publish, length=20, seed=None, person=False, player="You", scramble=None):
         self.renderer = renderer
         self.publish = publish
         self.person = person
         self.player = player
         self.tools = tools_for(person)
         self.seed = seed if seed is not None else random.SystemRandom().randrange(10**9)
-        self.scramble = make_scramble(length, self.seed)
+        self.scramble = list(scramble) if scramble else make_scramble(length, self.seed)
         self.cube = Cube().apply_all(self.scramble)
         self.moves = []
         self.turn_side = 0
