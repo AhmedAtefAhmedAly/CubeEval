@@ -1,12 +1,15 @@
-// The Play page: you solve a scrambled cube by typing tool calls. Everything
-// happens in the browser, so the page works anywhere it is opened.
-import { BASE, createCube, entryElement, showNumbers } from "./shared.js";
+// The Play page: you solve a scrambled cube by typing tool calls. The game
+// runs in the browser; each attempt is then kept in the database, where it
+// counts toward the average of everyone who played.
+import { saveHumanRun, site } from "./data.js";
+import { createCube, entryElement, showNumbers } from "./shared.js";
 import { createGame } from "./game.js";
 
 const $ = (id) => document.getElementById(id);
 const cube = createCube($("player"));
-const { tools, ladder } = await fetch(`${BASE}/api/site.json`).then((response) => response.json());
+const { tools, ladder } = site;
 let game;
+let playing;   // which level and which of its cubes the game is, and whether it has been kept
 
 // You choose a level; its cubes are the ones every model gets, in the same order.
 const next = new Map(ladder.map(({ level }) => [level, 0]));
@@ -17,9 +20,28 @@ for (const { level } of ladder) $("level").add(new Option(`${level} turn${level 
 let chain = Promise.resolve();
 const enqueue = (work) => { chain = chain.then(work).catch((error) => console.error(error)); };
 
+// Keep the attempt, once. One that was left before submit is kept as not submitted;
+// one where nothing was tried is not kept.
+function keep() {
+  if (!game || playing.kept || game.log.length === 0) return;
+  playing.kept = true;
+  const stats = game.stats();
+  saveHumanRun({
+    level: playing.level,
+    cube: playing.cube,
+    solved: stats.solved === true,
+    submitted: stats.submitted,
+    moves: stats.moves,
+    seconds: stats.elapsed,
+    record: { rules_version: site.rules_version, scramble: game.scramble, log: game.log },
+  }).catch((error) => console.error(error));
+}
+
 function newGame(level) {
+  keep();
   const { cubes } = ladder.find((entry) => entry.level === level);
-  game = createGame(tools, cubes[next.get(level) % cubes.length]);
+  playing = { level, cube: next.get(level) % cubes.length, kept: false };
+  game = createGame(tools, cubes[playing.cube]);
   next.set(level, next.get(level) + 1);
   cube.set(game.scramble, [], game.camera());
   $("log").replaceChildren();
@@ -78,6 +100,7 @@ $("command").addEventListener("submit", (event) => {
   $("log").appendChild(entryElement(entry));
   $("log").scrollTop = $("log").scrollHeight;
   if (!entry.ok) return;
+  if (entry.tool === "submit") keep();
   if (entry.tool === "submit" && game.stats().solved) enqueue(congratulate);
   if (entry.tool === "turn") enqueue(() => cube.turn(entry.applied));
   else if (entry.tool === "rotate_view") enqueue(() => cube.moveCamera(entry.camera));
@@ -100,8 +123,7 @@ function nextCube() {
 // Shown once the last turn has been drawn, so you see the solved cube first.
 function congratulate() {
   const { moves, elapsed } = game.stats();
-  const level = Number($("level").value);
-  $("congrats-detail").textContent = `You solved the ${level}-turn cube in ${moves} move${moves === 1 ? "" : "s"} and ${elapsed.toFixed(1)} seconds. `
+  $("congrats-detail").textContent = `You solved the ${playing.level}-turn cube in ${moves} move${moves === 1 ? "" : "s"} and ${elapsed.toFixed(1)} seconds. `
     + "Choose Next cube to go on.";
   $("congrats").hidden = false;
 }

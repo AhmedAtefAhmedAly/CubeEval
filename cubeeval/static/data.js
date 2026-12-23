@@ -37,6 +37,21 @@ export async function loadRecord(id) {
   return row ? row.record : null;
 }
 
+// Keep a person's attempt. Anyone may add one; nobody can read them back from the site.
+export async function saveHumanRun(attempt) {
+  const response = await fetch(`${site.database.url}/rest/v1/human_runs`, {
+    method: "POST",
+    headers: { apikey: site.database.key, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(attempt),
+  });
+  if (!response.ok) throw new Error(`The attempt was not saved: ${response.status}`);
+}
+
+// The average of everyone who played, one entry per level.
+export function loadHumanLevels() {
+  return rows("human_levels", "select=*&order=level");
+}
+
 // Where a cube's replay, or a model's list of cubes, is found on the Watch page.
 export function watchLink(model, run) {
   const query = new URLSearchParams(run ? { model, run } : { model });

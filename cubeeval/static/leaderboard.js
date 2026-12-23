@@ -1,6 +1,6 @@
 // The Leaderboard page: every model's standing on the ladder under the current rules.
 import { leaderboard } from "./board.js";
-import { loadRuns, site, watchLink } from "./data.js";
+import { loadHumanLevels, loadRuns, site, watchLink } from "./data.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,7 +18,7 @@ function cell(row, content, className = "") {
   return td;
 }
 
-const { models, cubes } = await loadRuns();
+const [{ models, cubes }, humans] = await Promise.all([loadRuns(), loadHumanLevels()]);
 const board = { ladder: site.ladder.map((entry) => entry.level), tries: site.tries, models: leaderboard(models, cubes) };
 const turns = (level) => `${level} turn${level === 1 ? "" : "s"}`;
 const at = (model, level) => model.levels.find((entry) => entry.level === level);
@@ -59,6 +59,24 @@ function outcome(entry) {
   return make("span", "unsolved", `0 of ${entry.tried}`);
 }
 
+// People are shown as one row: the average of everyone who played a level.
+const share = (human) => `${Math.round((100 * human.solved) / human.attempts)}% solved`;
+const humanAt = (level) => humans.find((human) => human.level === level);
+
+function humanRow(level) {
+  const human = humanAt(level);
+  if (!human) return;
+  const row = $("rows").insertRow();
+  row.className = "human";
+  cell(row, "–", "number");
+  cell(row, "Human average", "model");
+  cell(row, `${human.attempts} attempt${human.attempts === 1 ? "" : "s"}`);
+  cell(row, share(human), human.solved ? "solved" : "unsolved");
+  cell(row, human.moves_when_solved === null ? "–" : human.moves_when_solved.toFixed(1), "number");
+  cell(row, "–", "number");
+  cell(row, "–", "number");
+}
+
 function show(level) {
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.level === String(level));
   const reached = board.models.filter((model) => at(model, level));
@@ -66,10 +84,13 @@ function show(level) {
     const entry = at(model, level);
     return entry.solved ? entry.cubes.findIndex((cube) => cube.solved) : Infinity;
   };
+  // Solvers first, by the try they solved on; then by fewer looks, then fewer moves.
   reached.sort((a, b) => tryOf(a) - tryOf(b)
+    || at(a, level).looks - at(b, level).looks
     || (at(a, level).moves_when_solved ?? Infinity) - (at(b, level).moves_when_solved ?? Infinity)
     || a.label.localeCompare(b.label));
   $("rows").replaceChildren();
+  humanRow(level);
   reached.forEach((model, index) => {
     const entry = at(model, level);
     const row = $("rows").insertRow();
@@ -96,6 +117,13 @@ for (const level of board.ladder) {
   tab.addEventListener("click", () => show(level));
   $("tabs").append(tab);
   $("across-head").append(Object.assign(make("th", "", turns(level)), { scope: "col" }));
+}
+
+if (humans.length) {
+  const row = $("across").insertRow();
+  row.className = "human";
+  cell(row, "Human average", "model");
+  for (const level of board.ladder) cell(row, humanAt(level) ? share(humanAt(level)) : "·", "number");
 }
 
 for (const model of board.models) {
