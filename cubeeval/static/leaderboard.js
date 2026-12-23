@@ -87,8 +87,8 @@ function show(level) {
     + `Each model looks at the cube and turns it with the same tools you get on the Play page, with up to ${board.tries} cubes to solve one.`;
   // The count beside the leader follows the level being shown.
   $("solvers-label").textContent = `All models · ${turns(level)}`;
-  $("solvers").textContent = `${reached.filter((model) => at(model, level).solved).length} of ${board.models.length}`;
-  $("solvers-note").textContent = `models solved a ${level}-turn cube`;
+  $("solvers").textContent = `${reached.filter((model) => at(model, level).solved).length} of ${reached.length}`;
+  $("solvers-note").textContent = `models that tried a ${level}-turn cube solved one`;
   const tryOf = (model) => {
     const entry = at(model, level);
     return entry.solved ? entry.cubes.findIndex((cube) => cube.solved) : Infinity;
