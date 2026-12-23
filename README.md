@@ -5,7 +5,7 @@ Can you beat an LLM at a Rubik's cube?
 CubeEval is an interactive benchmark for visual and spatial reasoning, built on
 the 3x3 Rubik's cube. A model sees the cube only as pictures and acts only
 through a small set of tools. A person can play the same scramble with the same
-tools, so the two can be compared.
+tools.
 
 ## Status
 
