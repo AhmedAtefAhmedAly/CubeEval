@@ -46,7 +46,8 @@ def record(session, model=None, ladder=None):
         "ladder": ladder,
         "rules": {} if session.person else {
             "instructions": protocol.INSTRUCTIONS,
-            "temperature": protocol.TEMPERATURE,
+            # Reasoning models reached in the responses format set their own.
+            "temperature": protocol.TEMPERATURE if model is None or model.api == "chat" else None,
         },
         "cube": {
             "seed": session.seed,
@@ -56,7 +57,7 @@ def record(session, model=None, ladder=None):
         "tools": [tool.name for tool in session.tools],
         "log": log,
         "result": {**session.stats(), "final_state": session.cube.to_string(),
-                   "cube_moves": session.moves},
+                   "cube_moves": session.moves, "tokens": session.tokens},
     }
 
 

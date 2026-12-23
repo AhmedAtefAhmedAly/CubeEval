@@ -53,6 +53,8 @@ class Session:
         self.turn_side = 0
         self.from_above = True
         self.looks = 0
+        # Tokens a model took in and gave out over the attempt, for working out cost.
+        self.tokens = {"in": 0, "out": 0}
         self.log = []
         self.started = None
         self.finished = None

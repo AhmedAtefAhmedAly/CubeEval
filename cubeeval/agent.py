@@ -37,9 +37,13 @@ def play(session, model, ask=models.ask):
             session.stop(str(error), fault=first)
             break
         first = False
+        used = reply.get("usage") or {}
+        session.tokens["in"] += used.get("in", 0)
+        session.tokens["out"] += used.get("out", 0)
         calls = reply.get("tool_calls") or []
         messages.append({"role": "assistant", "content": reply.get("content") or "",
-                         **({"tool_calls": calls} if calls else {})})
+                         **({"tool_calls": calls} if calls else {}),
+                         **({"raw": reply["raw"]} if "raw" in reply else {})})
 
         thinking, said = split_thinking(reply)
         if thinking:

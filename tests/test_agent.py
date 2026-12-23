@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from cubeeval import agent, protocol  # noqa: E402
 from cubeeval.cube import inverse  # noqa: E402
-from cubeeval.models import Model, ModelError, get_model, load_models  # noqa: E402
+from cubeeval.models import Model, ModelError, from_responses, get_model, load_models, to_responses  # noqa: E402
 from cubeeval.session import Session  # noqa: E402
 
 MODEL = Model(name="test", url="http://unused", model="unused")
@@ -112,6 +112,13 @@ class LoopTests(unittest.TestCase):
                          [("thinking", "The top looks wrong."), ("say", "I will turn it."),
                           ("thinking", "Still thinking.")])
 
+    def test_tokens_are_added_up_over_the_attempt(self):
+        session = new_session()
+        ask = replies({"content": "", "tool_calls": [call("turn", {"moves": ["R"]})], "usage": {"in": 100, "out": 7}},
+                      {"content": "", "tool_calls": [call("submit", {})], "usage": {"in": 130, "out": 5}})
+        agent.play(session, MODEL, ask=ask)
+        self.assertEqual(session.tokens, {"in": 230, "out": 12})
+
     def test_there_is_no_turn_limit(self):
         session = new_session()
         many = [{"content": "", "tool_calls": [call("turn", {"moves": ["R"]})]}] * 300
@@ -141,6 +148,51 @@ class LoopTests(unittest.TestCase):
         self.assertIsNone(session.fault)
         self.assertEqual(result["moves"], 1)
         self.assertTrue(result["finished"])
+
+
+class ResponsesFormatTests(unittest.TestCase):
+    """OpenAI's responses format, checked against the shapes in its documentation."""
+    model = Model(name="r", url="https://x/v1", model="some-model", api="responses")
+    answer = {"output": [
+        {"id": "rs_1", "type": "reasoning", "summary": [{"type": "summary_text", "text": "The top is mixed."}]},
+        {"id": "msg_1", "type": "message", "role": "assistant",
+         "content": [{"type": "output_text", "text": "I will look first."}]},
+        {"id": "fc_1", "call_id": "call_9", "type": "function_call", "name": "look", "arguments": "{}"},
+    ], "usage": {"input_tokens": 75, "output_tokens": 1186}}
+
+    def test_an_answer_becomes_an_ordinary_reply(self):
+        reply = from_responses(self.answer, self.model)
+        self.assertEqual(reply["reasoning"], "The top is mixed.")
+        self.assertEqual(reply["content"], "I will look first.")
+        self.assertEqual(reply["tool_calls"], [{"id": "call_9", "type": "function",
+                                                "function": {"name": "look", "arguments": "{}"}}])
+        self.assertEqual(reply["usage"], {"in": 75, "out": 1186})
+
+    def test_a_conversation_is_rewritten_with_the_models_own_items_passed_back(self):
+        tools = [{"type": "function", "function": {"name": "look", "description": "d", "parameters": {"type": "object"}}}]
+        messages = [
+            {"role": "user", "content": "Solve it."},
+            {"role": "assistant", "content": "", "tool_calls": [], "raw": self.answer["output"]},
+            {"role": "tool", "tool_call_id": "call_9", "content": "Picture of the cube."},
+            {"role": "user", "content": [{"type": "image_url", "image_url": {"url": "data:image/png;base64,AAA"}}]},
+        ]
+        body = to_responses(self.model, messages, tools)
+        self.assertEqual(body["tools"], [{"type": "function", "name": "look", "description": "d",
+                                          "parameters": {"type": "object"}}])
+        self.assertNotIn("temperature", body)
+        self.assertEqual(body["input"][0], {"role": "user", "content": [{"type": "input_text", "text": "Solve it."}]})
+        self.assertEqual(body["input"][1:4], self.answer["output"])
+        self.assertEqual(body["input"][4], {"type": "function_call_output", "call_id": "call_9",
+                                            "output": "Picture of the cube."})
+        self.assertEqual(body["input"][5], {"role": "user", "content": [
+            {"type": "input_image", "image_url": "data:image/png;base64,AAA"}]})
+
+    def test_the_loop_keeps_the_models_items_for_the_next_request(self):
+        session = new_session()
+        first = from_responses(self.answer, self.model) | {"tool_calls": [call("turn", {"moves": ["R"]}, id="call_9")]}
+        ask = replies(first, {"content": "", "tool_calls": [call("submit", {}, id="c2")]})
+        agent.play(session, MODEL, ask=ask)
+        self.assertEqual(ask.seen[1]["messages"][1]["raw"], self.answer["output"])
 
 
 class ModelListTests(unittest.TestCase):

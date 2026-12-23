@@ -1,12 +1,18 @@
 """Talks to a model.
 
-Every model is reached the same way, through an OpenAI-compatible server:
-a local one such as vLLM, or a hosted one such as OpenRouter. Which models
-exist is listed in models.toml at the top of the project.
+Most models are reached through an OpenAI-compatible chat server: a local
+one such as vLLM, or a hosted one such as OpenRouter. OpenAI's own reasoning
+models need its newer "responses" format to reason and call tools together,
+so that format is spoken too. Which models exist, and which format each
+uses, is listed in models.toml at the top of the project.
+
+Whatever the format, the rest of the program sees the same thing: a list of
+chat messages goes in, and one reply message comes out.
 """
 
 import json
 import os
+import time
 import tomllib
 import urllib.error
 import urllib.request
@@ -15,6 +21,9 @@ from pathlib import Path
 
 MODELS_FILE = Path(__file__).parent.parent / "models.toml"
 REPLY_WAIT_SECONDS = 600
+# A busy or rate-limited server is asked again after each of these waits.
+RETRY_WAITS = (5, 15, 30, 60)
+BUSY = (429, 500, 502, 503, 504, 529)
 
 
 class ModelError(Exception):
@@ -29,6 +38,7 @@ class Model:
     key_env: str | None = None
     label: str | None = None
     size: float | None = None    # billions of parameters, when published
+    api: str = "chat"            # "chat", or "responses" for OpenAI's reasoning models
 
     @property
     def local(self):
@@ -51,7 +61,9 @@ def load_models(path=MODELS_FILE):
             raise ModelError(f"{name} in {path.name} is missing: {', '.join(missing)}.")
         models[name] = Model(name=name, url=fields["url"].rstrip("/"), model=fields["model"],
                              key_env=fields.get("key_env"), label=fields.get("label"),
-                             size=fields.get("size"))
+                             size=fields.get("size"), api=fields.get("api", "chat"))
+        if models[name].api not in ("chat", "responses"):
+            raise ModelError(f"{name} in {path.name} has an unknown api: {models[name].api}.")
     return models
 
 
@@ -62,6 +74,25 @@ def get_model(name, path=MODELS_FILE):
     return models[name]
 
 
+def send(model, url, body, headers):
+    """Post one request and return the server's JSON answer, waiting out a busy server."""
+    request = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    for wait in (*RETRY_WAITS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=REPLY_WAIT_SECONDS) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")[:500]
+            if error.code in BUSY and wait is not None:
+                time.sleep(wait)
+                continue
+            raise ModelError(f"{model.name} refused the request ({error.code}): {detail}") from error
+        except (urllib.error.URLError, TimeoutError) as error:
+            raise ModelError(f"Could not reach {model.name} at {model.url}: {error}") from error
+        except ValueError as error:
+            raise ModelError(f"{model.name} sent a reply that is not JSON.") from error
+
+
 def ask(model, messages, tools, temperature):
     """Send the conversation so far and return the model's reply message."""
     headers = {"Content-Type": "application/json"}
@@ -70,21 +101,74 @@ def ask(model, messages, tools, temperature):
         if not key:
             raise ModelError(f"{model.name} needs an API key in the environment variable {model.key_env}.")
         headers["Authorization"] = f"Bearer {key}"
-    body = {"model": model.model, "messages": messages, "tools": tools,
+    if model.api == "responses":
+        return from_responses(send(model, f"{model.url}/responses", to_responses(model, messages, tools), headers), model)
+    # Anything kept for another format is left out of a chat request.
+    plain = [{key: value for key, value in message.items() if key != "raw"} for message in messages]
+    body = {"model": model.model, "messages": plain, "tools": tools,
             "temperature": temperature, "stream": False}
-    request = urllib.request.Request(f"{model.url}/chat/completions",
-                                     data=json.dumps(body).encode(), headers=headers)
+    reply = send(model, f"{model.url}/chat/completions", body, headers)
     try:
-        with urllib.request.urlopen(request, timeout=REPLY_WAIT_SECONDS) as response:
-            reply = json.load(response)
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode(errors="replace")[:500]
-        raise ModelError(f"{model.name} refused the request ({error.code}): {detail}") from error
-    except (urllib.error.URLError, TimeoutError) as error:
-        raise ModelError(f"Could not reach {model.name} at {model.url}: {error}") from error
-    except ValueError as error:
-        raise ModelError(f"{model.name} sent a reply that is not JSON.") from error
-    try:
-        return reply["choices"][0]["message"]
+        message = reply["choices"][0]["message"]
     except (KeyError, IndexError, TypeError) as error:
         raise ModelError(f"{model.name} sent a reply with no message in it.") from error
+    # How many tokens this reply took in and gave out, when the server says.
+    usage = reply.get("usage") or {}
+    message["usage"] = {"in": usage.get("prompt_tokens") or 0, "out": usage.get("completion_tokens") or 0}
+    return message
+
+
+def to_responses(model, messages, tools):
+    """The same conversation and tools, written the way the responses format wants them.
+
+    No temperature is sent: reasoning models choose their own. The reply is
+    not stored on the server, so each request carries the whole conversation.
+    """
+    items = []
+    for message in messages:
+        if message["role"] == "assistant":
+            # What the model sent, reasoning included, goes back exactly as it came.
+            items.extend(message["raw"])
+        elif message["role"] == "tool":
+            items.append({"type": "function_call_output", "call_id": message["tool_call_id"],
+                          "output": message["content"]})
+        else:
+            parts = message["content"]
+            if isinstance(parts, str):
+                parts = [{"type": "text", "text": parts}]
+            items.append({"role": "user", "content": [
+                {"type": "input_image", "image_url": part["image_url"]["url"]} if part["type"] == "image_url"
+                else {"type": "input_text", "text": part["text"]} for part in parts]})
+    return {
+        "model": model.model,
+        "input": items,
+        "tools": [{"type": "function", **tool["function"]} for tool in tools],
+        "reasoning": {"summary": "auto"},
+        "store": False,
+    }
+
+
+def from_responses(reply, model):
+    """A responses-format answer as an ordinary reply message."""
+    try:
+        output = reply["output"]
+    except (KeyError, TypeError) as error:
+        raise ModelError(f"{model.name} sent a reply with no output in it.") from error
+    thinking, said, calls = [], [], []
+    for item in output:
+        if item.get("type") == "reasoning":
+            thinking += [part.get("text", "") for part in item.get("summary") or []]
+        elif item.get("type") == "message":
+            said += [part.get("text", "") for part in item.get("content") or [] if part.get("type") == "output_text"]
+        elif item.get("type") == "function_call":
+            calls.append({"id": item["call_id"], "type": "function",
+                          "function": {"name": item["name"], "arguments": item.get("arguments") or "{}"}})
+    usage = reply.get("usage") or {}
+    return {
+        "role": "assistant",
+        "content": "\n\n".join(text for text in said if text),
+        "reasoning": "\n\n".join(text for text in thinking if text),
+        "tool_calls": calls,
+        "raw": output,
+        "usage": {"in": usage.get("input_tokens") or 0, "out": usage.get("output_tokens") or 0},
+    }

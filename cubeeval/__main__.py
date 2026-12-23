@@ -85,6 +85,10 @@ def describe(result):
     return f"{outcome}{how}. {result['moves']} moves, {result['looks']} looks, {result['elapsed']} seconds"
 
 
+def tokens(session):
+    return f"{session.tokens['in']} tokens in, {session.tokens['out']} out"
+
+
 def keep_open():
     print("The page stays open. Press Ctrl+C to stop.")
     try:
@@ -104,7 +108,7 @@ def run(args, model):
         sys.exit("\nStopped. Nothing was saved.")
     if session.fault:
         sys.exit(f"The attempt did not take place, so nothing was saved: {session.fault}")
-    print(f"Finished: {describe(result)}.")
+    print(f"Finished: {describe(result)}. {tokens(session)}.")
     print(f"Saved to {runs.save(session, model)}")
     keep_open()
 
@@ -129,7 +133,7 @@ def bench(args, model):
             if session.fault:
                 sys.exit(f"Cube {number} did not take place, so the ladder stopped: {session.fault}")
             runs.save(session, model, ladder={"id": ladder, "cube": number, "level": level})
-            print(f"Cube {number} of {protocol.LADDER_RUNS}, {level}-turn: {describe(result)}.")
+            print(f"Cube {number} of {protocol.LADDER_RUNS}, {level}-turn: {describe(result)}. {tokens(session)}.")
             if result["solved"]:
                 highest = max(highest, level)
                 step = min(step + 1, len(protocol.LADDER) - 1)
