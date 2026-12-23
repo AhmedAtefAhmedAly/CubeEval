@@ -24,6 +24,7 @@ REPLY_WAIT_SECONDS = 600
 # A busy or rate-limited server is asked again after each of these waits.
 RETRY_WAITS = (5, 15, 30, 60)
 BUSY = (429, 500, 502, 503, 504, 529)
+UNPAID = (402,)   # the account behind the key is out of credit: no fault of the model
 
 
 class ModelError(Exception):
@@ -108,7 +109,7 @@ def send(model, url, body, headers):
                 time.sleep(wait)
                 continue
             raise ModelError(f"{model.name} refused the request ({error.code}): {detail}",
-                             unavailable=error.code in BUSY) from error
+                             unavailable=error.code in BUSY + UNPAID) from error
         except (urllib.error.URLError, TimeoutError) as error:
             raise ModelError(f"Could not reach {model.name} at {model.url}: {error}", unavailable=True) from error
         except ValueError as error:

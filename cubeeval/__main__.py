@@ -182,7 +182,8 @@ def bench(args, model):
         print(f"{model.name} starts the ladder: levels {', '.join(map(str, protocol.LADDER))} turns, "
               f"up to {protocol.TRIES_PER_LEVEL} cubes at each (rules version {protocol.VERSION}).")
 
-    number = sum(map(len, played.values()))
+    # Count on from the last cube played, so a number is never used twice.
+    number = max((data["ladder"]["cube"] for data in runs.ladders().get(model.name, (None, []))[1]), default=0)
     highest = 0
     try:
         for level in protocol.LADDER:
