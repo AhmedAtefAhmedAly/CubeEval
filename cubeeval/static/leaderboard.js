@@ -70,7 +70,7 @@ function humanRow(level) {
   row.className = "human";
   cell(row, "–", "number");
   cell(row, "Human average", "model");
-  cell(row, `${human.attempts} attempt${human.attempts === 1 ? "" : "s"}`);
+  cell(row, "");
   cell(row, share(human), human.solved ? "solved" : "unsolved");
   cell(row, human.moves_when_solved === null ? "–" : human.moves_when_solved.toFixed(1), "number");
   cell(row, "–", "number");
