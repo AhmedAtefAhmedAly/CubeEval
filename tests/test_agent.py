@@ -136,6 +136,17 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(session.log[-1]["text"], "Could not reach test.")
         self.assertEqual(session.fault, "Could not reach test.")
 
+    def test_a_service_that_fails_part_way_through_voids_the_attempt(self):
+        answers = [{"content": "", "tool_calls": [call("turn", {"moves": ["R"]})]}]
+
+        def ask(model, conversation, tools, temperature):
+            if not answers:
+                raise ModelError("The service is busy.", unavailable=True)
+            return answers.pop(0)
+        session = new_session()
+        agent.play(session, MODEL, ask=ask)
+        self.assertEqual(session.fault, "The service is busy.")
+
     def test_a_model_that_fails_part_way_through_still_made_a_real_attempt(self):
         answers = [{"content": "", "tool_calls": [call("turn", {"moves": ["R"]})]}]
 

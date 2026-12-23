@@ -27,7 +27,15 @@ BUSY = (429, 500, 502, 503, 504, 529)
 
 
 class ModelError(Exception):
-    """The model could not be reached, or its reply could not be used."""
+    """The model could not be reached, or its reply could not be used.
+
+    unavailable is True when the fault lies with the service and not with the
+    model: it could not be reached, or stayed busy through every retry.
+    """
+
+    def __init__(self, message, unavailable=False):
+        super().__init__(message)
+        self.unavailable = unavailable
 
 
 @dataclass(frozen=True)
@@ -86,9 +94,10 @@ def send(model, url, body, headers):
             if error.code in BUSY and wait is not None:
                 time.sleep(wait)
                 continue
-            raise ModelError(f"{model.name} refused the request ({error.code}): {detail}") from error
+            raise ModelError(f"{model.name} refused the request ({error.code}): {detail}",
+                             unavailable=error.code in BUSY) from error
         except (urllib.error.URLError, TimeoutError) as error:
-            raise ModelError(f"Could not reach {model.name} at {model.url}: {error}") from error
+            raise ModelError(f"Could not reach {model.name} at {model.url}: {error}", unavailable=True) from error
         except ValueError as error:
             raise ModelError(f"{model.name} sent a reply that is not JSON.") from error
 

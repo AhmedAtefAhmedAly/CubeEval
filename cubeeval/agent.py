@@ -33,8 +33,11 @@ def play(session, model, ask=models.ask):
         try:
             reply = ask(model, messages, tools, protocol.TEMPERATURE)
         except models.ModelError as error:
-            # A model that fails before its first reply never played at all.
-            session.stop(str(error), fault=first)
+            # An attempt is not a result when the model never got to play, or
+            # when the service failed partway. A model that is refused for its
+            # own reasons partway, such as a conversation grown too long, did
+            # make a real attempt.
+            session.stop(str(error), fault=first or error.unavailable)
             break
         first = False
         used = reply.get("usage") or {}
