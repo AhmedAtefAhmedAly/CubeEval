@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from cubeeval import agent, protocol  # noqa: E402
 from cubeeval.cube import inverse  # noqa: E402
-from cubeeval.models import Model, ModelError, from_responses, get_model, load_models, to_responses  # noqa: E402
+from cubeeval.models import (Model, ModelError, from_responses, get_model, load_models,  # noqa: E402
+                             refusal, to_responses)
 from cubeeval.session import Session  # noqa: E402
 
 MODEL = Model(name="test", url="http://unused", model="unused")
@@ -218,6 +219,19 @@ class ResponsesFormatTests(unittest.TestCase):
         ask = replies(first, {"content": "", "tool_calls": [call("submit", {}, id="c2")]})
         agent.play(session, MODEL, ask=ask)
         self.assertEqual(ask.seen[1]["messages"][1]["raw"], self.answer["output"])
+
+
+class RefusalTests(unittest.TestCase):
+    def test_only_the_services_message_is_kept(self):
+        body = json.dumps({"error": {"message": "Provider returned error", "code": 400, "metadata": {
+            "raw": json.dumps({"object": "error", "message": "Too many images."}), "provider_name": "X"}},
+            "user_id": "user_secret"})
+        self.assertEqual(refusal(body), "Provider returned error Too many images.")
+        self.assertNotIn("user_secret", refusal(body))
+
+    def test_an_answer_that_cannot_be_read_gives_no_details(self):
+        for body in ("error code: 520", "", "[]", json.dumps({"user_id": "user_secret"})):
+            self.assertEqual(refusal(body), "The service gave no readable reason.", body)
 
 
 class ModelListTests(unittest.TestCase):

@@ -97,6 +97,30 @@ def get_model(name, path=MODELS_FILE):
     return models[name]
 
 
+def refusal(body):
+    """The reason a service gave for refusing a request, in its own words and nothing else.
+
+    A service's answer can carry details of the account that asked, which do
+    not belong in a saved attempt. Only its message is kept.
+    """
+    try:
+        error = json.loads(body).get("error")
+    except (ValueError, AttributeError):
+        return "The service gave no readable reason."
+    if isinstance(error, str):
+        return error[:300]
+    if not isinstance(error, dict):
+        return "The service gave no readable reason."
+    said = [str(error.get("message") or "")]
+    try:   # a hosting service passes on what the model's own maker said
+        inner = json.loads((error.get("metadata") or {}).get("raw") or "")
+        inner = inner.get("error", inner) if isinstance(inner, dict) else {}
+        said.append(str(inner.get("message") or "") if isinstance(inner, dict) else str(inner))
+    except (ValueError, AttributeError, TypeError):
+        pass
+    return " ".join(part for part in said if part)[:300] or "The service gave no readable reason."
+
+
 def send(model, url, body, headers):
     """Post one request and return the server's JSON answer, waiting out a busy server."""
     request = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
@@ -105,12 +129,13 @@ def send(model, url, body, headers):
             with urllib.request.urlopen(request, timeout=REPLY_WAIT_SECONDS) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
-            detail = error.read().decode(errors="replace")[:500]
-            if error.code in BUSY + UNPAID and wait is not None:
+            detail = refusal(error.read().decode(errors="replace"))
+            busy = error.code >= 500 or error.code in BUSY
+            if (busy or error.code in UNPAID) and wait is not None:
                 time.sleep(UNPAID_WAIT_SECONDS if error.code in UNPAID else wait)
                 continue
             raise ModelError(f"{model.name} refused the request ({error.code}): {detail}",
-                             unavailable=error.code in BUSY + UNPAID) from error
+                             unavailable=busy or error.code in UNPAID) from error
         except (urllib.error.URLError, TimeoutError) as error:
             raise ModelError(f"Could not reach {model.name} at {model.url}: {error}", unavailable=True) from error
         except ValueError as error:
