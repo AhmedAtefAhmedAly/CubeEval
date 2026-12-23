@@ -53,8 +53,9 @@ python3 -m cubeeval bench qwen
 ```
 
 `run` plays one cube while you watch. `bench` puts the model through the
-ladder: ten cubes, starting at a 1-turn scramble and moving up a level (1, 3, 7,
-20 turns) each time it solves one. Every attempt is saved under `runs/`.
+ladder: levels of 1, 3, 6, 10 and 20 turns, with up to ten cubes at each. The
+first cube it solves at a level moves it up to the next; if it solves none of
+the ten, its ladder ends there. Every attempt is saved under `runs/`.
 
 ## Rules
 

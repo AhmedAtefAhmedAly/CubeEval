@@ -17,7 +17,6 @@ state, which is enough to draw the same picture again.
 
 import json
 import re
-import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,7 +24,6 @@ from . import protocol
 from .cube import Cube
 
 RUNS_DIR = Path(__file__).parent.parent / "runs"
-REFERENCES_FILE = Path(__file__).parent.parent / "references.toml"
 FORMAT = 1
 
 
@@ -79,18 +77,6 @@ def load_all(folder=RUNS_DIR):
     """Every saved attempt, oldest first."""
     paths = sorted(folder.glob("*/*/*.json"), key=lambda path: path.name)
     return [json.loads(path.read_text()) for path in paths]
-
-
-def text_reference(path=REFERENCES_FILE):
-    """Another benchmark's scores for the same models with the cube given as text.
-
-    Returns where the scores come from and, for each model's name, how many
-    cubes of 10 it solved at each scramble length it was tried at.
-    """
-    with open(path, "rb") as file:
-        source = tomllib.load(file)["rubiksbench"]
-    return {"name": source["name"], "url": source["url"], "updated": source["updated"],
-            "lengths": source["lengths"], "solved": source["solved"]}
 
 
 def ladders(folder=RUNS_DIR):

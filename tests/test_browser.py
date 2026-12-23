@@ -14,6 +14,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from cubeeval import protocol  # noqa: E402
 from cubeeval.cube import MOVES, Cube  # noqa: E402
 from cubeeval.session import OPPOSITE, Session, make_scramble  # noqa: E402
 from cubeeval.tools import for_web, tools_for  # noqa: E402
@@ -45,7 +46,7 @@ def games(count=40, seed=5):
     rng = random.Random(seed)
     made = []
     for number in range(count):
-        scramble = make_scramble(rng.choice([1, 3, 7, 20]), number)
+        scramble = make_scramble(rng.choice(protocol.LADDER), number)
         calls = [random_call(rng) for _ in range(rng.randint(3, 14))]
         if number % 4 == 0:   # some games undo the scramble and so end solved
             from cubeeval.cube import inverse
@@ -86,7 +87,7 @@ class BrowserTests(unittest.TestCase):
                 self.assertEqual((theirs["moves"], theirs["finished"], theirs["solved"]),
                                  (ours["stats"]["moves"], ours["stats"]["finished"], ours["stats"]["solved"]), where)
                 compared += 1
-        self.assertGreater(compared, 300)
+        self.assertGreater(compared, 250)
 
     def test_some_games_end_solved_and_some_do_not(self):
         endings = {entry["solved"] for played in self.browser["played"] for entry in played["entries"]

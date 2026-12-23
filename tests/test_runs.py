@@ -102,9 +102,9 @@ class LeaderboardTests(unittest.TestCase):
         self.assertFalse(runs.finished({1: [False] * 9}))
         self.assertTrue(runs.finished({1: [False] * 10}))
         self.assertFalse(runs.finished({1: [False, True]}))
-        self.assertFalse(runs.finished({1: [True], 3: [True], 7: [False] * 4}))
-        self.assertTrue(runs.finished({1: [True], 3: [True], 7: [False] * 10}))
-        self.assertTrue(runs.finished({1: [True], 3: [True], 7: [True], 20: [False, True]}))
+        self.assertFalse(runs.finished({1: [True], 3: [True], 6: [False] * 4}))
+        self.assertTrue(runs.finished({1: [True], 3: [True], 6: [False] * 10}))
+        self.assertTrue(runs.finished({1: [True], 3: [True], 6: [True], 10: [True], 20: [False, True]}))
 
     def test_an_unfinished_ladder_can_be_picked_up_where_it_stopped(self):
         self.cube("m", "20261223-100000", 1, 1, True)
@@ -127,16 +127,6 @@ class LeaderboardTests(unittest.TestCase):
         data["rules_version"] = protocol.VERSION - 1
         old.write_text(json.dumps(data))
         self.assertEqual(runs.leaderboard({}, self.folder), [])
-
-
-class TextReferenceTests(unittest.TestCase):
-    def test_the_reference_names_its_source_and_gives_scores_out_of_ten(self):
-        reference = runs.text_reference()
-        self.assertTrue(reference["url"].startswith("https://"))
-        self.assertTrue(reference["solved"])
-        for name, scores in reference["solved"].items():
-            self.assertLessEqual(len(scores), len(reference["lengths"]), name)
-            self.assertTrue(all(0 <= score <= 10 for score in scores), name)
 
 
 class BrowseTests(unittest.TestCase):
