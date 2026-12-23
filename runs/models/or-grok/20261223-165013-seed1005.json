@@ -1,0 +1,206 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T16:50:13+00:00",
+ "player": {
+  "name": "or-grok",
+  "person": false,
+  "model": "x-ai/grok-4.7",
+  "url": "https://openrouter.ai/api/v1"
+ },
+ "ladder": {
+  "id": "20261223-163018",
+  "cube": 5,
+  "level": 1,
+  "attempt": 5
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "token_limit": 10000000,
+  "temperature": 0
+ },
+ "cube": {
+  "seed": 1005,
+  "scramble": [
+   "B'"
+  ],
+  "start_state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "thinking",
+   "text": "The user wants me to solve a Rubik's cube.\n\nI'm analyzing the cube's current state from the image. The front face appears green and the right face appears red. I'm examining the top face to identify its sticker colors.\n\nThe top face shows white stickers on the front-left, front-middle, and back-middle positions. Orange stickers occupy the front-right, back-left, and back-right positions.",
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 8.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 2,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 8.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 3,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 9.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 4,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 11.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 5,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 225
+   },
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 12.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 6,
+   "kind": "stop",
+   "text": "or-grok refused the request (402): {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.\",\"headers\":{\"Retry-After\":\"120",
+   "state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 3,
+    "elapsed": 13.7,
+    "running": false,
+    "finished": true,
+    "submitted": false,
+    "solved": false
+   }
+  }
+ ],
+ "result": {
+  "moves": 0,
+  "looks": 3,
+  "elapsed": 13.7,
+  "running": false,
+  "finished": true,
+  "submitted": false,
+  "solved": false,
+  "final_state": "OOOWWWWWWRRWRRWRRWGGGGGGGGGYYYYYYRRRYOOYOOYOOBBBBBBBBB",
+  "cube_moves": [],
+  "tokens": {
+   "in": 10265,
+   "out": 496
+  }
+ }
+}

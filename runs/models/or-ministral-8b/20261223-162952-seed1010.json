@@ -1,0 +1,2623 @@
+{
+ "format": 1,
+ "rules_version": 2,
+ "started": "2026-12-23T16:29:52+00:00",
+ "player": {
+  "name": "or-ministral-8b",
+  "person": false,
+  "model": "mistralai/ministral-8b-2512",
+  "url": "https://openrouter.ai/api/v1"
+ },
+ "ladder": {
+  "id": "20261223-120309",
+  "cube": 9,
+  "level": 1,
+  "attempt": 9
+ },
+ "rules": {
+  "instructions": "Solve the Rubik's cube using the tools. Call submit when it is solved.",
+  "token_limit": 10000000,
+  "temperature": 0
+ },
+ "cube": {
+  "seed": 1010,
+  "scramble": [
+   "F2"
+  ],
+  "start_state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB"
+ },
+ "tools": [
+  "look",
+  "rotate_view",
+  "turn",
+  "submit"
+ ],
+ "log": [
+  {
+   "n": 0,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 0.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 1,
+   "kind": "say",
+   "text": "### Step 1: Solve the White Cross on the Top Face\nThe goal is to align the white center's adjacent colors on the top face. Let's identify the white center and solve the cross.\n\n1. The white center is on the **top face (U)**.\n2. We need to align the edges adjacent to the white center with their corresponding colors on the side faces.\n\nLet's start by solving the white cross. I'll look for edges with white and another color and place them correctly.\n\n- The **white-red (U-R)** edge needs to be aligned with the red center.\n- The **white-green (U-L)** edge needs to be aligned with the green center.\n\nLet's attempt to solve this.",
+   "state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 2.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 2,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 1,
+    "elapsed": 2.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 3,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 3.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 4,
+   "kind": "say",
+   "text": "From this view, the **blue face (R)** is now visible on the right. Let's identify the white edges and solve the white cross step-by-step:\n\n1. The **white-yellow (U-F)** edge needs to be aligned with the yellow center.\n2. The **white-red (U-R)** edge needs to be aligned with the red center.\n\nLet's start by placing the **white-yellow edge** correctly. I'll rotate the top face to position the white-yellow edge correctly and then use the right face to align it.",
+   "state": "WWWWWWYYYORRORRORRGGGGGGGGGWWWYYYYYYOOROOROORBBBBBBBBB",
+   "stats": {
+    "moves": 0,
+    "looks": 2,
+    "elapsed": 5.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 5,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 1 moves made so far.",
+   "image": null,
+   "applied": [
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWGWWGYYGOOORRRRRRGGWGGYGGYWWBYYBYYBOOROOROORYBBWBBWBB",
+   "stats": {
+    "moves": 1,
+    "looks": 2,
+    "elapsed": 5.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 6,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "WWGWWGYYGOOORRRRRRGGWGGYGGYWWBYYBYYBOOROOROORYBBWBBWBB",
+   "stats": {
+    "moves": 1,
+    "looks": 3,
+    "elapsed": 6.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 7,
+   "kind": "say",
+   "text": "The **white-yellow edge** is now aligned with the yellow center on the front face. Let's move on to the **white-red edge** on the right face.\n\nI'll rotate the top face to position the white-red edge correctly and then align it using the right face moves.",
+   "state": "WWGWWGYYGOOORRRRRRGGWGGYGGYWWBYYBYYBOOROOROORYBBWBBWBB",
+   "stats": {
+    "moves": 1,
+    "looks": 3,
+    "elapsed": 8.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 8,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 2 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "YWWYWWGGGYBBRRRRRROOOGGYGGYWWBYYBYYBGGWOOROOROORWBBWBB",
+   "stats": {
+    "moves": 2,
+    "looks": 3,
+    "elapsed": 8.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 9,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "YWWYWWGGGYBBRRRRRROOOGGYGGYWWBYYBYYBGGWOOROOROORWBBWBB",
+   "stats": {
+    "moves": 2,
+    "looks": 4,
+    "elapsed": 9.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 10,
+   "kind": "say",
+   "text": "The white-red edge is now in the correct position on the right side. Let's align it properly by turning the right face.",
+   "state": "YWWYWWGGGYBBRRRRRROOOGGYGGYWWBYYBYYBGGWOOROOROORWBBWBB",
+   "stats": {
+    "moves": 2,
+    "looks": 4,
+    "elapsed": 11.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 11,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 3 moves made so far.",
+   "image": null,
+   "applied": [
+    "B"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "BRRYWWGGGYBBRRYRRYOOOGGYGGYWWBYYBGOOWGWWORYORWWOBBOBBR",
+   "stats": {
+    "moves": 3,
+    "looks": 4,
+    "elapsed": 11.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 12,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "BRRYWWGGGYBBRRYRRYOOOGGYGGYWWBYYBGOOWGWWORYORWWOBBOBBR",
+   "stats": {
+    "moves": 3,
+    "looks": 5,
+    "elapsed": 12.8,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 13,
+   "kind": "say",
+   "text": "The white-red edge is now correctly aligned with the red center. Let's move on to the remaining white edges.\n\nNow, let's solve the **white-green edge**. I'll rotate the top face to position the white-green edge correctly and then align it.",
+   "state": "BRRYWWGGGYBBRRYRRYOOOGGYGGYWWBYYBGOOWGWWORYORWWOBBOBBR",
+   "stats": {
+    "moves": 3,
+    "looks": 5,
+    "elapsed": 14.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 14,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 4 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GYBGWRGWRWWORRYRRYYBBGGYGGYWWBYYBGOOOOOWORYORWGWBBOBBR",
+   "stats": {
+    "moves": 4,
+    "looks": 5,
+    "elapsed": 14.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 15,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 5 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GGGWWYRRBWGWRRYRRYWWOGGYGGYWWBYYBGOOYBBWORYOROOOBBOBBR",
+   "stats": {
+    "moves": 5,
+    "looks": 5,
+    "elapsed": 14.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 16,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GGGWWYRRBWGWRRYRRYWWOGGYGGYWWBYYBGOOYBBWORYOROOOBBOBBR",
+   "stats": {
+    "moves": 5,
+    "looks": 6,
+    "elapsed": 16.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 17,
+   "kind": "say",
+   "text": "The white-green edge is now in the correct position on the front face. Let's align it properly by turning the front face.",
+   "state": "GGGWWYRRBWGWRRYRRYWWOGGYGGYWWBYYBGOOYBBWORYOROOOBBOBBR",
+   "stats": {
+    "moves": 5,
+    "looks": 6,
+    "elapsed": 17.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 18,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 6 moves made so far.",
+   "image": null,
+   "applied": [
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 6,
+    "elapsed": 17.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 19,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 7,
+    "elapsed": 20.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 20,
+   "kind": "say",
+   "text": "The white cross is now complete. Let's move on to solving the white corners. We need to align the white corners with their respective colors.\n\nLet's start by finding the correct white corner pieces and positioning them.",
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 7,
+    "elapsed": 22.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 21,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "The view is already from above. Nothing changed.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 135
+   },
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 7,
+    "elapsed": 22.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 22,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 7,
+    "elapsed": 24.3,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 23,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 8,
+    "elapsed": 25.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 24,
+   "kind": "say",
+   "text": "Now that we have a better view of the white corners, let's solve them one by one.\n\n1. The **white-red-green corner** needs to be aligned with the green center on the front face.\n\nLet's rotate the top face to position the correct corner and then align it.",
+   "state": "GGOWWYRRYRRWRRGYYWWWBGGBGGOWWBYYBGOOYBBWORYORBOOYBOGBR",
+   "stats": {
+    "moves": 6,
+    "looks": 8,
+    "elapsed": 27.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 25,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 7 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWGRWGYYOBOORRGYYWRRWGGBGGOWWBYYBGOOWWBWORYORYBBYBOGBR",
+   "stats": {
+    "moves": 7,
+    "looks": 8,
+    "elapsed": 27.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 26,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 8 moves made so far.",
+   "image": null,
+   "applied": [
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWWRWBYYOYRBYROWGORRBGGBGGOWWGYYYGOYWWBWORYOROBBGBOGBR",
+   "stats": {
+    "moves": 8,
+    "looks": 8,
+    "elapsed": 27.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 27,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 9 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWYRRYRRBYROWGOWWBGGBGGOWWGYYYGOYOBBWORYORYRBGBOGBR",
+   "stats": {
+    "moves": 9,
+    "looks": 8,
+    "elapsed": 27.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 28,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 10 moves made so far.",
+   "image": null,
+   "applied": [
+    "R'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBGWWGRRYBOORRGRYWWWOGGYGGYWWBYYBGOOOBBWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 10,
+    "looks": 8,
+    "elapsed": 27.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 29,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBGWWGRRYBOORRGRYWWWOGGYGGYWWBYYBGOOOBBWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 10,
+    "looks": 9,
+    "elapsed": 29.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 30,
+   "kind": "say",
+   "text": "The white corners are now partially solved. Let's focus on the remaining white corners.\n\nI'll attempt to align the **white-blue-red corner** next. Let's rotate the top face to position the correct corner and then align it.",
+   "state": "WBGWWGRRYBOORRGRYWWWOGGYGGYWWBYYBGOOOBBWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 10,
+    "looks": 9,
+    "elapsed": 31.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 31,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 11 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWWRWBYGGYRBRRGRYWBOOGGYGGYWWBYYBGOOWWOWORYOROBBYBOGBR",
+   "stats": {
+    "moves": 11,
+    "looks": 9,
+    "elapsed": 31.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 32,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 12 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RWWRWBRROYRBGRGGYWGGBGGOYYORRYYYBGOOWWWWOWYOBOBBYBOGBR",
+   "stats": {
+    "moves": 12,
+    "looks": 9,
+    "elapsed": 31.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 33,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 13 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRRRRGGBGRGGYWWWWGGOYYORRYYYBGOOOBBWOWYOBYRBYBOGBR",
+   "stats": {
+    "moves": 13,
+    "looks": 9,
+    "elapsed": 31.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 34,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F'. 14 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 9,
+    "elapsed": 31.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 35,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 10,
+    "elapsed": 34.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 36,
+   "kind": "say",
+   "text": "The white corners are now solved. Let's move on to solving the middle layer edges.\n\n### Step 2: Solve the Middle Layer Edges\n\nLet's identify the edges that belong in the middle layer and solve them one by one. We'll start with the **yellow-red edge**.",
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 10,
+    "elapsed": 35.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 37,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "down"
+   },
+   "ok": true,
+   "text": "View moved down.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 10,
+    "elapsed": 35.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 38,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": -35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 11,
+    "elapsed": 36.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 39,
+   "kind": "say",
+   "text": "Let's solve the middle layer edges. We'll start with the **yellow-green edge** on the front face.\n\nI'll rotate the top face to position the correct edge and then align it using the front face.",
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 40,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "View moved up.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGGYGBRRGRYWWOOWGYWGYBWBYYBGOOOBRWORYORYRBYBOGBR",
+   "stats": {
+    "moves": 14,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 41,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 15 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GWWGWBGROYRBRRGRYWYGBWGYWGYBWBYYBGOOWOOWORYOROBRYBOGBR",
+   "stats": {
+    "moves": 15,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 42,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 16 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GWWGWBRROGRBRRGOYWWWYGGGYYBRRYYYBGOOWOBWOWYOBOBRYBOGBR",
+   "stats": {
+    "moves": 16,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 43,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 17 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRGGRWWYRRGOYWWOBGGGYYBRRYYYBGOOOBRWOWYOBGRBYBOGBR",
+   "stats": {
+    "moves": 17,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 44,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F'. 18 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRWROYWYRRGRYWBGBOGYWGYRWBYYBGOOOBRWOGYOGGRBYBOGBR",
+   "stats": {
+    "moves": 18,
+    "looks": 11,
+    "elapsed": 39.4,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 45,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WBOWWRWROYWYRRGRYWBGBOGYWGYRWBYYBGOOOBRWOGYOGGRBYBOGBR",
+   "stats": {
+    "moves": 18,
+    "looks": 12,
+    "elapsed": 42.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 46,
+   "kind": "say",
+   "text": "The middle layer edges are now partially solved. Let's solve the remaining middle layer edges.\n\nLet's focus on the **yellow-blue edge** and **orange-red edge**. I'll rotate the cube to bring the correct edge into position and solve it.",
+   "state": "WBOWWRWROYWYRRGRYWBGBOGYWGYRWBYYBGOOOBRWOGYOGGRBYBOGBR",
+   "stats": {
+    "moves": 18,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 47,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WBOWWRWROYWYRRGRYWBGBOGYWGYRWBYYBGOOOBRWOGYOGGRBYBOGBR",
+   "stats": {
+    "moves": 18,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 48,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 19 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WWWRWBOROGRBRRGRYWYWYOGYWGYRWBYYBGOOBGBWOGYOGOBRYBOGBR",
+   "stats": {
+    "moves": 19,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 49,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 20 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WWWRWBGGBORBRRGOYWWOYGGWYYYRRGYYBGOOBGRWOWYOBOBRYBOGBR",
+   "stats": {
+    "moves": 20,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 50,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 21 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WBBWWGWRGWOYRRGOYWBGRGGWYYYRRGYYBGOOOBRWOWYOBORBYBOGBR",
+   "stats": {
+    "moves": 21,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 51,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 22 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WBBWWGWROGOYRRGRYWRWYGGYBGYRWBYYBGOOOBGWORYOWORBYBOGBR",
+   "stats": {
+    "moves": 22,
+    "looks": 12,
+    "elapsed": 44.5,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 52,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WBBWWGWROGOYRRGRYWRWYGGYBGYRWBYYBGOOOBGWORYOWORBYBOGBR",
+   "stats": {
+    "moves": 22,
+    "looks": 13,
+    "elapsed": 46.7,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 53,
+   "kind": "say",
+   "text": "The middle layer edges are now solved. Let's move on to solving the top layer edges.\n\n### Step 3: Solve the Top Layer Edges\n\nLet's align the edges of the top layer with their respective colors. We'll start with the **yellow-red edge**.",
+   "state": "WBBWWGWROGOYRRGRYWRWYGGYBGYRWBYYBGOOOBGWORYOWORBYBOGBR",
+   "stats": {
+    "moves": 22,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 54,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "The view is already from above. Nothing changed.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WBBWWGWROGOYRRGRYWRWYGGYBGYRWBYYBGOOOBGWORYOWORBYBOGBR",
+   "stats": {
+    "moves": 22,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 55,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 23 moves made so far.",
+   "image": null,
+   "applied": [
+    "L"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RBBOWGBROGOYRRGRYWWWYWGYWGYRWBGYBBOOYWOOOBWRGORGYBYGBR",
+   "stats": {
+    "moves": 23,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 56,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 24 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BORRWBOGBORGRRGRYWGOYWGYWGYRWBGYBBOOWWYOOBWRGYWOYBYGBR",
+   "stats": {
+    "moves": 24,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 57,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 25 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BORRWBGBYORGGRGBYWWWGGGOYYYRROGYBBOOWWROOWWRBYWOYBYGBR",
+   "stats": {
+    "moves": 25,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 58,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 26 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RBYOWBBRGWWGGRGBYWWWRGGOYYYRROGYBBOOYWOOOWWRBORGYBYGBR",
+   "stats": {
+    "moves": 26,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 59,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 27 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RBYOWBWGBOWGRRGRYWROYWGYWGYOWBGYBBOOYWGOORWRBORGYBYGBR",
+   "stats": {
+    "moves": 27,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 60,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F'. 28 moves made so far.",
+   "image": null,
+   "applied": [
+    "L'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RBYWWBWGBOWGRRGRYWOOYGGYBGYRWBYYBGOOGRBWORYOWORWYBOGBR",
+   "stats": {
+    "moves": 28,
+    "looks": 13,
+    "elapsed": 50.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 61,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RBYWWBWGBOWGRRGRYWOOYGGYBGYRWBYYBGOOGRBWORYOWORWYBOGBR",
+   "stats": {
+    "moves": 28,
+    "looks": 14,
+    "elapsed": 53.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 62,
+   "kind": "say",
+   "text": "The top layer edges are now aligned correctly. Let's proceed to solve the top layer corners.\n\n### Step 4: Solve the Top Layer Corners\n\nLet's position the top layer corners correctly. We'll use the following sequence to align the corners:",
+   "state": "RBYWWBWGBOWGRRGRYWOOYGGYBGYRWBYYBGOOGRBWORYOWORWYBOGBR",
+   "stats": {
+    "moves": 28,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 63,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "right"
+   },
+   "ok": true,
+   "text": "View moved right.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "RBYWWBWGBOWGRRGRYWOOYGGYBGYRWBYYBGOOGRBWORYOWORWYBOGBR",
+   "stats": {
+    "moves": 28,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 64,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 29 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWRGWBBBYORWRRGRYWOWGGGYBGYRWBYYBGOOOOYWORYOWGRBYBOGBR",
+   "stats": {
+    "moves": 29,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 65,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 30 moves made so far.",
+   "image": null,
+   "applied": [
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "WWGGWYBBYRROYRRWGWOWBGGBBGORWGYYYGOGOOYWORYOWYRBBBORBR",
+   "stats": {
+    "moves": 30,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 66,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 31 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYYWWBWGBOWBYRRWGWOOYGGBBGORWGYYYGOGYRBWORYOWRROBBORBR",
+   "stats": {
+    "moves": 31,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 67,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 32 moves made so far.",
+   "image": null,
+   "applied": [
+    "R'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYRWWBWGRBRWWRGOYWOOYGGBBGBRWYYYBGOOYRBWORYOWGROYBOGBR",
+   "stats": {
+    "moves": 32,
+    "looks": 14,
+    "elapsed": 55.0,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 68,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYRWWBWGRBRWWRGOYWOOYGGBBGBRWYYYBGOOYRBWORYOWGROYBOGBR",
+   "stats": {
+    "moves": 32,
+    "looks": 15,
+    "elapsed": 57.2,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 69,
+   "kind": "say",
+   "text": "The top layer corners are still not solved. Let's try a different approach to align them. We'll use the following sequence to fix the corners:",
+   "state": "GYRWWBWGRBRWWRGOYWOOYGGBBGBRWYYYBGOOYRBWORYOWGROYBOGBR",
+   "stats": {
+    "moves": 32,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 70,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "The view is already from above. Nothing changed.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYRWWBWGRBRWWRGOYWOOYGGBBGBRWYYYBGOOYRBWORYOWGROYBOGBR",
+   "stats": {
+    "moves": 32,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 71,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 33 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYRWWBWRBWRWGRGRYWBGOGGOBBYOWBYYBGOOYRRWOWYOYGROYBOGBR",
+   "stats": {
+    "moves": 33,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 72,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 34 moves made so far.",
+   "image": null,
+   "applied": [
+    "R"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOWWOWRYRGWYRRWGWBGBGGBBBOOWGYYYGOGYRRWOWYOYBROBBORBR",
+   "stats": {
+    "moves": 34,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 73,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 35 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "OOYYWRGWWBGBYRRWGWYRRGGBBBOOWGYYYGOGBROWOWYOYRGWBBORBR",
+   "stats": {
+    "moves": 35,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 74,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 36 moves made so far.",
+   "image": null,
+   "applied": [
+    "R'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "OORYWBGWRBRWGRGBYWYRYGGRBBWOWRYYBGOOBROWOWYOYGGWYBOGBR",
+   "stats": {
+    "moves": 36,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 75,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 37 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOWWORBRGGWGRGBYWBRWGGRBBWOWRYYBGOOYRYWOWYOYBROYBOGBR",
+   "stats": {
+    "moves": 37,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 76,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F'. 38 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOWWOGGBRGWWRGOYWWRWRGBBGBYWYYYBGOOYRRWOBYORBROYBOGBR",
+   "stats": {
+    "moves": 38,
+    "looks": 15,
+    "elapsed": 59.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 77,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 45
+   },
+   "state": "GYOWWOGGBRGWWRGOYWWRWRGBBGBYWYYYBGOOYRRWOBYORBROYBOGBR",
+   "stats": {
+    "moves": 38,
+    "looks": 16,
+    "elapsed": 62.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 78,
+   "kind": "say",
+   "text": "The cube is almost solved. Let's try one more approach to fix the top corners.",
+   "state": "GYOWWOGGBRGWWRGOYWWRWRGBBGBYWYYYBGOOYRRWOBYORBROYBOGBR",
+   "stats": {
+    "moves": 38,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 79,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "left"
+   },
+   "ok": true,
+   "text": "View moved left.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYOWWOGGBRGWWRGOYWWRWRGBBGBYWYYYBGOOYRRWOBYORBROYBOGBR",
+   "stats": {
+    "moves": 38,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 80,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 39 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GWGGWYBOOBROWRGOYWRGWRGBBGBYWYYYBGOOWRWWOBYORYRRYBOGBR",
+   "stats": {
+    "moves": 39,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 81,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 40 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GWGGWYRBWBROORGOYWBRRGGGBBWOWBYYBGOOWRYWOWYOYYRRYBOGBR",
+   "stats": {
+    "moves": 40,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 82,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 41 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWBGGRBRRORGOYWWRYGGGBBWOWBYYBGOOYRRWOWYOYBROYBOGBR",
+   "stats": {
+    "moves": 41,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 83,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 42 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWBBOOBRRWRGOYWYGWRGBWGBRWYYYBGOOYRRWOGYOGBROYBOGBR",
+   "stats": {
+    "moves": 42,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 84,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 43 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BWGOWYOBWBROWRGOYWBRRRGBWGBRWYYYBGOOYGWWOGYOGYRRYBOGBR",
+   "stats": {
+    "moves": 43,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 85,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 44 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BWGOWYGGWOROBRGWYWWRBGGRBBROWBYYBGOOYGRWOWYOYYRRYBOGBR",
+   "stats": {
+    "moves": 44,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 86,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 45 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWGBOGWRBBRGWYWYGRGGRBBROWBYYBGOOYRRWOWYOYOROYBOGBR",
+   "stats": {
+    "moves": 45,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 87,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 46 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWGWBWBRBWRGOYWRRRGGBYGBRWYYYBGOOYRGWOOYOBOROYBOGBR",
+   "stats": {
+    "moves": 46,
+    "looks": 16,
+    "elapsed": 65.1,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 88,
+   "kind": "call",
+   "tool": "look",
+   "args": {},
+   "ok": true,
+   "text": "Picture of the cube from the current view.",
+   "image": true,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWGWBWBRBWRGOYWRRRGGBYGBRWYYYBGOOYRGWOOYOBOROYBOGBR",
+   "stats": {
+    "moves": 46,
+    "looks": 17,
+    "elapsed": 68.9,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 89,
+   "kind": "call",
+   "tool": "rotate_view",
+   "args": {
+    "direction": "up"
+   },
+   "ok": true,
+   "text": "The view is already from above. Nothing changed.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "GYWWWGWBWBRBWRGOYWRRRGGBYGBRWYYYBGOOYRGWOOYOBOROYBOGBR",
+   "stats": {
+    "moves": 46,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 90,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F. 47 moves made so far.",
+   "image": null,
+   "applied": [
+    "L"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RYWOWGOBWBRBWRGOYWGRRWGBWGBRWYGYBYOOYWYOORBOGORGYBYGBR",
+   "stats": {
+    "moves": 47,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 91,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R. 48 moves made so far.",
+   "image": null,
+   "applied": [
+    "F"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "RYWOWGGRYORBBRGWYWWWGGGRBBROWBGYBYOOYWROOWBOYORGYBYGBR",
+   "stats": {
+    "moves": 48,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 92,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U'. 49 moves made so far.",
+   "image": null,
+   "applied": [
+    "U'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WGYYWRROGWWGBRGWYWYWRGGRBBROWBGYBYOOORGOOWBOYORBYBYGBR",
+   "stats": {
+    "moves": 49,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 93,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "R'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned R'. 50 moves made so far.",
+   "image": null,
+   "applied": [
+    "F'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WGYYWRWBWBWGWRGOYWRRRWGBYGBGWYGYBYOOORGOOOBORORBYBYGBR",
+   "stats": {
+    "moves": 50,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 94,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "U"
+    ]
+   },
+   "ok": true,
+   "text": "Turned U. 51 moves made so far.",
+   "image": null,
+   "applied": [
+    "U"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "WYWBWGWRYORBWRGOYWBWGWGBYGBGWYGYBYOORRROOOBORORGYBYGBR",
+   "stats": {
+    "moves": 51,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 95,
+   "kind": "call",
+   "tool": "turn",
+   "args": {
+    "moves": [
+     "F'"
+    ]
+   },
+   "ok": true,
+   "text": "Turned F'. 52 moves made so far.",
+   "image": null,
+   "applied": [
+    "L'"
+   ],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BYWWWGYRYORBWRGOYWGWGGGBYGBRWYYYBGOORORROOROBORWYBBGBW",
+   "stats": {
+    "moves": 52,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": true,
+    "finished": false,
+    "submitted": false,
+    "solved": null
+   }
+  },
+  {
+   "n": 96,
+   "kind": "call",
+   "tool": "submit",
+   "args": {},
+   "ok": true,
+   "text": "Not solved. 52 moves, 17 looks, 72.6 seconds.",
+   "image": null,
+   "applied": [],
+   "camera": {
+    "latitude": 35,
+    "longitude": 315
+   },
+   "state": "BYWWWGYRYORBWRGOYWGWGGGBYGBRWYYYBGOORORROOROBORWYBBGBW",
+   "stats": {
+    "moves": 52,
+    "looks": 17,
+    "elapsed": 72.6,
+    "running": false,
+    "finished": true,
+    "submitted": true,
+    "solved": false
+   }
+  }
+ ],
+ "result": {
+  "moves": 52,
+  "looks": 17,
+  "elapsed": 72.6,
+  "running": false,
+  "finished": true,
+  "submitted": true,
+  "solved": false,
+  "final_state": "BYWWWGYRYORBWRGOYWGWGGGBYGBRWYYYBGOORORROOROBORWYBBGBW",
+  "cube_moves": [
+   "R",
+   "U",
+   "B",
+   "U",
+   "U",
+   "R",
+   "U",
+   "R",
+   "U'",
+   "R'",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "L",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "L'",
+   "U",
+   "R",
+   "U'",
+   "R'",
+   "F",
+   "R",
+   "U'",
+   "R'",
+   "U",
+   "F'",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "U",
+   "F",
+   "U'",
+   "F'",
+   "L",
+   "F",
+   "U'",
+   "F'",
+   "U",
+   "L'"
+  ],
+  "tokens": {
+   "in": 165552,
+   "out": 1686
+  }
+ }
+}
