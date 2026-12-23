@@ -23,12 +23,16 @@
       <div><dt>Time</dt><dd id="time">0.0</dd></div>
     </dl>
     <p id="status" class="status" role="status"></p>
+    <div id="congrats" class="congrats" role="status" hidden>
+      <h2>Congratulations!</h2>
+      <p id="congrats-detail"></p>
+    </div>
   </section>
 
   <section class="chat">
     <form id="new" class="new">
-      <label>Scramble turns <input id="length" type="number" min="1" max="40" value="20"></label>
-      <button type="submit">New scramble</button>
+      <label>Level <select id="level"></select></label>
+      <button type="submit">Next cube</button>
     </form>
     <ol id="log" aria-label="What you did"></ol>
     <div id="tools" class="tools" role="group" aria-label="Tools. Choose one to put it in the box."></div>
