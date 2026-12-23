@@ -1,6 +1,6 @@
 // The live cube page. It draws whatever the server says happened, and takes
 // the pictures the look tool hands back.
-import { createCube, entryElement, showNumbers, START_VIEW } from "/shared.js";
+import { createCube, entryElement, showNumbers, START_VIEW } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
 const cube = createCube($("player"));

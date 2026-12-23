@@ -3,6 +3,7 @@
     python3 -m cubeeval                play a scrambled cube yourself
     python3 -m cubeeval run MODEL      watch a model from models.toml play one cube
     python3 -m cubeeval bench MODEL    put a model through the ladder for the leaderboard
+    python3 -m cubeeval export FOLDER  write the Watch and Leaderboard pages as plain files
 """
 
 import argparse
@@ -12,6 +13,7 @@ import time
 import webbrowser
 
 from . import agent, protocol, runs
+from .export import export
 from .models import ModelError, get_model
 from .server import serve
 
@@ -20,8 +22,11 @@ PAGE_WAIT_SECONDS = 120
 
 def main():
     parser = argparse.ArgumentParser(prog="python3 -m cubeeval", description="Rubik's cube benchmark.")
-    parser.add_argument("command", nargs="?", default="play", choices=("play", "run", "bench"))
-    parser.add_argument("model", nargs="?", help="for run and bench: a model name from models.toml")
+    parser.add_argument("command", nargs="?", default="play", choices=("play", "run", "bench", "export"))
+    parser.add_argument("model", nargs="?", help="for run and bench: a model name from models.toml; "
+                                                 "for export: the folder to write the site into")
+    parser.add_argument("--base", default="", help="for export: the folder the site sits in on its host, "
+                                                   "such as /CubeEval")
     parser.add_argument("--length", type=int, default=20, help="for play and run: number of scramble turns (default 20)")
     parser.add_argument("--seed", type=int, help="for play and run: repeat a particular scramble")
     parser.add_argument("--name", default="You", help="for play: your name, saved with your attempts")
@@ -31,6 +36,11 @@ def main():
 
     if args.command == "play":
         return play(args)
+    if args.command == "export":
+        if not args.model:
+            parser.error("export needs a folder, for example: python3 -m cubeeval export site")
+        count = export(args.model, args.base)
+        return print(f"Wrote the site to {args.model} with {count} model runs.")
     if not args.model:
         parser.error(f"{args.command} needs a model name, for example: python3 -m cubeeval {args.command} qwen")
     try:

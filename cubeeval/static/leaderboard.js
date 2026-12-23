@@ -1,7 +1,9 @@
 // The Leaderboard page: every model's standing on the ladder under the current rules.
+import { BASE } from "./shared.js";
+
 const $ = (id) => document.getElementById(id);
 
-const board = await fetch("/api/leaderboard").then((response) => response.json());
+const board = await fetch(`${BASE}/api/leaderboard.json`).then((response) => response.json());
 const models = board.models;
 models.forEach((model, index) => { model.rank = index + 1; });
 $("lead").textContent = `How far each model climbed the ladder, under rules version ${board.rules_version}.`;

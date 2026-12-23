@@ -9,6 +9,11 @@ const MOVE_MS = 380;
 const VIEW_MS = 450;
 
 export const START_VIEW = { latitude: 35, longitude: 45 };
+
+// Where the site lives. It is empty on your own computer and a folder name
+// such as /CubeEval when the site is hosted inside one, so every link and
+// request is built from it.
+export const BASE = new URL(".", import.meta.url).pathname.replace(/\/$/, "");
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 // Browsers stop drawing frames in a tab that is not in view. The timer keeps

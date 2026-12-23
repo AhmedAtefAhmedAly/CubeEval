@@ -2,10 +2,10 @@
 //   /watch              every model, smallest first
 //   /watch/MODEL        that model's saved runs
 //   /watch/MODEL/RUN    one run, played back on the cube
-import { createCube, entryElement, showNumbers, sleep, START_VIEW } from "/shared.js";
+import { BASE, createCube, entryElement, showNumbers, sleep, START_VIEW } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
-const [model, run] = location.pathname.split("/").slice(2).filter(Boolean);
+const [model, run] = location.pathname.slice(BASE.length).split("/").filter(Boolean).slice(1);
 
 if (run) showReplay(`models/${model}/${run}`, model);
 else if (model) showModel(model);
@@ -22,7 +22,7 @@ function make(tag, className, text) {
 
 // Model runs grouped by the folder they are saved in, with what is known about each model.
 async function loadModels() {
-  const { runs, models } = await fetch("/api/runs").then((response) => response.json());
+  const { runs, models } = await fetch(`${BASE}/api/runs.json`).then((response) => response.json());
   const found = new Map();
   for (const run of runs.filter((run) => !run.person)) {
     const folder = run.id.split("/")[1];
@@ -52,7 +52,7 @@ async function showModels() {
   const cards = make("div", "cards");
   for (const entry of models) {
     const card = make("a", "card");
-    card.href = `/watch/${entry.folder}`;
+    card.href = `${BASE}/watch/${entry.folder}`;
     const name = card.appendChild(make("div", "card-name", entry.about?.label ?? entry.name));
     tags(name, entry.about);
     card.appendChild(make("div", "card-detail", summary(entry.runs)));
@@ -67,7 +67,7 @@ async function showModels() {
 async function showModel(folder) {
   const entry = (await loadModels()).find((candidate) => candidate.folder === folder);
   if (!entry) {
-    location.replace("/watch");
+    location.replace(`${BASE}/watch`);
     return;
   }
   const label = entry.about?.label ?? entry.name;
@@ -94,7 +94,7 @@ async function showModel(folder) {
     row.appendChild(make("td", "number", `${run.elapsed.toFixed(1)} s`));
     row.appendChild(make("td", "", new Date(run.started).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })));
     const link = make("a", "", "Watch");
-    link.href = `/watch/${folder}/${run.id.split("/")[2]}`;
+    link.href = `${BASE}/watch/${folder}/${run.id.split("/")[2]}`;
     link.setAttribute("aria-label", `Watch ${label}, ${run.scramble_length}-turn scramble, ${result}`);
     row.appendChild(make("td", "")).appendChild(link);
   }
@@ -107,16 +107,16 @@ async function showModel(folder) {
 
 // /watch/MODEL/RUN
 async function showReplay(id, folder) {
-  const response = await fetch(`/api/runs/${id}`);
+  const response = await fetch(`${BASE}/api/runs/${id}.json`);
   if (!response.ok) {
-    location.replace(`/watch/${folder}`);
+    location.replace(`${BASE}/watch/${folder}`);
     return;
   }
   const run = await response.json();
   const log = run.log;
   $("replay").hidden = false;
   $("looks-stat").hidden = !run.tools.includes("look");
-  $("up").href = `/watch/${folder}`;
+  $("up").href = `${BASE}/watch/${folder}`;
   $("title").textContent = `${run.player.name} · ${run.cube.scramble.length}-turn scramble`;
   document.title = `${run.player.name}, ${run.cube.scramble.length}-turn scramble · Watch · CubeEval`;
   $("position").max = log.length;

@@ -124,6 +124,8 @@ def make_handler(app):
 
         def do_GET(self):
             path = self.path.split("?")[0]
+            if path.startswith("/api/"):
+                path = path.removesuffix(".json")
             if path == "/api/events":
                 return self._events()
             if path == "/api/runs":
