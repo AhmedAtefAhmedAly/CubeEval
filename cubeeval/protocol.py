@@ -19,8 +19,8 @@ TEMPERATURE = 0
 
 # The most tokens one attempt may use, counting what the model reads and what
 # it writes over every request. An attempt that goes past it ends there and
-# counts as not solved. Every solved cube so far needed well under half of it.
-TOKEN_LIMIT = 10_000_000
+# counts as not solved. No solved cube so far has needed more than 3.4 million.
+TOKEN_LIMIT = 5_000_000
 
 # The ladder every model climbs for the leaderboard. A level is the number of
 # turns in the scramble. A model gets up to TRIES_PER_LEVEL cubes at a level.
