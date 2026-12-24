@@ -39,6 +39,9 @@ def main():
     parser.add_argument("--seed", type=int, help="for run: repeat a particular scramble")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+    parser.add_argument("--tries", type=int, default=protocol.TRIES_PER_LEVEL,
+                        help="for bench: stop once a level has had this many tries, to give many models a first "
+                             "try before any gets its last. The ladder stays open and the same command carries on")
     parser.add_argument("--headless", action="store_true",
                         help="for run and bench: take the pictures in a browser with no window, "
                              "so nothing has to stay open on screen")
@@ -188,7 +191,7 @@ def bench(args, model):
     try:
         for level in protocol.LADDER:
             tried = list(played.get(level, []))    # True or False for each cube already played at this level
-            while not any(tried) and len(tried) < protocol.TRIES_PER_LEVEL:
+            while not any(tried) and len(tried) < min(args.tries, protocol.TRIES_PER_LEVEL):
                 number += 1
                 session = app.new_session(level, protocol.ladder_seed(level, len(tried)))
                 result = agent.play(session, model)
@@ -204,7 +207,11 @@ def bench(args, model):
             highest = level
     except KeyboardInterrupt:
         sys.exit("\nStopped. The cubes finished so far are saved; run the same command to carry on.")
-    print(f"Ladder finished. Highest level solved: {f'{highest}-turn' if highest else 'none'}.")
+    reached = f"Highest level solved: {f'{highest}-turn' if highest else 'none'}."
+    if runs.unfinished_ladder(model.name)[0]:
+        print(f"Paused with tries left, as asked with --tries. {reached} The same command carries on.")
+    else:
+        print(f"Ladder finished. {reached}")
     if not args.headless:
         keep_open()
 
