@@ -1,25 +1,47 @@
-# CubeEval
+# CubeEval: can an LLM solve a Rubik's cube?
 
-Can you beat an LLM at a Rubik's cube?
+CubeEval is a visual and spatial reasoning benchmark for vision-language models
+(VLMs), built on the 3x3 Rubik's cube. A model sees the cube only as pictures
+and acts only through a small set of tools. A person can play the same scrambles
+in the browser.
 
-CubeEval is an interactive benchmark for visual and spatial reasoning, built on
-the 3x3 Rubik's cube. A model sees the cube only as pictures and acts only
-through a small set of tools. A person can play the same scramble with the same
-tools.
+**[Leaderboard](https://ahmedatefahmedaly.github.io/CubeEval/leaderboard/)** ·
+**[Watch the replays](https://ahmedatefahmedaly.github.io/CubeEval/watch/)** ·
+**[Play it yourself](https://ahmedatefahmedaly.github.io/CubeEval/play/)**
 
-Play, watch the models and see the leaderboard at
-**https://ahmedatefahmedaly.github.io/CubeEval/**
+## Results
 
-## Status
+As of 24 December 2026, 45 models have played 311 cubes. The scrambles get
+longer as a model climbs, and most models stop early:
 
-Early. What works today:
+| Turns in the scramble | Models that tried | Models that solved one |
+| ---: | ---: | ---: |
+| 1 | 45 | 33 |
+| 3 | 32 | 14 |
+| 6 | 14 | 10 |
+| 10 | 10 | 7 |
+| 20 | 7 | 6 |
 
-- a 3x3 cube simulator, tested against a physical cube's turns
-- playing in the browser: you solve a scrambled cube by typing tool calls
-- running a model on a cube, with every step saved and replayable
-- a ladder that every model climbs, and a leaderboard built from it
+The six that solved a 20-turn scramble, by moves used on that cube:
 
-Not built yet: saving people's attempts, and people competing with models.
+| Model | Moves | Looks |
+| --- | ---: | ---: |
+| Gemini 4 Neon | 76 | 17 |
+| GPT-6.2 Sol | 140 | 25 |
+| Gemini Helium | 162 | 71 |
+| GPT-6.3 Astra | 187 | 39 |
+| Claude Opus 5.6 | 198 | 17 |
+| GPT-6.1 Terra | 223 | 60 |
+
+Each solved one 20-turn cube, on its first try. That shows a model can do it,
+not how often it would. Some models have not finished their ladder yet; the
+leaderboard has the current standings.
+
+## How it works
+
+- Every model gets the same cubes in the same order, at 1, 3, 6, 10 and 20 turns.
+- A model asks for each picture and moves the camera to see the hidden faces.
+- Every attempt is saved step by step, so it can be replayed on the site.
 
 ## Play
 
@@ -83,3 +105,7 @@ python3 -m unittest discover -s tests
 The on-screen cube is the twisty player from
 [cubing.js](https://github.com/cubing/cubing.js) (MPL-2.0 or GPL-3.0-or-later),
 loaded from cdn.cubing.net.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE).
