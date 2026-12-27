@@ -106,6 +106,20 @@ The on-screen cube is the twisty player from
 [cubing.js](https://github.com/cubing/cubing.js) (MPL-2.0 or GPL-3.0-or-later),
 loaded from cdn.cubing.net.
 
+## Citation
+
+If you use CubeEval, please cite:
+
+```bibtex
+@misc{aly2026cubeeval,
+  title        = {CubeEval: A Visual and Spatial Reasoning Benchmark on the Rubik's Cube},
+  author       = {Aly, Ahmed},
+  year         = {2026},
+  howpublished = {GitHub},
+  url          = {https://github.com/AhmedAtefAhmedAly/CubeEval}
+}
+```
+
 ## Licence
 
 MIT; see [LICENSE](LICENSE).
